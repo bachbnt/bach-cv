@@ -224,25 +224,14 @@
       "listed": true,
       "l10n": {}
     },
-    "cloudflare-d1": {
-      "visible": true,
-      "highlight": null,
-      "sort": 931,
-      "name": "Cloudflare D1",
-      "category": "web",
-      "icon": "",
-      "url": "https://developers.cloudflare.com/d1/",
-      "listed": false,
-      "l10n": {}
-    },
-    "cloudflare-workers": {
+    "cloudflare": {
       "visible": true,
       "highlight": null,
       "sort": 929,
-      "name": "Cloudflare Workers",
-      "category": "web",
+      "name": "Cloudflare",
+      "category": "tools",
       "icon": "",
-      "url": "https://developers.cloudflare.com/workers/",
+      "url": "https://www.cloudflare.com/",
       "listed": false,
       "l10n": {}
     },
@@ -288,17 +277,6 @@
       "icon": "doc",
       "url": "",
       "listed": true,
-      "l10n": {}
-    },
-    "durable-objects": {
-      "visible": true,
-      "highlight": null,
-      "sort": 930,
-      "name": "Durable Objects",
-      "category": "web",
-      "icon": "",
-      "url": "https://developers.cloudflare.com/durable-objects/",
-      "listed": false,
       "l10n": {}
     },
     "expressjs": {
@@ -734,6 +712,17 @@
           "name": "Quản lý rủi ro"
         }
       }
+    },
+    "sentry": {
+      "visible": true,
+      "highlight": null,
+      "sort": 932,
+      "name": "Sentry",
+      "category": "tools",
+      "icon": "",
+      "url": "https://sentry.io/",
+      "listed": false,
+      "l10n": {}
     },
     "shadcn-ui": {
       "visible": true,
@@ -1528,20 +1517,6 @@
       "cover": "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/boardgameshnt.webp",
       "highlight": 1,
       "summary": "A Vietnamese-first web site to play board and card games online with friends, with no account needed: 34 games including Tiến Lên (a Vietnamese card game), xiangqi, chess, go, caro (gomoku) and Werewolf, with bots at three levels, rooms joined by a code, a link or a QR code, chat, friends, tournaments, rankings and replays. Built with Next.js and React as an installable static site, on Cloudflare Workers where each room is a Durable Object acting as the authoritative server, with D1 for data and Firebase for sign-in, and the rules of every game written once in TypeScript, shared by the server and the browser, and checked by simulation tests.",
-      "technologies": [
-        "nextjs",
-        "reactjs",
-        "typescript",
-        "tailwindcss",
-        "shadcn-ui",
-        "tanstack-query",
-        "cloudflare-workers",
-        "durable-objects",
-        "cloudflare-d1",
-        "firebase",
-        "webrtc",
-        "grafana"
-      ],
       "images": [
         "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/01.webp",
         "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/02.webp",
@@ -1560,7 +1535,20 @@
         "vi": {
           "summary": "Web chơi board game và card game online với bạn bè, ưu tiên tiếng Việt, không cần tài khoản: 34 game gồm Tiến Lên, cờ tướng, cờ vua, cờ vây, cờ caro và Ma Sói, bot ba mức độ, vào phòng bằng mã, đường dẫn hoặc mã QR, chat, bạn bè, giải đấu, xếp hạng và xem lại ván. Xây dựng bằng Next.js và React thành trang tĩnh cài được như ứng dụng, chạy trên Cloudflare Workers với mỗi phòng là một Durable Object đóng vai máy chủ có thẩm quyền, dùng D1 cho dữ liệu và Firebase để đăng nhập, luật của mọi game được viết một lần bằng TypeScript dùng chung cho máy chủ và trình duyệt, và được kiểm thử bằng mô phỏng."
         }
-      }
+      },
+      "technologies": [
+        "nextjs",
+        "reactjs",
+        "typescript",
+        "tailwindcss",
+        "shadcn-ui",
+        "tanstack-query",
+        "cloudflare",
+        "firebase",
+        "webrtc",
+        "grafana",
+        "sentry"
+      ]
     },
     "bokedex": {
       "visible": true,
