@@ -21,7 +21,7 @@ import {
 } from '@/lib/derive/home-lists';
 import { DataProjectStatus } from '@/skins/trade/blocks/data-project-status';
 import { ProjectLinks } from '@/skins/trade/blocks/project-links';
-import { useSkillMap } from '@/skins/trade/blocks/use-skill-map';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { ShellWidget } from '@/skins/trade/ui/shell-widget';
 import { TvChip } from '@/skins/trade/ui/tv-chip';
 import { TvDataState } from '@/skins/trade/ui/tv-data-state';

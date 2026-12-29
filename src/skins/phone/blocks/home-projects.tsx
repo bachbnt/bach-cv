@@ -6,7 +6,6 @@
 
 import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
-import { useMemo } from 'react';
 import { LoadingBlock } from '@/components/loading-block';
 import { ProjectCover } from '@/components/projects/project-cover';
 import { skillsOf } from '@/components/projects/project-helpers';
@@ -19,6 +18,7 @@ import {
 } from '@/lib/derive/home-lists';
 import { useCopy } from '@/lib/i18n/copy';
 import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { cn } from '@/lib/utils';
 import { HomeCardHead } from '@/skins/phone/blocks/home-card-head';
 import { ROW_SEPARATOR } from '@/skins/phone/blocks/list-row';
@@ -70,11 +70,7 @@ export function HomeProjects() {
   const copy = useCopy(homeProjectsCopy);
   const live = useLive();
   const projectsQuery = useContentQuery('projects');
-  const { data: skillList = [] } = useContentQuery('skills');
-  const skills = useMemo(
-    () => new Map(skillList.map((skill) => [skill.id, skill])),
-    [skillList],
-  );
+  const skills = useSkillMap();
   const featured = featuredProjects(projectsQuery.data ?? []);
   if (projectsQuery.isError || (!projectsQuery.isPending && !featured.length))
     return null;

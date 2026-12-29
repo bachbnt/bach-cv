@@ -583,9 +583,9 @@ test.describe('the CV window', () => {
 test.describe('the picture viewer and the screenshots', () => {
   const openScreenshots = async (page: Page) => {
     await gotoSkin(page, '/projects');
-    const opener = page.getByRole('button', { name: '7 screenshots' }).first();
+    const opener = page.getByRole('button', { name: '13 screenshots' }).first();
     await opener.click();
-    const win = page.getByRole('dialog', { name: 'VenusAI' });
+    const win = page.getByRole('dialog', { name: 'BoardgamesHNT' });
     await expect(win).toBeVisible();
     return { win, opener };
   };
@@ -598,28 +598,28 @@ test.describe('the picture viewer and the screenshots', () => {
     await expect(
       win.getByRole('toolbar', { name: 'Picture tools' }),
     ).toBeVisible();
-    await expect(win.getByText('1 of 7')).toBeVisible();
+    await expect(win.getByText('1 of 13')).toBeVisible();
     const strip = win.getByRole('group', { name: 'All screenshots' });
-    await expect(strip.getByRole('button')).toHaveCount(7);
+    await expect(strip.getByRole('button')).toHaveCount(13);
     await expect(strip.getByRole('button').first()).toHaveAttribute(
       'aria-current',
       'true',
     );
     await page.keyboard.press('ArrowRight');
-    await expect(win.getByText('2 of 7')).toBeVisible();
+    await expect(win.getByText('2 of 13')).toBeVisible();
     await expect(strip.getByRole('button').nth(1)).toHaveAttribute(
       'aria-current',
       'true',
     );
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
-    await expect(win.getByText('7 of 7')).toBeVisible();
+    await expect(win.getByText('13 of 13')).toBeVisible();
     await strip.getByRole('button', { name: 'Go to screenshot 4' }).click();
-    await expect(win.getByText('4 of 7')).toBeVisible();
+    await expect(win.getByText('4 of 13')).toBeVisible();
     await win.getByRole('button', { name: 'Next screenshot' }).click();
-    await expect(win.getByText('5 of 7')).toBeVisible();
+    await expect(win.getByText('5 of 13')).toBeVisible();
     await win.getByRole('button', { name: 'Previous screenshot' }).click();
-    await expect(win.getByText('4 of 7')).toBeVisible();
+    await expect(win.getByText('4 of 13')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(win).toBeHidden();
     await expect(opener).toBeFocused();
@@ -635,7 +635,7 @@ test.describe('the picture viewer and the screenshots', () => {
     await expect(
       win.getByRole('button', { name: 'Fit to window' }),
     ).toBeDisabled();
-    const picture = win.locator('img[alt^="VenusAI screenshot"]');
+    const picture = win.locator('img[alt^="BoardgamesHNT screenshot"]');
     await expect(picture).toBeVisible();
     await expect
       .poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth))
@@ -661,25 +661,25 @@ test.describe('the picture viewer and the screenshots', () => {
   }) => {
     await gotoSkin(page, '/certificates');
     const opener = page
-      .getByRole('button', { name: /Claude Certified Architect/ })
+      .getByRole('button', { name: /Claude Certified Developer/ })
       .first();
     await opener.click();
     const win = page.getByRole('dialog');
     await expect(win).toBeVisible();
     await expect(
       win.getByRole('heading', {
-        name: 'Claude Certified Architect - Professional',
+        name: 'Claude Certified Developer - Professional',
       }),
     ).toBeVisible();
-    await expect(win).toContainText('Anthropic, issued Oct 31, 2026');
-    await expect(win.getByText('1 of 3')).toBeVisible();
+    await expect(win).toContainText('Anthropic, issued Nov 20, 2026');
+    await expect(win.getByText('1 of 4')).toBeVisible();
     await expect(
       win.getByRole('toolbar').getByRole('link', { name: 'Open PDF' }),
     ).toHaveAttribute('target', '_blank');
     // one picture, so no strip of thumbnails
     await expect(win.getByRole('group')).toHaveCount(0);
     await page.keyboard.press('ArrowRight');
-    await expect(win.getByText('2 of 3')).toBeVisible();
+    await expect(win.getByText('2 of 4')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(win).toBeHidden();
     await expect(opener).toBeFocused();
@@ -704,8 +704,8 @@ test.describe('the picture viewer and the screenshots', () => {
     await page.keyboard.press('Escape');
     await expect(win).toBeHidden();
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.getByRole('button', { name: '7 screenshots' }).first().click();
-    await expect(page.getByRole('dialog', { name: 'VenusAI' })).toHaveCSS(
+    await page.getByRole('button', { name: '13 screenshots' }).first().click();
+    await expect(page.getByRole('dialog', { name: 'BoardgamesHNT' })).toHaveCSS(
       'transition-property',
       'none',
     );
@@ -716,10 +716,10 @@ test.describe('the picture viewer and the screenshots', () => {
     await gotoSkin(page, '/projects');
     // the cover of a postcard keeps moving on a phone (its own animation), so the click is sent to the button without waiting for it to be still
     await page
-      .getByRole('button', { name: '7 screenshots' })
+      .getByRole('button', { name: '13 screenshots' })
       .first()
       .dispatchEvent('click');
-    const win = page.getByRole('dialog', { name: 'VenusAI' });
+    const win = page.getByRole('dialog', { name: 'BoardgamesHNT' });
     await expect(win).toBeVisible();
     const box = (await win.boundingBox())!;
     expect(box.width).toBeGreaterThanOrEqual(358);
@@ -729,7 +729,7 @@ test.describe('the picture viewer and the screenshots', () => {
       win.getByRole('button', { name: 'Next screenshot' }),
     ).toBeVisible();
     const picture = (await win
-      .locator('img[alt^="VenusAI screenshot"]')
+      .locator('img[alt^="BoardgamesHNT screenshot"]')
       .boundingBox())!;
     expect(picture.x).toBeGreaterThanOrEqual(0);
     expect(picture.x + picture.width).toBeLessThanOrEqual(360);
@@ -739,15 +739,15 @@ test.describe('the picture viewer and the screenshots', () => {
     await page.addInitScript(() => localStorage.setItem('bach-cv-lang', 'vi'));
     await gotoSkin(page, '/projects');
     await page
-      .getByRole('button', { name: '7 ảnh chụp màn hình' })
+      .getByRole('button', { name: '13 ảnh chụp màn hình' })
       .first()
       .click();
-    const win = page.getByRole('dialog', { name: 'VenusAI' });
+    const win = page.getByRole('dialog', { name: 'BoardgamesHNT' });
     await expect(win.getByRole('button', { name: 'Phóng to' })).toBeVisible();
     await expect(
       win.getByRole('toolbar', { name: 'Công cụ xem ảnh' }),
     ).toBeVisible();
-    await expect(win.getByText('1 / 7')).toBeVisible();
+    await expect(win.getByText('1 / 13')).toBeVisible();
   });
 });
 

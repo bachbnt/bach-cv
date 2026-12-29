@@ -47,9 +47,9 @@ test.describe('the order', () => {
     );
     await page.keyboard.press('Escape');
     expect((await names(page)).slice(0, 4)).toEqual([
-      'VenusAI',
-      'Yoga Lasyn',
-      'DevPad',
+      'BoardgamesHNT',
+      'Stock Prediction',
+      'bachbntdev',
       'DevCmd',
     ]);
   });
@@ -64,7 +64,7 @@ test.describe('the order', () => {
     ).toHaveAttribute('aria-sort', 'descending');
     await expect
       .poll(async () => (await names(page)).slice(0, 3))
-      .toEqual(['JP Marugoto', 'DevPad', 'FinHub MCP']);
+      .toEqual(['JP Marugoto', 'Bokedex', 'Porodex']);
     // the column has the period of the project, and nothing for one with no month
     const jp = rows(page).filter({ hasText: 'JP Marugoto' });
     await expect(jp).toContainText('Nov 2026');
@@ -74,7 +74,7 @@ test.describe('the order', () => {
     ).toHaveAttribute('aria-sort', 'ascending');
     await expect
       .poll(async () => (await names(page)).slice(0, 2))
-      .toEqual(['Beli Coffee', 'Yoga Lasyn']);
+      .toEqual(['Beli Coffee', 'P&C Dashboard']);
     await en.chooseSort(page, 'manual');
     await expect
       .poll(async () => (await names(page)).slice(0, 3))
@@ -106,6 +106,17 @@ test.describe('the order', () => {
 });
 
 test.describe('the filters', () => {
+  test('keeps the space between two words typed one key at a time', async ({
+    page,
+  }) => {
+    await gotoSkin(page, '/projects');
+    const box = page.getByRole('searchbox');
+    await box.pressSequentially('tien len');
+    await expect(box).toHaveValue('tien len');
+    await expect.poll(() => names(page)).toEqual(['BoardgamesHNT']);
+    expect(new URL(page.url()).searchParams.get('q')).toBe('tien len');
+  });
+
   test('platform and status are chips in one menu, with the number of projects each choice leaves', async ({
     page,
   }) => {
@@ -113,7 +124,7 @@ test.describe('the filters', () => {
     const menu = await en.openFilters(page);
     await expect(menu.getByRole('button', { name: 'Mobile, 4' })).toBeVisible();
     await menu.getByRole('button', { name: /^Desktop/ }).click();
-    await expect(page.getByText('2 of 10 projects')).toBeVisible();
+    await expect(page.getByText('2 of 16 projects')).toBeVisible();
     expect((await names(page)).sort()).toEqual(['DevCmd', 'DevPad']);
     await expect(
       page.getByRole('button', { name: 'Filters, 1', exact: true }),
@@ -122,9 +133,9 @@ test.describe('the filters', () => {
 
     await pick(page, 'Status', /^Finished/);
     // desktop and finished: nothing
-    await expect(page.getByText('0 of 10 projects')).toBeVisible();
+    await expect(page.getByText('0 of 16 projects')).toBeVisible();
     await page.getByRole('button', { name: 'Clear filters' }).first().click();
-    await expect(page.getByText('10 of 10 projects')).toBeVisible();
+    await expect(page.getByText('16 of 16 projects')).toBeVisible();
   });
 
   test('the choice is in the address and kept for the next visit, and Esc clears the filters', async ({
@@ -141,11 +152,11 @@ test.describe('the filters', () => {
 
     await gotoSkin(page, '/projects');
     await en.expectSort(page, 'latest');
-    await expect(page.getByText('4 of 10 projects')).toBeVisible();
+    await expect(page.getByText('4 of 16 projects')).toBeVisible();
 
     await page.getByRole('searchbox').focus();
     await page.keyboard.press('Escape');
-    await expect(page.getByText('10 of 10 projects')).toBeVisible();
+    await expect(page.getByText('16 of 16 projects')).toBeVisible();
   });
 });
 
@@ -162,14 +173,14 @@ test.describe('the owner decides in site/live, projects', () => {
       },
     });
     await gotoSkin(page, '/projects?sort=name&platform=web');
-    await expect(page.getByText('4 of 10 projects')).toBeVisible();
+    await expect(page.getByText('4 of 16 projects')).toBeVisible();
     await expect(en.sortButton(page)).toHaveCount(0);
     const menu = await en.openFilters(page);
     await expect(menu.getByRole('group', { name: 'Platform' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /^Sort by/ })).toHaveCount(0);
     expect((await names(page)).slice(0, 2)).toEqual([
       'Beli Coffee',
-      'Yoga Lasyn',
+      'P&C Dashboard',
     ]);
     // the others are still there
     await expect(menu.getByRole('group', { name: 'Status' })).toBeVisible();
@@ -201,8 +212,7 @@ test.describe('the owner decides in site/live, projects', () => {
     ]);
     await page.keyboard.press('Escape');
     await expect(page.getByRole('searchbox')).toHaveCount(0);
-    // web by default: Com Chay Rop, JP Marugoto (bachbntdev is web and AI)
-    await expect(page.getByText('3 of 10 projects')).toBeVisible();
+    await expect(page.getByText('8 of 16 projects')).toBeVisible();
     const menu = await en.openFilters(page);
     await expect(menu.getByRole('group', { name: 'Status' })).toHaveCount(0);
     await expect(menu.getByRole('button', { name: /^AI/ })).toHaveCount(0);
@@ -218,7 +228,7 @@ test.describe('the owner decides in site/live, projects', () => {
       .getByRole('group', { name: 'Nền tảng' })
       .getByRole('button', { name: /^Di động/ })
       .click();
-    await expect(page.getByText('4 / 10 dự án')).toBeVisible();
+    await expect(page.getByText('4 / 16 dự án')).toBeVisible();
     await expect(
       page.getByRole('columnheader', { name: 'Sắp xếp theo Bắt đầu' }),
     ).toBeVisible();

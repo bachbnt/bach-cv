@@ -4,12 +4,14 @@
 
 'use client';
 
+import { cn } from 'cn';
 import Image from 'next/image';
+import { ProjectStatus } from '@/components/projects/project-status';
+import { ScreenshotsOverlay } from '@/components/projects/screenshots-overlay';
 import { initialsOf } from '@/lib/derive/initials';
 import { projectsCopy } from '@/content/copy/projects';
 import { useCopy } from '@/lib/i18n/copy';
 import type { Doc } from '@/lib/content/schema';
-import { cn } from 'cn';
 import { fill } from '@/lib/chat/fill';
 
 const TILE: Record<Doc<'skills'>['category'], string> = {
@@ -27,38 +29,45 @@ export function ProjectCover({
   project,
   firstSkill,
   className,
+  onOpenScreenshots,
 }: {
   project: Doc<'projects'>;
   firstSkill?: Doc<'skills'>;
-  className?: string;
+  className: string;
+  onOpenScreenshots?: (project: Doc<'projects'>) => void;
 }) {
   const copy = useCopy(projectsCopy);
-  if (project.cover) {
-    return (
-      <Image
-        src={project.cover}
-        alt={fill(copy.coverAlt, { name: project.name })}
-        width={640}
-        height={520}
-        className={cn(
-          'block w-full bg-secondary object-cover object-top',
-          className,
-        )}
-      />
-    );
-  }
+  const hasGallery = onOpenScreenshots && project.images.length > 0;
   return (
-    <div
-      aria-hidden='true'
-      className={cn(
-        'flex w-full items-center justify-center font-heading text-[64px] font-bold tracking-[-0.03em]',
-        firstSkill
-          ? TILE[firstSkill.category]
-          : 'bg-secondary text-muted-foreground',
-        className,
+    <div className={cn('group/cover relative w-full', className)}>
+      <div className='relative size-full overflow-hidden rounded-[inherit] bg-secondary'>
+        {project.cover ? (
+          <Image
+            src={project.cover}
+            alt={fill(copy.coverAlt, { name: project.name })}
+            fill
+            className={cn(
+              'object-cover object-top motion-safe:transition-transform motion-safe:duration-[600ms]',
+              hasGallery && 'motion-safe:group-hover/cover:scale-105',
+              !onOpenScreenshots && 'motion-safe:group-hover:scale-105',
+            )}
+          />
+        ) : (
+          <div
+            aria-hidden='true'
+            className={cn(
+              'flex size-full items-center justify-center font-heading text-[64px] font-bold tracking-[-0.03em]',
+              firstSkill ? TILE[firstSkill.category] : 'text-muted-foreground',
+            )}
+          >
+            {initialsOf(project.name)}
+          </div>
+        )}
+      </div>
+      {hasGallery && (
+        <ScreenshotsOverlay project={project} onOpen={onOpenScreenshots} />
       )}
-    >
-      {initialsOf(project.name)}
+      <ProjectStatus project={project} />
     </div>
   );
 }

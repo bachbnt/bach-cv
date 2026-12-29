@@ -2,13 +2,16 @@
  * Copyright (c) 2026 bachbnt. All rights reserved.
  */
 
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { mockFirestore } from './support/firestore-mock';
+import { mockImages } from './support/images';
+import { gotoSkin, useSkin } from './support/skin';
 import { projectsControls } from './support/projects-controls';
 import { defineProjectStatusTests } from './support/project-status-suite';
 
 test.beforeEach(async ({ page }) => {
   await mockFirestore(page);
+  await mockImages(page);
 });
 
 test('the Projects page lists the featured projects by rank, then all projects', async ({
@@ -28,23 +31,28 @@ test('the Projects page lists the featured projects by rank, then all projects',
         3,
       ),
     )
-    .toEqual(['VenusAI', 'Yoga Lasyn', 'DevPad']);
+    .toEqual(['BoardgamesHNT', 'Stock Prediction', 'bachbntdev']);
   const featured = page.locator('article').filter({
     has: page.getByRole('button', { name: /screenshots$/ }),
   });
-  await expect(featured.first().getByText('Freelance')).toBeVisible();
+  await expect(featured.first().getByText('Personal')).toBeVisible();
   // technologies carry the skill names
   await expect(
-    featured.first().getByText('Flutter', { exact: true }),
+    featured.first().getByText('TypeScript', { exact: true }),
   ).toBeVisible();
   await expect(
-    featured.first().getByRole('link', { name: 'App Store' }),
+    page
+      .locator('article')
+      .filter({ has: page.getByRole('heading', { name: 'VenusAI' }) })
+      .getByRole('link', { name: 'App Store' }),
   ).toHaveAttribute('href', /apps\.apple\.com/);
   await expect(
     page.getByRole('heading', { name: 'All projects' }),
   ).toBeVisible();
   // a featured project is also in the grid, marked Featured
-  await expect(page.getByRole('heading', { name: 'DevPad' })).toHaveCount(2);
+  await expect(
+    page.getByRole('heading', { name: 'BoardgamesHNT' }),
+  ).toHaveCount(2);
 });
 
 test('a project without a cover gets an initials tile', async ({ page }) => {
@@ -75,15 +83,13 @@ test('the kind chips filter the grid', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'FinHub MCP' })).toHaveCount(
     0,
   );
-  await expect(
-    page.getByRole('heading', { name: 'Beli Coffee' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Yoga Lasyn' })).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Com Chay Rop' }),
   ).toBeVisible();
   await group.getByRole('button', { name: 'Personal' }).click();
   await expect(page.getByRole('heading', { name: 'FinHub MCP' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Beli Coffee' })).toHaveCount(
+  await expect(page.getByRole('heading', { name: 'Yoga Lasyn' })).toHaveCount(
     0,
   );
   await expect(page.getByRole('heading', { name: 'Com Chay Rop' })).toHaveCount(
@@ -207,6 +213,74 @@ test('a page with no visible project shows the empty state', async ({
   await expect(page.getByRole('heading', { name: 'All projects' })).toHaveCount(
     0,
   );
+});
+
+async function serveScreenshots(page: Page, width: number, height: number) {
+  await page.route('https://raw.githubusercontent.com/**', (route) =>
+    route.fulfill({
+      contentType: 'image/svg+xml',
+      body: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"/>`,
+    }),
+  );
+}
+
+test('a tall screenshot fits between the title and controls on a small phone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await serveScreenshots(page, 900, 1600);
+  await page.goto('/projects');
+  await page.getByRole('button', { name: '6 screenshots' }).first().click();
+  const dialog = page.getByRole('dialog');
+  const image = dialog.locator('img').first();
+  await image.evaluate((el: HTMLImageElement) => el.decode());
+  await expect(image).toBeInViewport({ ratio: 1 });
+  expect((await image.boundingBox())?.height).toBeGreaterThan(260);
+  await expect(
+    dialog.getByRole('button', { name: 'Next screenshot' }),
+  ).toBeInViewport({ ratio: 1 });
+});
+
+for (const skin of ['standard', 'travel', 'trade'] as const)
+  test(`${skin} keeps screenshots and navigation visible in landscape`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 667, height: 375 });
+    await serveScreenshots(page, 1280, 720);
+    await useSkin(page, skin);
+    if (skin === 'standard') await page.goto('/projects');
+    else await gotoSkin(page, '/projects');
+    await page.getByRole('button', { name: '13 screenshots' }).first().click();
+    const dialog = page.getByRole('dialog');
+    const image = dialog.locator('img').first();
+    await image.evaluate((el: HTMLImageElement) => el.decode());
+    await expect(image).toBeInViewport({ ratio: 1 });
+    expect((await image.boundingBox())?.height).toBeGreaterThan(
+      skin === 'standard' ? 180 : 100,
+    );
+    await expect(
+      dialog.getByRole('button', { name: 'Next screenshot' }),
+    ).toBeInViewport({ ratio: 1 });
+  });
+
+test('narrow cards and the expanded technology menu stay inside the screen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/projects');
+  await expect(
+    page.getByRole('heading', { name: 'Stock Prediction' }).first(),
+  ).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  const menu = await projectsControls().openFilters(page);
+  await menu.getByRole('button', { name: 'More technologies' }).click();
+  await expect(menu).toBeInViewport({ ratio: 1 });
+  await menu.getByRole('button', { name: 'Fewer technologies' }).click();
+  await expect(
+    menu.getByRole('button', { name: 'More technologies' }),
+  ).toHaveAttribute('aria-expanded', 'false');
 });
 
 test.describe('on a phone', () => {

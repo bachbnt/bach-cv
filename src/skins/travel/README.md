@@ -104,6 +104,7 @@ changes. Every page is a real link in the rail (a bar of icons on a phone): the 
 Projects: one line (the strip needs the height) with a search field, a **Filters** button and a sorter, each letting down a card (the shadcn popover): in the filters a platform is a vehicle (phone, globe, screen,
 spark), a status says whether the trip goes on or has arrived (a route, a flag) and a technology is a **luggage tag**; a pin marks the line of how many postcards are left
 (`blocks/projects-toolbar.tsx`). The strip opens with the featured ones first (`fallbackSort`), unless the owner or the visitor says otherwise; the rules are `hooks/use-project-view.ts` and `lib/derive/project-view.ts`.
+Long lists of filters scroll inside their card. The picture viewer fits the image to the space left by the toolbar and thumbnails, including in landscape.
 Each postcard (and each small postcard on Home) carries `blocks/project-status.tsx`: the stub of a boarding pass on the corner of its photo, with a perforated edge, a route (teal) while the trip goes on or a flag (ink) once it
 has arrived, and the word (`statusOf`, `projectsCopy.statuses`; the same two signs as the status filter, `STATUS_ICON`). It is the same size for both words.
 

@@ -11,8 +11,8 @@ import { gotoSkin, useSkin } from './skin';
 // "Ongoing" or "Finished" of a project, on the project itself, in Standard and in every skin: the word of the copy (`projectsCopy.statuses`,
 // worked out by `statusOf`, so a project with no end month is ongoing), a glyph, and a box of the same size for both, so a project that ends
 // does not move anything. Each skin draws its own flag and marks it `data-status`; the suite only asks where a project is (`project`, the
-// Projects page) and, on Home, where a featured one is (`home`). The seed has DevCmd and DevPad ongoing (no end month) and Beli Coffee and
-// VenusAI finished; VenusAI and DevPad are featured, so they are on Home too.
+// Projects page) and, on Home, where a featured one is (`home`). The seed has DevCmd and BoardgamesHNT ongoing (no end month) and Beli Coffee and
+// Stock Prediction finished; Stock Prediction and BoardgamesHNT are featured, so they are on Home too.
 
 export interface ProjectStatusTarget {
   skin: SkinId;
@@ -95,20 +95,28 @@ export function defineProjectStatusTests({
         );
         expect(ongoing).toEqual(finished);
         // a featured project says it in its card and in the list too
-        await expectFlag(project(page, 'VenusAI').first(), 'finished', lang);
-        await expectFlag(project(page, 'DevPad').last(), 'ongoing', lang);
+        await expectFlag(
+          project(page, 'Stock Prediction').first(),
+          'finished',
+          lang,
+        );
+        await expectFlag(
+          project(page, 'BoardgamesHNT').last(),
+          'ongoing',
+          lang,
+        );
       });
 
       if (home) {
         test('the featured projects of Home say it too', async ({ page }) => {
           await open(skin, page, '/');
           const ongoing = await expectFlag(
-            home(page, 'DevPad').first(),
+            home(page, 'BoardgamesHNT').first(),
             'ongoing',
             lang,
           );
           const finished = await expectFlag(
-            home(page, 'VenusAI').first(),
+            home(page, 'Stock Prediction').first(),
             'finished',
             lang,
           );

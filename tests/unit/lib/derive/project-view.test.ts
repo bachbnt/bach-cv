@@ -11,8 +11,7 @@ import {
   nextSort,
   projectSortOf,
   sortProjectsByColumn,
-  facetCounts,
-  filterProjects,
+  matchProjects,
   isFiltering,
   NO_FILTERS,
   parseProjectQuery,
@@ -240,7 +239,9 @@ describe('sortProjectsByColumn', () => {
   });
 });
 
-describe('filterProjects', () => {
+describe('matching projects', () => {
+  const filterProjects = (...args: Parameters<typeof matchProjects>) =>
+    matchProjects(...args).shown;
   it('shows everything when nothing is chosen', () => {
     expect(filterProjects(all, NO_FILTERS, skills)).toHaveLength(5);
     expect(isFiltering(NO_FILTERS)).toBe(false);
@@ -305,7 +306,21 @@ describe('filterProjects', () => {
   });
 });
 
-describe('facetCounts', () => {
+describe('facet counts', () => {
+  const facetCounts = (...args: Parameters<typeof matchProjects>) =>
+    matchProjects(...args).counts;
+  it('applies the search and all selected technologies to every group', () => {
+    const { shown, counts } = matchProjects(
+      all,
+      { ...NO_FILTERS, text: 'dong ho', tech: ['react'], status: ['finished'] },
+      skills,
+    );
+    expect(shown).toEqual([]);
+    expect([...counts.status]).toEqual([['ongoing', 1]]);
+    expect(counts.kind.size).toBe(0);
+    expect(counts.tech.size).toBe(0);
+  });
+
   it('counts a choice with every other filter applied, but not its own group', () => {
     const none = facetCounts(all, NO_FILTERS, skills);
     expect(none.platform.get('mobile')).toBe(2);
@@ -339,10 +354,10 @@ describe('facetCounts', () => {
 describe('techOptions and splitTechOptions', () => {
   it('lists the skills the projects use, the most used first, then by name', () => {
     expect(techOptions(all, skills)).toEqual([
-      { id: 'angular', name: 'Angular', count: 2 },
-      { id: 'kotlin', name: 'Kotlin', count: 2 },
-      { id: 'react', name: 'ReactJS', count: 2 },
-      { id: 'swift', name: 'Swift', count: 1 },
+      { value: 'angular', label: 'Angular', count: 2 },
+      { value: 'kotlin', label: 'Kotlin', count: 2 },
+      { value: 'react', label: 'ReactJS', count: 2 },
+      { value: 'swift', label: 'Swift', count: 1 },
     ]);
   });
 
@@ -353,8 +368,12 @@ describe('techOptions and splitTechOptions', () => {
       more: options.slice(2),
     });
     const picked = splitTechOptions(options, ['swift'], 2);
-    expect(picked.top.map((o) => o.id)).toEqual(['angular', 'kotlin', 'swift']);
-    expect(picked.more.map((o) => o.id)).toEqual(['react']);
+    expect(picked.top.map((o) => o.value)).toEqual([
+      'angular',
+      'kotlin',
+      'swift',
+    ]);
+    expect(picked.more.map((o) => o.value)).toEqual(['react']);
   });
 
   it('toggleValue adds and removes', () => {
@@ -389,6 +408,16 @@ describe('resolveProjectView', () => {
     expect(view.groups.platform.visible).toBe(true);
     expect(view.groups.tech.visible).toBe(true);
     expect(view.search.visible).toBe(true);
+  });
+
+  it('preserves unfinished input while matching and sharing trimmed words', () => {
+    const options = { config: config(), available };
+    const view = resolveProjectView({ ...options, url: { q: '  dong ho ' } });
+    expect(view.search.value).toBe('  dong ho ');
+    expect(view.filters.text).toBe('dong ho');
+    expect(projectQueryString('', view, resolveProjectView(options))).toBe(
+      '?q=dong+ho',
+    );
   });
 
   it('settles by force, then the address, then the last choice, then the default', () => {

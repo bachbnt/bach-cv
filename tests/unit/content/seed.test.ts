@@ -2,6 +2,7 @@
  * Copyright (c) 2026 bachbnt. All rights reserved.
  */
 
+import { SKELETON_COUNTS } from '@/lib/derive/skeleton-counts';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
@@ -36,6 +37,20 @@ describe('seed matches the schema', () => {
       }
     },
   );
+
+  it('reserves space for the visible projects and certificates while loading', () => {
+    const projects = Object.values(seed.projects)
+      .map((doc) => COLLECTIONS.projects.parse(doc))
+      .filter((p) => p.visible);
+    const certificates = Object.values(seed.certificates)
+      .map((doc) => COLLECTIONS.certificates.parse(doc))
+      .filter((c) => c.visible);
+    expect(SKELETON_COUNTS).toEqual({
+      projects: projects.length,
+      featured: projects.filter((p) => p.highlight !== null).length,
+      certificates: certificates.length,
+    });
+  });
 
   it('the single documents parse', () => {
     for (const [schema, id] of [

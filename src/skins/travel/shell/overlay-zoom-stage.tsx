@@ -8,25 +8,23 @@ import { cn } from '@/lib/utils';
 /**
  * The stage of a picture window: the picture as a print with a white border, taped to a table, at the ratio it has. At zoom 1 it fits (a
  * height that follows the window, so nothing scrolls); more than that makes it a share of the width of the stage and the stage scrolls.
- * The viewer and the QR ticket share it, so a picture sits the same way in both. `fitClassName` sets the largest height on a phone, where
- * the stage is the room left by the other parts of the window.
+ * The viewer and the QR ticket share it, so a picture sits the same way in both. The stage is a size container so the picture fits the space
+ * left by the toolbar, thumbnails and details, even on a short screen.
  */
 export function TlZoomStage({
   image,
   zoom,
-  fitClassName,
   imageClassName,
   testId,
 }: {
   image: { src: string; alt: string; width?: number; height?: number };
   zoom: number;
-  fitClassName?: string;
   imageClassName?: string;
   testId?: string;
 }) {
   const fits = zoom === 1;
   return (
-    <div className='tl-table flex h-[min(60dvh,620px)] min-h-0 flex-none overflow-auto bg-tl-chip/50 max-[700px]:h-auto max-[700px]:flex-1'>
+    <div className='tl-table flex h-[min(60dvh,620px)] min-h-0 overflow-auto [container-type:size] bg-tl-chip/50 max-[700px]:h-auto max-[700px]:flex-1'>
       <div className='m-auto grid min-h-full min-w-full place-items-center p-4'>
         <figure
           style={fits ? undefined : { width: `${zoom * 100}%` }}
@@ -47,10 +45,7 @@ export function TlZoomStage({
             className={cn(
               'block h-auto animate-in rounded-[3px] bg-white duration-200 fade-in-0 motion-reduce:animate-none',
               fits
-                ? cn(
-                    'max-h-[calc(min(60dvh,620px)-64px)] w-auto max-w-full',
-                    fitClassName,
-                  )
+                ? 'w-auto max-w-full max-h-[calc(100cqh-48px)]'
                 : 'w-full max-w-none',
               imageClassName,
             )}

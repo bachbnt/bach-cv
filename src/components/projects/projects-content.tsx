@@ -4,11 +4,12 @@
 
 'use client';
 
-import { useMemo, useState } from 'react';
+import { cn } from 'cn';
+import dynamic from 'next/dynamic';
+import { useState } from 'react';
 import { DataState } from '@/components/data-state';
 import { FeaturedProject } from '@/components/projects/featured-project';
 import { ProjectGrid } from '@/components/projects/project-grid';
-import { ScreenshotsDialog } from '@/components/projects/screenshots-dialog';
 import {
   PROJECTS_HEADING,
   ProjectsSkeleton,
@@ -16,19 +17,22 @@ import {
 import { projectsCopy } from '@/content/copy/projects';
 import { useCopy } from '@/lib/i18n/copy';
 import type { Doc } from '@/lib/content/schema';
-import { cn } from 'cn';
 import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { highlighted } from '@/lib/derive/highlighted';
 
-/** Featured projects (by rank), then every project with the kind filter. */
+const ScreenshotsDialog = dynamic(
+  () =>
+    import('@/components/projects/screenshots-dialog').then(
+      (m) => m.ScreenshotsDialog,
+    ),
+  { ssr: false },
+);
+
 export function ProjectsContent() {
   const copy = useCopy(projectsCopy);
   const projectsQuery = useContentQuery('projects');
-  const { data: skillList = [] } = useContentQuery('skills');
-  const skills = useMemo(
-    () => new Map(skillList.map((s) => [s.id, s])),
-    [skillList],
-  );
+  const skills = useSkillMap();
   const [active, setActive] = useState<Doc<'projects'> | null>(null);
   const [open, setOpen] = useState(false);
 

@@ -52,8 +52,6 @@ export function ProjectsToolbar({ view }: { view: ProjectView }) {
   const [sortOpen, setSortOpen] = useState(false);
   const { groups, sort, search } = view;
   const techMore = view.tech.more;
-  const showMore =
-    moreOpen || techMore.some((o) => groups.tech.selected.includes(o.value));
   const anyFilter = Object.values(groups).some((group) => group.visible);
   const active = activeFilterCount(groups);
   if (!anyFilter && !sort.visible && !search.visible) return null;
@@ -99,7 +97,7 @@ export function ProjectsToolbar({ view }: { view: ProjectView }) {
           <PopoverContent
             align='start'
             aria-label={copy.filters.title}
-            className='w-[min(440px,calc(100vw-24px))] gap-4 rounded-2xl border bg-card p-4 text-foreground'
+            className='w-[min(440px,calc(100vw-24px))] max-h-(--available-height) overflow-y-auto overscroll-contain gap-4 rounded-2xl border bg-card p-4 text-foreground'
           >
             {groups.kind.visible && (
               <Section label={copy.filters.kind}>
@@ -153,7 +151,7 @@ export function ProjectsToolbar({ view }: { view: ProjectView }) {
             )}
             {groups.tech.visible && (
               <Section label={copy.filters.tech}>
-                {[...view.tech.top, ...(showMore ? techMore : [])].map(
+                {[...view.tech.top, ...(moreOpen ? techMore : [])].map(
                   (option) => (
                     <ProjectFilterChip
                       key={option.value}
@@ -167,11 +165,11 @@ export function ProjectsToolbar({ view }: { view: ProjectView }) {
                 {techMore.length > 0 && (
                   <button
                     type='button'
-                    aria-expanded={showMore}
-                    onClick={() => setMoreOpen(!showMore)}
+                    aria-expanded={moreOpen}
+                    onClick={() => setMoreOpen(!moreOpen)}
                     className={cn(TEXT_BUTTON, 'px-2')}
                   >
-                    {showMore ? copy.filters.fewer : copy.filters.more}
+                    {moreOpen ? copy.filters.fewer : copy.filters.more}
                   </button>
                 )}
               </Section>
@@ -189,7 +187,7 @@ export function ProjectsToolbar({ view }: { view: ProjectView }) {
           <PopoverContent
             align='start'
             aria-label={copy.sortLabel}
-            className='w-[min(260px,calc(100vw-24px))] gap-0 rounded-2xl border bg-card p-1.5 text-foreground'
+            className='w-[min(260px,calc(100vw-24px))] max-h-(--available-height) overflow-y-auto overscroll-contain gap-0 rounded-2xl border bg-card p-1.5 text-foreground'
           >
             <div role='radiogroup' aria-label={copy.sortLabel}>
               {sort.options.map((value) => (

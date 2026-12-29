@@ -92,12 +92,7 @@ export function TlViewer({
         actions={actions}
         end={nav && <TlNavTools {...nav} />}
       />
-      <TlZoomStage
-        image={image}
-        zoom={zoom}
-        imageClassName={imageClassName}
-        fitClassName='max-[700px]:max-h-[calc(100dvh-340px)]'
-      />
+      <TlZoomStage image={image} zoom={zoom} imageClassName={imageClassName} />
 
       {many && (
         <div
@@ -121,7 +116,7 @@ export function TlViewer({
                 fill
                 sizes='56px'
                 unoptimized
-                className='object-cover object-top'
+                className='object-contain'
               />
             </button>
           ))}

@@ -181,6 +181,8 @@ helpers in `components/payment/*`, `components/projects/project-helpers.ts`. Loa
 `projects` settings, the address and the last choice) are `hooks/use-project-view.ts` and `lib/derive/project-view.ts`, the same in every skin; the shared checks are
 `tests/automation/support/projects-view-suite.ts`, called by `dev-projects-view.spec.ts`.
 
+The two menus use the available height of the popover and scroll when the list of flags is long.
+
 **Status of a project.** Each cover (the card, the featured card, the card on Home) carries `ui/dev-status.tsx` in its top left corner: a token of the editor, `status: ongoing`, mono, a full green dot while
 it goes on and a grey check once it is done (`statusOf`, the words are `projectsCopy.statuses` and `filters.status`, lowercased by CSS). It lies beside the cover's button, not in it, so a reader gets it; both words
 are stacked in one cell, one unseen, so the token is the same size for both and in both languages. `tests/automation/support/project-status-suite.ts` checks it.

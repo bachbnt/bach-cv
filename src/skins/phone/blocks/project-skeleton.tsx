@@ -4,6 +4,7 @@
 
 'use client';
 
+import { SKELETON_COUNTS } from '@/lib/derive/skeleton-counts';
 import {
   PROJECT_LIST_CARD,
   PROJECT_ROW_FRAME,
@@ -13,67 +14,23 @@ import { ProjectsPane } from '@/skins/phone/blocks/projects-pane';
 import { useWideScreen } from '@/skins/phone/blocks/use-wide-screen';
 import { PhSkeleton } from '@/skins/phone/ui/ph-skeleton';
 
-/**
- * The rows of the list as the seed has them, in the order of "Featured first": whether the project is featured (a chip more, which can make
- * the period wrap) and how long its period is (a long one wraps under the chips on a phone) and the widths of its technologies (which can wrap to a second line). The rows of the loaded page are not all alike, so
- * neither are these, and the list ends where the loaded one would not end early.
- */
-const ROWS: { featured: boolean; long: boolean; tags: string[] }[] = [
-  { featured: true, long: true, tags: ['w-16', 'w-[4.5rem]'] },
-  {
-    featured: true,
-    long: true,
-    tags: ['w-16', 'w-[4.75rem]', 'w-[3.25rem]', 'w-[4.5rem]'],
-  },
-  {
-    featured: true,
-    long: true,
-    tags: ['w-14', 'w-[4.25rem]', 'w-16', 'w-[3.75rem]'],
-  },
-  { featured: true, long: true, tags: ['w-[4.25rem]', 'w-[3.25rem]'] },
-  {
-    featured: false,
-    long: true,
-    tags: ['w-[4.75rem]', 'w-[4.25rem]', 'w-[5.25rem]', 'w-[4.75rem]', 'w-9'],
-  },
-  {
-    featured: false,
-    long: false,
-    tags: ['w-[3.75rem]', 'w-[3.25rem]', 'w-[6.5rem]', 'w-[3.75rem]'],
-  },
-  {
-    featured: false,
-    long: true,
-    tags: ['w-16', 'w-[3.25rem]', 'w-20', 'w-[3.25rem]'],
-  },
-  {
-    featured: false,
-    long: false,
-    tags: ['w-16', 'w-[4.25rem]', 'w-14', 'w-[4.75rem]', 'w-16', 'w-[4.5rem]'],
-  },
-  {
-    featured: false,
-    long: false,
-    tags: ['w-[4.5rem]', 'w-14', 'w-[4.25rem]', 'w-16'],
-  },
-  {
-    featured: false,
-    long: true,
-    tags: ['w-[4.5rem]', 'w-16', 'w-20', 'w-[4.25rem]', 'w-[3.75rem]'],
-  },
+// Alternate the widths so the rows wrap the way technology chips do.
+const TAG_ROWS = [
+  ['w-16', 'w-20', 'w-[4.5rem]', 'w-14'],
+  ['w-16', 'w-[4.75rem]', 'w-[3.25rem]', 'w-[4.5rem]'],
+  ['w-[4.75rem]', 'w-[4.25rem]', 'w-[5.25rem]', 'w-[4.75rem]', 'w-9'],
 ];
 
 /** A row of the list before its project arrives: the tile, the name, the kind, the chips (featured, status, period: the room of the status chip is kept) and the technologies. */
-function RowSkeleton({
-  row,
-  first,
-}: {
-  row: (typeof ROWS)[number];
-  first: boolean;
-}) {
+function RowSkeleton({ index }: { index: number }) {
+  const featured = index < SKELETON_COUNTS.featured;
+  const tags =
+    index === 0
+      ? ['w-16', 'w-20', 'w-[5.5rem]', 'w-[6.5rem]', 'w-9']
+      : TAG_ROWS[index % TAG_ROWS.length];
   return (
     <li
-      data-skeleton={first ? 'item' : undefined}
+      data-skeleton={index === 0 ? 'item' : undefined}
       className={PROJECT_ROW_FRAME}
     >
       <PhSkeleton className='size-12 shrink-0 rounded-ph-inner' />
@@ -81,18 +38,19 @@ function RowSkeleton({
         <PhSkeleton className='h-[22px] w-2/5' />
         <PhSkeleton className='mt-0.5 h-[21px] w-3/5' />
         <div className='mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5'>
-          {row.featured && <PhSkeleton className='h-7 w-24' />}
+          {featured && <PhSkeleton className='h-7 w-24' />}
           <PhSkeleton className='h-7 w-[6.25rem]' />
           <PhSkeleton
-            className={`h-[21px] ${row.long ? 'w-[9.5rem]' : 'w-20'}`}
+            className={`h-[21px] ${featured || index % 2 === 0 ? 'w-[9.5rem]' : 'w-20'}`}
           />
         </div>
         <div className='mt-2.5 flex flex-wrap gap-1.5'>
-          {row.tags.map((width, i) => (
+          {tags.map((width, i) => (
             <PhSkeleton key={i} className={`h-7 ${width}`} />
           ))}
         </div>
       </div>
+      <PhSkeleton className='size-5 shrink-0 self-center @min-[900px]:hidden' />
     </li>
   );
 }
@@ -136,7 +94,7 @@ function DetailSkeleton() {
 
 /**
  * The page before the projects arrive, drawn on the same grid as the loaded one so that nothing moves when they do: the count line, the search
- * field with the two round buttons, the card of ten rows, and, from 900 px, the card of the open project with the shape of its detail.
+ * field with the two round buttons, the list, and, from 900 px, the card of the open project with the shape of its detail.
  */
 export function ProjectSkeleton() {
   const wide = useWideScreen();
@@ -155,8 +113,8 @@ export function ProjectSkeleton() {
         </div>
         <div className='mt-5'>
           <ol className={PROJECT_LIST_CARD}>
-            {ROWS.map((row, i) => (
-              <RowSkeleton key={i} row={row} first={i === 0} />
+            {Array.from({ length: SKELETON_COUNTS.projects }, (_, i) => (
+              <RowSkeleton key={i} index={i} />
             ))}
           </ol>
         </div>

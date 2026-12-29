@@ -2,18 +2,9 @@
  * Copyright (c) 2026 bachbnt. All rights reserved.
  */
 
+import { SKELETON_COUNTS } from '@/lib/derive/skeleton-counts';
 import { cn } from '@/lib/utils';
 import { TvSkeleton } from '@/skins/trade/ui/tv-skeleton';
-
-/**
- * The card heights of a typical list of three certificates: on a phone the picture sits over the text, so a card is taller; from 720px of the box
- * the date rail comes in and a card is one height.
- */
-const CARDS = [
-  'h-[184px] @[720px]:h-[140px]',
-  'h-[206px] @[720px]:h-[140px]',
-  'h-[206px] @[720px]:h-[140px]',
-];
 
 /**
  * The certificates while they load, laid out as the loaded page is: the control row (the issuer chips, the order and density switches, the
@@ -43,11 +34,14 @@ export function DataCertsSkeleton() {
       <div className='@container border-t border-tv-line'>
         <div className='grid gap-1 p-3.5'>
           <div>
-            {CARDS.map((height, i) => (
+            {Array.from({ length: SKELETON_COUNTS.certificates }, (_, i) => (
               <div key={i} className='pb-3 last:pb-0'>
                 <TvSkeleton
                   data-skeleton={i === 0 ? 'item' : undefined}
-                  className={cn('@[720px]:ml-[108px]', height)}
+                  className={cn(
+                    '@[720px]:ml-[108px] @[720px]:h-[140px] max-[359px]:h-[230px]',
+                    i < 2 ? 'h-[184px]' : 'h-[206px]',
+                  )}
                 />
               </div>
             ))}

@@ -4,13 +4,13 @@
 
 'use client';
 
-import { useMemo } from 'react';
 import { formatIssued } from '@/components/certificates/format-issued';
 import { toneOf } from '@/components/projects/project-helpers';
 import { certificatesCopy } from '@/content/copy/certificates';
 import { useCopy } from '@/lib/i18n/copy';
 import { useLang } from '@/lib/i18n/language';
 import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { DevCertificateCard } from '@/skins/dev/blocks/certificate-card';
 import { useDevOverlays } from '@/skins/dev/shell/dev-overlay-context';
 
@@ -24,11 +24,7 @@ export function DevCertificateGallery() {
   const { lang } = useLang();
   const { openViewer } = useDevOverlays();
   const { data: certificates = [] } = useContentQuery('certificates');
-  const { data: skills = [] } = useContentQuery('skills');
-  const skillById = useMemo(
-    () => new Map(skills.map((s) => [s.id, s])),
-    [skills],
-  );
+  const skillById = useSkillMap();
 
   const pictured = certificates.filter((c) => c.image);
   const open = (id: string) => {

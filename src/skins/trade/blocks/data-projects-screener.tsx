@@ -30,7 +30,7 @@ import { DataScreenerBar } from '@/skins/trade/blocks/data-screener-bar';
 import { DataSegmented } from '@/skins/trade/blocks/data-segmented';
 import { useFlip } from '@/skins/trade/blocks/data-use-flip';
 import { useScreenshotsDialog } from '@/skins/trade/blocks/use-screenshots-dialog';
-import { useSkillMap } from '@/skins/trade/blocks/use-skill-map';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { TvButton } from '@/skins/trade/ui/tv-button';
 import { TvDataState } from '@/skins/trade/ui/tv-data-state';

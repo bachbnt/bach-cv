@@ -78,79 +78,60 @@ const valuesOf = (
   }
 };
 
-/** Between the groups it is "and"; inside one it is "or", except for the technologies, which narrow the list as more are picked. */
-const matches = (
-  project: Project,
-  filters: ProjectFilters,
-  skills?: Skills,
-  words: string[] = foldText(filters.text).split(/\s+/).filter(Boolean),
-): boolean => {
-  if (
-    !filters.tech.every((id) => valuesOf(project, 'tech', skills).includes(id))
-  )
-    return false;
-  for (const group of ['platform', 'kind', 'status'] as const) {
-    const wanted: string[] = filters[group];
-    if (
-      wanted.length > 0 &&
-      !valuesOf(project, group).some((value) => wanted.includes(value))
-    )
-      return false;
-  }
-  if (words.length === 0) return true;
-  const haystack = foldText(
-    [
-      project.name,
-      project.summary,
-      ...valuesOf(project, 'tech', skills).map(
-        (id) => skills?.get(id)?.name ?? id,
-      ),
-    ].join(' '),
-  );
-  return words.every((word) => haystack.includes(word));
-};
-
-export const filterProjects = (
-  projects: Project[],
-  filters: ProjectFilters,
-  skills?: Skills,
-): Project[] => {
-  const words = foldText(filters.text).split(/\s+/).filter(Boolean);
-  return projects.filter((project) => matches(project, filters, skills, words));
-};
-
 /**
- * How many projects each choice would show: the ones that pass every other filter and have the value (for the technologies, the ones that
- * also use everything already picked), so a choice that would show nothing says 0 before it is clicked.
+ * A project that misses one group can still count towards that group's choices.
+ * Text and technologies always narrow every count, even the next technology.
  */
-export const facetCounts = (
+export function matchProjects(
   projects: Project[],
   filters: ProjectFilters,
   skills?: Skills,
-): Record<FilterGroup, Map<string, number>> => {
-  const counts = Object.fromEntries(
-    FILTER_GROUPS.map((group) => [group, new Map<string, number>()]),
-  ) as Record<FilterGroup, Map<string, number>>;
-  for (const group of FILTER_GROUPS) {
-    const others = { ...filters, [group]: [] };
-    for (const project of filterProjects(projects, others, skills)) {
-      if (
-        group === 'tech' &&
-        !filters.tech.every((id) =>
-          valuesOf(project, 'tech', skills).includes(id),
-        )
-      )
-        continue;
-      for (const value of valuesOf(project, group, skills))
-        counts[group].set(value, (counts[group].get(value) ?? 0) + 1);
+) {
+  const shown: Project[] = [];
+  const counts: Record<FilterGroup, Map<string, number>> = {
+    tech: new Map(),
+    platform: new Map(),
+    kind: new Map(),
+    status: new Map(),
+  };
+  const words = foldText(filters.text).split(/\s+/).filter(Boolean);
+  const count = (group: FilterGroup, values: string[]) => {
+    const bucket = counts[group];
+    for (const value of values) bucket.set(value, (bucket.get(value) ?? 0) + 1);
+  };
+
+  for (const project of projects) {
+    const tech = valuesOf(project, 'tech', skills);
+    if (!filters.tech.every((id) => tech.includes(id))) continue;
+    if (words.length) {
+      const names = tech.map((id) => skills?.get(id)?.name ?? id);
+      const text = foldText(
+        [project.name, project.summary, ...names].join(' '),
+      );
+      if (!words.every((word) => text.includes(word))) continue;
+    }
+
+    const status = statusOf(project);
+    const inKind = !filters.kind.length || filters.kind.includes(project.kind);
+    const inStatus = !filters.status.length || filters.status.includes(status);
+    const onPlatform =
+      !filters.platform.length ||
+      project.platforms.some((p) => filters.platform.includes(p));
+
+    if (inKind && inStatus) count('platform', project.platforms);
+    if (inKind && onPlatform) count('status', [status]);
+    if (inStatus && onPlatform) count('kind', [project.kind]);
+    if (inKind && inStatus && onPlatform) {
+      shown.push(project);
+      count('tech', tech);
     }
   }
-  return counts;
-};
+  return { shown, counts };
+}
 
-export interface TechOption {
-  id: string;
-  name: string;
+export interface ProjectChoice {
+  value: string;
+  label: string;
   /** how many projects use it */
   count: number;
 }
@@ -159,24 +140,33 @@ export interface TechOption {
 export const techOptions = (
   projects: Project[],
   skills: Skills,
-): TechOption[] => {
+): ProjectChoice[] => {
   const counts = new Map<string, number>();
   for (const project of projects)
     for (const id of project.technologies)
       if (skills.has(id)) counts.set(id, (counts.get(id) ?? 0) + 1);
   return [...counts]
-    .map(([id, count]) => ({ id, name: skills.get(id)?.name ?? id, count }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    .map(([id, count]) => ({
+      value: id,
+      label: skills.get(id)?.name ?? id,
+      count,
+    }))
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 };
 
 /** The technologies to show at first: the most used `max`, and any that is picked; the rest wait behind "More". */
 export const splitTechOptions = (
-  options: TechOption[],
+  options: ProjectChoice[],
   selected: string[],
   max = 8,
-): { top: TechOption[]; more: TechOption[] } => {
-  const top = options.filter((o, i) => i < max || selected.includes(o.id));
-  return { top, more: options.filter((o) => !top.includes(o)) };
+): { top: ProjectChoice[]; more: ProjectChoice[] } => {
+  const top: ProjectChoice[] = [];
+  const more: ProjectChoice[] = [];
+  options.forEach((option, index) => {
+    if (index < max || selected.includes(option.value)) top.push(option);
+    else more.push(option);
+  });
+  return { top, more };
 };
 
 export const toggleValue = <T extends string>(values: T[], value: T): T[] =>
@@ -473,9 +463,7 @@ export function resolveProjectView({
   }
 
   const search = config.filters.search;
-  const text = search.enabled
-    ? (url.q ?? saved.q ?? search.default).trim()
-    : '';
+  const text = search.enabled ? (url.q ?? saved.q ?? search.default) : '';
 
   return {
     sort,
@@ -484,7 +472,7 @@ export function resolveProjectView({
       platform: groups.platform.values as Platform[],
       kind: groups.kind.values as Kind[],
       status: groups.status.values as ProjectStatus[],
-      text,
+      text: text.trim(),
     },
     groups,
     search: { visible: search.enabled, value: text },

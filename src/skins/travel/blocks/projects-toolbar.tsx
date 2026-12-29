@@ -117,8 +117,6 @@ export function TlProjectsToolbar({ view }: { view: ProjectView }) {
   const [sortOpen, setSortOpen] = useState(false);
   const { groups, sort, search } = view;
   const techMore = view.tech.more;
-  const showMore =
-    moreOpen || techMore.some((o) => groups.tech.selected.includes(o.value));
   const anyFilter = Object.values(groups).some((group) => group.visible);
   const active = activeFilterCount(groups);
   if (!anyFilter && !sort.visible && !search.visible) return null;
@@ -164,7 +162,7 @@ export function TlProjectsToolbar({ view }: { view: ProjectView }) {
           <PopoverContent
             align='start'
             aria-label={copy.filters.title}
-            className='w-[min(460px,calc(100vw-24px))] gap-3 rounded-2xl border border-tl-line bg-tl-panel p-3.5 text-tl-ink ring-0'
+            className='w-[min(460px,calc(100vw-24px))] max-h-(--available-height) overflow-y-auto overscroll-contain gap-3 rounded-2xl border border-tl-line bg-tl-panel p-3.5 text-tl-ink ring-0'
           >
             {groups.kind.visible && (
               <Row label={copy.filters.kind}>
@@ -217,7 +215,7 @@ export function TlProjectsToolbar({ view }: { view: ProjectView }) {
             )}
             {groups.tech.visible && (
               <Row label={copy.filters.tech}>
-                {[...view.tech.top, ...(showMore ? techMore : [])].map((o) => (
+                {[...view.tech.top, ...(moreOpen ? techMore : [])].map((o) => (
                   <Choice
                     key={o.value}
                     tag
@@ -230,11 +228,11 @@ export function TlProjectsToolbar({ view }: { view: ProjectView }) {
                 {techMore.length > 0 && (
                   <button
                     type='button'
-                    aria-expanded={showMore}
-                    onClick={() => setMoreOpen(!showMore)}
+                    aria-expanded={moreOpen}
+                    onClick={() => setMoreOpen(!moreOpen)}
                     className={TEXT_BUTTON}
                   >
-                    {showMore ? copy.filters.fewer : copy.filters.more}
+                    {moreOpen ? copy.filters.fewer : copy.filters.more}
                   </button>
                 )}
               </Row>
@@ -255,7 +253,7 @@ export function TlProjectsToolbar({ view }: { view: ProjectView }) {
           <PopoverContent
             align='start'
             aria-label={copy.sortLabel}
-            className='w-[min(250px,calc(100vw-24px))] gap-0 rounded-2xl border border-tl-line bg-tl-panel p-1.5 text-tl-ink ring-0'
+            className='w-[min(250px,calc(100vw-24px))] max-h-(--available-height) overflow-y-auto overscroll-contain gap-0 rounded-2xl border border-tl-line bg-tl-panel p-1.5 text-tl-ink ring-0'
           >
             <div role='radiogroup' aria-label={copy.sortLabel}>
               {sort.options.map((value) => (

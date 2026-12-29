@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 
 const openScreenshots = async (page: Page) => {
   await gotoSkin(page, '/projects');
-  const opener = page.getByRole('button', { name: '7 screenshots' }).first();
+  const opener = page.getByRole('button', { name: '13 screenshots' }).first();
   await opener.click();
   return opener;
 };
@@ -31,7 +31,7 @@ test.describe('the dialog of the skin', () => {
   }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await openScreenshots(page);
-    const win = page.getByRole('dialog', { name: 'VenusAI' });
+    const win = page.getByRole('dialog', { name: 'BoardgamesHNT' });
     await expect(win).toBeVisible();
     await expect(win).toHaveAttribute('data-slot', 'tv-dialog');
     await expect(win).toHaveCSS('border-top-width', '1px');
@@ -52,14 +52,14 @@ test.describe('the dialog of the skin', () => {
     page,
   }) => {
     await openScreenshots(page);
-    const win = page.getByRole('dialog', { name: 'VenusAI' });
+    const win = page.getByRole('dialog', { name: 'BoardgamesHNT' });
     await expect(win).toHaveCSS('transition-property', /opacity/);
     await page.keyboard.press('Escape');
     await expect(win).toBeHidden();
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.getByRole('button', { name: '7 screenshots' }).first().click();
-    await expect(page.getByRole('dialog', { name: 'VenusAI' })).toHaveCSS(
+    await page.getByRole('button', { name: '13 screenshots' }).first().click();
+    await expect(page.getByRole('dialog', { name: 'BoardgamesHNT' })).toHaveCSS(
       'transition-property',
       'none',
     );
@@ -71,32 +71,32 @@ test.describe('the picture viewer', () => {
     page,
   }) => {
     const opener = await openScreenshots(page);
-    const win = page.getByRole('dialog', { name: 'VenusAI' });
+    const win = page.getByRole('dialog', { name: 'BoardgamesHNT' });
     await expect(
       win.getByRole('toolbar', { name: 'Picture tools' }),
     ).toBeVisible();
-    await expect(win.getByText('1 of 7')).toBeVisible();
+    await expect(win.getByText('1 of 13')).toBeVisible();
     const strip = win.getByRole('group', { name: 'All screenshots' });
-    await expect(strip.getByRole('button')).toHaveCount(7);
+    await expect(strip.getByRole('button')).toHaveCount(13);
     await expect(strip.getByRole('button').first()).toHaveAttribute(
       'aria-current',
       'true',
     );
     await page.keyboard.press('ArrowRight');
-    await expect(win.getByText('2 of 7')).toBeVisible();
+    await expect(win.getByText('2 of 13')).toBeVisible();
     await expect(strip.getByRole('button').nth(1)).toHaveAttribute(
       'aria-current',
       'true',
     );
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
-    await expect(win.getByText('7 of 7')).toBeVisible();
+    await expect(win.getByText('13 of 13')).toBeVisible();
     await strip.getByRole('button', { name: 'Go to screenshot 4' }).click();
-    await expect(win.getByText('4 of 7')).toBeVisible();
+    await expect(win.getByText('4 of 13')).toBeVisible();
     await win.getByRole('button', { name: 'Next screenshot' }).click();
-    await expect(win.getByText('5 of 7')).toBeVisible();
+    await expect(win.getByText('5 of 13')).toBeVisible();
     await win.getByRole('button', { name: 'Previous screenshot' }).click();
-    await expect(win.getByText('4 of 7')).toBeVisible();
+    await expect(win.getByText('4 of 13')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(win).toBeHidden();
     await expect(opener).toBeFocused();
@@ -106,14 +106,14 @@ test.describe('the picture viewer', () => {
     page,
   }) => {
     await openScreenshots(page);
-    const win = page.getByRole('dialog', { name: 'VenusAI' });
+    const win = page.getByRole('dialog', { name: 'BoardgamesHNT' });
     const level = win.getByRole('img', { name: /^Zoom \d+%$/ });
     await expect(level).toHaveText('100%');
     await expect(win.getByRole('button', { name: 'Zoom out' })).toBeDisabled();
     await expect(
       win.getByRole('button', { name: 'Fit to window' }),
     ).toBeDisabled();
-    const picture = win.locator('img[alt^="VenusAI screenshot"]');
+    const picture = win.locator('img[alt^="BoardgamesHNT screenshot"]');
     const fit = (await picture.boundingBox())!.width;
     await win.getByRole('button', { name: 'Zoom in' }).click();
     await expect(level).toHaveText('150%');
@@ -145,14 +145,14 @@ test.describe('the picture viewer', () => {
       .click();
     const win = page.getByRole('dialog');
     await expect(win).toBeVisible();
-    await expect(win.getByText('1 of 3')).toBeVisible();
+    await expect(win.getByText('1 of 4')).toBeVisible();
     await expect(
       win.getByRole('toolbar').getByRole('link', { name: 'Open PDF' }),
     ).toHaveAttribute('target', '_blank');
     // one picture, so no strip of thumbnails
     await expect(win.getByRole('group')).toHaveCount(0);
     await page.keyboard.press('ArrowRight');
-    await expect(win.getByText('2 of 3')).toBeVisible();
+    await expect(win.getByText('2 of 4')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(win).toBeHidden();
   });
@@ -161,15 +161,15 @@ test.describe('the picture viewer', () => {
     await page.addInitScript(() => localStorage.setItem('bach-cv-lang', 'vi'));
     await gotoSkin(page, '/projects');
     await page
-      .getByRole('button', { name: '7 ảnh chụp màn hình' })
+      .getByRole('button', { name: '13 ảnh chụp màn hình' })
       .first()
       .click();
-    const win = page.getByRole('dialog', { name: 'VenusAI' });
+    const win = page.getByRole('dialog', { name: 'BoardgamesHNT' });
     await expect(win.getByRole('button', { name: 'Phóng to' })).toBeVisible();
     await expect(
       win.getByRole('toolbar', { name: 'Công cụ xem ảnh' }),
     ).toBeVisible();
-    await expect(win.getByText('1 / 7')).toBeVisible();
+    await expect(win.getByText('1 / 13')).toBeVisible();
   });
 });
 

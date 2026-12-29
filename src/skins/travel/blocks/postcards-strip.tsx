@@ -5,11 +5,12 @@
 'use client';
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useMemo, useRef, type CSSProperties } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import { projectsCopy } from '@/content/copy/projects';
 import { travelPostcardsCopy } from '@/content/copy/travel-postcards';
 import { useCopy } from '@/lib/i18n/copy';
 import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { Postcard } from '@/skins/travel/blocks/postcard';
 import { PostcardsSkeleton } from '@/skins/travel/blocks/postcards-skeleton';
 import { TlProjectsToolbar } from '@/skins/travel/blocks/projects-toolbar';
@@ -32,11 +33,7 @@ export function PostcardsStrip() {
   const words = useCopy(travelPostcardsCopy).projects;
   const reduced = useReducedMotion();
   const projectsQuery = useContentQuery('projects');
-  const { data: skillList = [] } = useContentQuery('skills');
-  const skills = useMemo(
-    () => new Map(skillList.map((s) => [s.id, s])),
-    [skillList],
-  );
+  const skills = useSkillMap();
   const [openScreenshots, dialog] = useScreenshotsDialog();
   const strip = useRef<HTMLUListElement>(null);
 

@@ -5,15 +5,14 @@
 'use client';
 
 import { IntentLink } from '@/components/intent-link';
-import { useMemo } from 'react';
 import { CardsSkeleton } from '@/components/cards-skeleton';
 import { LoadingBlock } from '@/components/loading-block';
 import { ProjectCover } from '@/components/projects/project-cover';
-import { ProjectStatus } from '@/components/projects/project-status';
 import { skillsOf } from '@/components/projects/project-helpers';
 import { homeProjectsCopy } from '@/content/copy/home-projects';
 import { useCopy } from '@/lib/i18n/copy';
 import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import {
   HOME_PROJECTS,
   featuredProjects,
@@ -25,11 +24,7 @@ export function HomeProjects() {
   const copy = useCopy(homeProjectsCopy);
   const projectsQuery = useContentQuery('projects');
   const projects = projectsQuery.data ?? [];
-  const { data: skillList = [] } = useContentQuery('skills');
-  const skills = useMemo(
-    () => new Map(skillList.map((s) => [s.id, s])),
-    [skillList],
-  );
+  const skills = useSkillMap();
   const featured = featuredProjects(projects);
   // featured projects are an extra, so with none (or if they fail to load) the section is simply left out
   if (projectsQuery.isError || (!projectsQuery.isPending && !featured.length))
@@ -62,14 +57,11 @@ export function HomeProjects() {
             const href = projectHref(project);
             const card = (
               <>
-                <div className='relative overflow-hidden'>
-                  <ProjectCover
-                    project={project}
-                    firstSkill={tags[0]}
-                    className='h-[300px] transition-transform duration-[600ms] ease-[cubic-bezier(.2,.7,.2,1)] motion-safe:group-hover:scale-105 motion-reduce:transition-none'
-                  />
-                  <ProjectStatus project={project} />
-                </div>
+                <ProjectCover
+                  project={project}
+                  firstSkill={tags[0]}
+                  className='h-[300px]'
+                />
                 <div className='flex flex-col gap-2 px-7 pt-6 pb-7'>
                   <h3 className='text-[22px]'>{project.name}</h3>
                   {project.summary && (

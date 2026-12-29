@@ -91,12 +91,7 @@ export function TvViewer({
         actions={actions}
         end={nav && <TvNavTools {...nav} />}
       />
-      <TvZoomStage
-        image={image}
-        zoom={zoom}
-        imageClassName={imageClassName}
-        fitClassName='max-[700px]:max-h-[calc(100dvh-300px)]'
-      />
+      <TvZoomStage image={image} zoom={zoom} imageClassName={imageClassName} />
 
       {many && (
         <div
@@ -120,7 +115,7 @@ export function TvViewer({
                 fill
                 sizes='56px'
                 unoptimized
-                className='object-cover object-top'
+                className='object-contain'
               />
             </button>
           ))}

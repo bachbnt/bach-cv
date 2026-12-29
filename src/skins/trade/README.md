@@ -202,6 +202,7 @@ ui/                 tv-root, tv-button, tv-chip, tv-toggle-chip, tv-field, tv-me
   phone); the picture viewer (`overlay-viewer.tsx`: zoom, fit, previous and next, thumbnails, arrow keys), the screenshots
   (`overlay-screenshots.tsx`), the QR window as a deposit dialog (`overlay-qr-dialog.tsx`) and the CV window (`overlay-cv-dialog.tsx`,
   `overlay-cv-sheets.tsx`: Download PDF, page counter, zoom, with `buildBlocks` and `paginate` of the Standard preview) all use it.
+  The image and QR code fit the height of their stage as the toolbar wraps or the screen rotates.
   **They are one family**: the same toolbar (`overlay-toolbar.tsx` with `overlay-zoom-tools.tsx`, `overlay-nav-tools.tsx` and the icon
   button `overlay-tool-button.tsx`, which carries the accessible name and the tooltip): zoom on the left, a separator, the actions of the
   window (Open PDF, Copy number with Copy all details and Save QR, Download PDF), and previous / counter / next (or the page counter) at

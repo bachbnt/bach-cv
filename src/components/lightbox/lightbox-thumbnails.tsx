@@ -37,7 +37,7 @@ export function LightboxThumbnails({
       ref={row}
       role='group'
       aria-label={groupLabel}
-      className='flex gap-2 overflow-x-auto border-t px-5 py-3'
+      className='flex min-w-0 shrink-0 items-center gap-2 overflow-x-auto overscroll-x-contain border-t px-3 py-2 min-[540px]:border-r [@media(max-height:520px)]:py-1.5'
     >
       {items.map((item, i) => (
         <button
@@ -46,7 +46,7 @@ export function LightboxThumbnails({
           aria-label={item.label}
           aria-current={i === current}
           onClick={() => onSelect(i)}
-          className='relative size-14 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 border-transparent bg-white opacity-60 transition-[opacity,border-color] hover:opacity-100 active:opacity-100 aria-[current=true]:border-foreground aria-[current=true]:opacity-100 pointer-coarse:size-16'
+          className='relative size-14 shrink-0 [@media(max-height:520px)]:size-11 cursor-pointer overflow-hidden rounded-lg border-2 border-transparent bg-white opacity-60 transition-[opacity,border-color] hover:opacity-100 active:opacity-100 aria-[current=true]:border-foreground aria-[current=true]:opacity-100 pointer-coarse:size-16'
         >
           <Image
             src={item.src}
@@ -54,7 +54,7 @@ export function LightboxThumbnails({
             fill
             sizes='64px'
             unoptimized
-            className='object-cover object-top'
+            className='object-contain'
           />
         </button>
       ))}

@@ -27,7 +27,7 @@ and untracked) and the real content, copy and behaviour were read from the Stand
 skin) and the page opens in "Featured first" unless the owner says otherwise. Above the list: the count and Clear filters, the search field, the Filters and Sort buttons
 and the filters that are on as chips that remove themselves. A phone opens Filters and Sort as bottom sheets, a tablet as popovers under the buttons (they never cover the
 detail pane; `blocks/raise-toolbar.ts` scrolls the toolbar up so the popover has room below it), and a project opens as its own screen on a phone (the list keeps its place)
-or in the pane at the right of a tablet. The selected row has an edge and a stronger ground, not only a colour. With `data-hinge` (an open device) the list and the
+or in the pane at the right of a tablet. Selected technologies stay visible even with the list collapsed. The filter chips use the localized skill index from `useSkillMap`. The selected row has an edge and a stronger ground, not only a colour. With `data-hinge` (an open device) the list and the
 detail are two equal halves with the crease between them (`blocks/projects-pane.tsx`). What scrolls the page is asked of the shell, not guessed: `usePhScreen().scroller`
 through `blocks/screen-scroller.ts` (the element when it has an overflow of its own, the document of a phone's window otherwise), `blocks/use-pane-fit.ts` cuts the open
 project to what that scroller shows, and a popover uses `collisionAvoidance` (`blocks/popover-avoidance.ts`) and `--available-height`, so that it always sits under its button and shrinks to the room left instead of flipping beside it.

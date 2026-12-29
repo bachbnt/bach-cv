@@ -4,13 +4,12 @@
 
 'use client';
 
-import { useMemo } from 'react';
 import { formatIssued } from '@/components/certificates/format-issued';
 import { certificatesCopy } from '@/content/copy/certificates';
 import type { Doc } from '@/lib/content/schema';
 import { useCopy } from '@/lib/i18n/copy';
 import { useLang } from '@/lib/i18n/language';
-import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { CertificateCard } from '@/skins/academic/blocks/certificate-card';
 import { useAcOverlays } from '@/skins/academic/shell/overlay-context';
 
@@ -26,11 +25,7 @@ export function CertificateGallery({
   const copy = useCopy(certificatesCopy);
   const { lang } = useLang();
   const { openViewer } = useAcOverlays();
-  const { data: skills = [] } = useContentQuery('skills');
-  const skillNames = useMemo(
-    () => new Map(skills.map((skill) => [skill.id, skill.name])),
-    [skills],
-  );
+  const skills = useSkillMap();
 
   const pictured = items.filter((certificate) => certificate.image);
   const open = (id: string) =>
@@ -64,7 +59,7 @@ export function CertificateGallery({
           position={index + 1}
           latest={index === 0}
           skills={certificate.skills.flatMap((id) => {
-            const name = skillNames.get(id);
+            const name = skills.get(id)?.name;
             return name ? [name] : [];
           })}
           onOpen={() => open(certificate.id)}

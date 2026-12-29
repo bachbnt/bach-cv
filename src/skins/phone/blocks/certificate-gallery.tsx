@@ -4,13 +4,12 @@
 
 'use client';
 
-import { useMemo } from 'react';
 import { formatIssued } from '@/components/certificates/format-issued';
 import { certificatesCopy } from '@/content/copy/certificates';
 import type { Doc } from '@/lib/content/schema';
 import { useCopy } from '@/lib/i18n/copy';
 import { useLang } from '@/lib/i18n/language';
-import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { cn } from '@/lib/utils';
 import { HINGE_PANES } from '@/skins/phone/blocks/hinge-panes';
 import { CertificateCard } from '@/skins/phone/blocks/certificate-card';
@@ -30,11 +29,7 @@ export function CertificateGallery({
   const copy = useCopy(certificatesCopy);
   const { lang } = useLang();
   const { openViewer } = usePhOverlays();
-  const { data: skills = [] } = useContentQuery('skills');
-  const skillsById = useMemo(
-    () => new Map(skills.map((skill) => [skill.id, skill])),
-    [skills],
-  );
+  const skillsById = useSkillMap();
 
   const pictured = items.filter((certificate) => certificate.image);
   const open = (id: string) =>

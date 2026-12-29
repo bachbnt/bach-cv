@@ -4,8 +4,9 @@
 
 'use client';
 
+import { SKELETON_COUNTS } from '@/lib/derive/skeleton-counts';
 import { ExternalLink } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import {
   CertificateCard,
   type CertificateSkill,
@@ -22,6 +23,7 @@ import { useCopy } from '@/lib/i18n/copy';
 import { useLang } from '@/lib/i18n/language';
 import { issuedNewestFirst } from '@/lib/derive/recency';
 import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 
 /** The certificates, with the loading, empty and error states of every data block. */
 export function CertificateList() {
@@ -38,7 +40,7 @@ export function CertificateList() {
         <>
           <Skeleton className='h-[441px] rounded-3xl min-[721px]:h-[390px]' />
           <CardsSkeleton
-            count={2}
+            count={SKELETON_COUNTS.certificates - 1}
             min={360}
             fit='fill'
             className='mt-6'
@@ -56,13 +58,9 @@ export function CertificateList() {
 function CertificateGallery({ items }: { items: Doc<'certificates'>[] }) {
   const copy = useCopy(certificatesCopy);
   const { lang } = useLang();
-  const { data: skills = [] } = useContentQuery('skills');
   const [index, setIndex] = useState<number | null>(null);
 
-  const skillById = useMemo(
-    () => new Map(skills.map((s) => [s.id, s])),
-    [skills],
-  );
+  const skillById = useSkillMap();
   const skillsOf = (ids: string[]): CertificateSkill[] =>
     ids.flatMap((id) => {
       const s = skillById.get(id);

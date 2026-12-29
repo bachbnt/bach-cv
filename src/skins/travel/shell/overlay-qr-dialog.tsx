@@ -141,7 +141,6 @@ export function TlQrDialog({
         }}
         zoom={zoom}
         testId='tl-qr-picture'
-        fitClassName='max-[700px]:max-h-[calc(100dvh-420px)]'
       />
       <div className='tl-table flex-none border-t border-tl-line bg-tl-chip/50 px-4 py-3'>
         <dl className='tl-ticket-edge m-0 grid grid-cols-2 rounded-2xl bg-tl-solid px-5 py-2.5 [overflow-wrap:anywhere] max-[460px]:grid-cols-1 max-[460px]:gap-1.5'>

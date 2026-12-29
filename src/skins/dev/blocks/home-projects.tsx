@@ -4,11 +4,11 @@
 
 'use client';
 
-import { useMemo } from 'react';
 import { devCopy } from '@/content/copy/dev';
 import { homeProjectsCopy } from '@/content/copy/home-projects';
 import { useCopy } from '@/lib/i18n/copy';
 import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { featuredProjects } from '@/lib/derive/home-lists';
 import { HomeProjectCard } from '@/skins/dev/blocks/home-project-card';
 import { HOME_PROJECTS_GRID } from '@/skins/dev/blocks/home-projects-grid';
@@ -22,11 +22,7 @@ export function HomeProjects() {
   const copy = useCopy(homeProjectsCopy);
   const dev = useCopy(devCopy);
   const projectsQuery = useContentQuery('projects');
-  const { data: skillList = [] } = useContentQuery('skills');
-  const skills = useMemo(
-    () => new Map(skillList.map((s) => [s.id, s])),
-    [skillList],
-  );
+  const skills = useSkillMap();
   const featured = featuredProjects(projectsQuery.data ?? []);
 
   // featured projects are an extra: with none, or if they fail to load, the section is left out

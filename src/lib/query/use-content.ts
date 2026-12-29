@@ -23,7 +23,12 @@ export function useContentQuery<N extends CollectionName>(
   name: N,
   options: { featuredFirst?: boolean } = {},
 ): UseQueryResult<Doc<N>[]> {
-  const query = useQuery(contentQueryOptions(name, options));
+  const { featuredFirst } = options;
+  const queryOptions = useMemo(
+    () => contentQueryOptions(name, { featuredFirst }),
+    [name, featuredFirst],
+  );
+  const query = useQuery(queryOptions);
   const { lang } = useLang();
   const data = useMemo(
     () =>

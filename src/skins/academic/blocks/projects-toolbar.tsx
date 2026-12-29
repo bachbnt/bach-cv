@@ -76,8 +76,6 @@ export function AcProjectsToolbar({ view }: { view: ProjectView }) {
   const [sortOpen, setSortOpen] = useState(false);
   const { groups, sort, search } = view;
   const techMore = view.tech.more;
-  const showMore =
-    moreOpen || techMore.some((o) => groups.tech.selected.includes(o.value));
   const anyFilter = Object.values(groups).some((group) => group.visible);
   const active = activeFilterCount(groups);
   if (!anyFilter && !sort.visible && !search.visible) return null;
@@ -145,7 +143,7 @@ export function AcProjectsToolbar({ view }: { view: ProjectView }) {
                 aria-label={copy.filters.title}
                 className={cn(
                   AC_SHEET,
-                  'w-[min(520px,calc(100vw-24px))] gap-4',
+                  'w-[min(520px,calc(100vw-24px))] max-h-(--available-height) overflow-y-auto overscroll-contain gap-4',
                 )}
               >
                 {groups.kind.visible && (
@@ -198,7 +196,7 @@ export function AcProjectsToolbar({ view }: { view: ProjectView }) {
                 )}
                 {groups.tech.visible && (
                   <Row label={copy.filters.tech}>
-                    {[...view.tech.top, ...(showMore ? techMore : [])].map(
+                    {[...view.tech.top, ...(moreOpen ? techMore : [])].map(
                       (o) => (
                         <Choice
                           key={o.value}
@@ -212,11 +210,11 @@ export function AcProjectsToolbar({ view }: { view: ProjectView }) {
                     {techMore.length > 0 && (
                       <button
                         type='button'
-                        aria-expanded={showMore}
-                        onClick={() => setMoreOpen(!showMore)}
+                        aria-expanded={moreOpen}
+                        onClick={() => setMoreOpen(!moreOpen)}
                         className={NOTE_BUTTON}
                       >
-                        {showMore ? copy.filters.fewer : copy.filters.more}
+                        {moreOpen ? copy.filters.fewer : copy.filters.more}
                       </button>
                     )}
                   </Row>
@@ -238,7 +236,7 @@ export function AcProjectsToolbar({ view }: { view: ProjectView }) {
                 aria-label={copy.sortLabel}
                 className={cn(
                   AC_SHEET,
-                  'w-[min(280px,calc(100vw-24px))] gap-0 p-2',
+                  'w-[min(280px,calc(100vw-24px))] max-h-(--available-height) overflow-y-auto overscroll-contain gap-0 p-2',
                 )}
               >
                 <div role='radiogroup' aria-label={copy.sortLabel}>

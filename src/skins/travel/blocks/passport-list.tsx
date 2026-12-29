@@ -5,13 +5,14 @@
 'use client';
 
 import { ExternalLink } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { formatIssued } from '@/components/certificates/format-issued';
 import { certificatesCopy } from '@/content/copy/certificates';
 import { travelPostcardsCopy } from '@/content/copy/travel-postcards';
 import { useCopy } from '@/lib/i18n/copy';
 import { useLang } from '@/lib/i18n/language';
 import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { LazyLightbox } from '@/skins/travel/blocks/lazy-dialogs';
 import { PASSPORT_STAMPS } from '@/skins/travel/blocks/passport-grid';
 import { PassportSkeleton } from '@/skins/travel/blocks/passport-skeleton';
@@ -31,14 +32,10 @@ export function PassportList() {
   const words = useCopy(travelPostcardsCopy).passport;
   const { lang } = useLang();
   const query = useContentQuery('certificates');
-  const { data: skillList = [] } = useContentQuery('skills');
   const [index, setIndex] = useState<number | null>(null);
   const items = query.data ?? [];
 
-  const skillById = useMemo(
-    () => new Map(skillList.map((s) => [s.id, s])),
-    [skillList],
-  );
+  const skillById = useSkillMap();
   const skillsOf = (ids: string[]): StampSkill[] =>
     ids.flatMap((id) => {
       const s = skillById.get(id);

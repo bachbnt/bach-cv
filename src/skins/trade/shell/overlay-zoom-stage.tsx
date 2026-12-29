@@ -8,24 +8,22 @@ import { cn } from '@/lib/utils';
 /**
  * The stage of a picture window: the picture on the grey desk, at the ratio it has. At zoom 1 it fits (a height that follows the window,
  * so nothing scrolls); more than that makes it a share of the width of the stage and the stage scrolls. The viewer and the QR window
- * share it, so a picture sits the same way in both. `fitClassName` sets the largest height on a phone, where the stage is the room
- * left by the other parts of the window.
+ * share it, so a picture sits the same way in both. The stage is a size container so the picture fits the space
+ * left by the toolbar, thumbnails and details, even on a short screen.
  */
 export function TvZoomStage({
   image,
   zoom,
-  fitClassName,
   imageClassName,
   testId,
 }: {
   image: { src: string; alt: string; width?: number; height?: number };
   zoom: number;
-  fitClassName?: string;
   imageClassName?: string;
   testId?: string;
 }) {
   return (
-    <div className='flex h-[min(60dvh,620px)] min-h-0 flex-none overflow-auto bg-tv-hover max-[700px]:h-auto max-[700px]:flex-1'>
+    <div className='flex h-[min(60dvh,620px)] min-h-0 overflow-auto [container-type:size] bg-tv-hover max-[700px]:h-auto max-[700px]:flex-1'>
       <div className='m-auto grid min-h-full min-w-full place-items-center p-4'>
         <Image
           key={image.src}
@@ -39,10 +37,7 @@ export function TvZoomStage({
           className={cn(
             'block h-auto animate-in bg-white shadow-tv-paper duration-160 fade-in-0 motion-reduce:animate-none',
             zoom === 1
-              ? cn(
-                  'max-h-[calc(min(60dvh,620px)-32px)] w-auto max-w-full',
-                  fitClassName,
-                )
+              ? 'w-auto max-w-full max-h-[calc(100cqh-32px)]'
               : 'max-w-none',
             imageClassName,
           )}

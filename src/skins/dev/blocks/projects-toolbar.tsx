@@ -55,8 +55,6 @@ export function DevProjectsToolbar({ view }: { view: ProjectView }) {
   const [sortOpen, setSortOpen] = useState(false);
   const { groups, sort, search } = view;
   const techMore = view.tech.more;
-  const showMore =
-    moreOpen || techMore.some((o) => groups.tech.selected.includes(o.value));
   const anyFilter = Object.values(groups).some((group) => group.visible);
   const active = activeFilterCount(groups);
   if (!anyFilter && !sort.visible && !search.visible) return null;
@@ -108,7 +106,7 @@ export function DevProjectsToolbar({ view }: { view: ProjectView }) {
             aria-label={copy.filters.title}
             className={cn(
               MENU,
-              'w-[min(600px,calc(100vw-24px))] flex-col gap-3',
+              'w-[min(600px,calc(100vw-24px))] max-h-(--available-height) overflow-y-auto overscroll-contain flex-col gap-3',
             )}
           >
             {groups.kind.visible && (
@@ -166,7 +164,7 @@ export function DevProjectsToolbar({ view }: { view: ProjectView }) {
                 label={copy.filters.tech}
                 caption={copy.filters.tech}
                 selected={groups.tech.selected}
-                options={[...view.tech.top, ...(showMore ? techMore : [])].map(
+                options={[...view.tech.top, ...(moreOpen ? techMore : [])].map(
                   (o) => ({
                     value: o.value,
                     label: o.label,
@@ -178,11 +176,11 @@ export function DevProjectsToolbar({ view }: { view: ProjectView }) {
                 {techMore.length > 0 && (
                   <button
                     type='button'
-                    aria-expanded={showMore}
-                    onClick={() => setMoreOpen(!showMore)}
+                    aria-expanded={moreOpen}
+                    onClick={() => setMoreOpen(!moreOpen)}
                     className={TEXT_BUTTON}
                   >
-                    {showMore ? copy.filters.fewer : copy.filters.more}
+                    {moreOpen ? copy.filters.fewer : copy.filters.more}
                   </button>
                 )}
               </DevFilterGroup>
@@ -198,7 +196,10 @@ export function DevProjectsToolbar({ view }: { view: ProjectView }) {
           <PopoverContent
             align='start'
             aria-label={copy.sortLabel}
-            className={cn(MENU, 'w-[min(260px,calc(100vw-24px))] gap-0 p-1.5')}
+            className={cn(
+              MENU,
+              'w-[min(260px,calc(100vw-24px))] max-h-(--available-height) overflow-y-auto overscroll-contain gap-0 p-1.5',
+            )}
           >
             <div role='radiogroup' aria-label={copy.sortLabel}>
               {sort.options.map((value) => (

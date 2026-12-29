@@ -4,11 +4,11 @@
 
 'use client';
 
-import { useMemo } from 'react';
 import { projectsCopy } from '@/content/copy/projects';
 import { highlighted } from '@/lib/derive/highlighted';
 import { useCopy } from '@/lib/i18n/copy';
 import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import {
   PROJECT_ENTRY_ITEM,
   ProjectEntry,
@@ -23,11 +23,7 @@ import { AcHeading } from '@/skins/academic/ui/ac-section';
 export function ProjectsContent() {
   const copy = useCopy(projectsCopy);
   const projectsQuery = useContentQuery('projects');
-  const { data: skillList = [] } = useContentQuery('skills');
-  const skills = useMemo(
-    () => new Map(skillList.map((s) => [s.id, s])),
-    [skillList],
-  );
+  const skills = useSkillMap();
   const openScreenshots = useOpenScreenshots();
 
   const projects = projectsQuery.data ?? [];

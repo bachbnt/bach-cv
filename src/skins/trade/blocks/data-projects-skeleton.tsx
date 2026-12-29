@@ -4,6 +4,7 @@
 
 'use client';
 
+import { SKELETON_COUNTS } from '@/lib/derive/skeleton-counts';
 import { tradeDataCopy } from '@/content/copy/trade-data';
 import { useCopy } from '@/lib/i18n/copy';
 import { PROJECT_COLUMNS } from '@/lib/derive/project-view';
@@ -18,10 +19,14 @@ const ROW = 'h-[59px]';
 
 /**
  * The screener while the projects load, laid out as the loaded one is: the filter bar (its controls in their sizes, wrapping where they
- * wrap), the table with its real column names inside the same scrolling box and grid, a row for each of the ten projects of a typical
+ * wrap), the table with its real column names inside the same scrolling box and grid, a row for each project of a typical
  * list, and the line of keys. Only the data is blank.
  */
-export function DataProjectsSkeleton({ count = 10 }: { count?: number }) {
+export function DataProjectsSkeleton({
+  count = SKELETON_COUNTS.projects,
+}: {
+  count?: number;
+}) {
   const { projects: words } = useCopy(tradeDataCopy);
   const shown = shownColumns(new Set(PROJECT_COLUMNS));
   return (

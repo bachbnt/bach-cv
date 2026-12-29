@@ -9,6 +9,6 @@ import { useContentQuery } from '@/lib/query/use-content';
 
 /** The skills by id, for the blocks that show the technologies of an item. */
 export function useSkillMap() {
-  const { data = [] } = useContentQuery('skills');
-  return useMemo(() => new Map(data.map((s) => [s.id, s])), [data]);
+  const { data } = useContentQuery('skills');
+  return useMemo(() => new Map(data?.map((s) => [s.id, s])), [data]);
 }

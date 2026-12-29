@@ -158,7 +158,6 @@ export function TvQrDialog({
         }}
         zoom={zoom}
         testId='tv-qr-picture'
-        fitClassName='max-[700px]:max-h-[calc(100dvh-340px)]'
       />
       <dl className='grid flex-none grid-cols-2 gap-2 border-t border-tv-line p-3 [overflow-wrap:anywhere] max-[460px]:grid-cols-1'>
         {method.holder && (

@@ -5,6 +5,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { useMediaQuery } from '@/hooks/use-media-query';
 
 /**
  * Tells the glowing parts of the page where the mouse is. One listener for the whole page, so parts that arrive later (cards are
@@ -15,58 +16,74 @@ import { useEffect } from 'react';
  *   --band-o of 1 while the pointer is over any of them, 0 otherwise, so the light goes on across the join.
  */
 export function PointerGlow() {
+  const enabled = useMediaQuery(
+    '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    false,
+  );
+
   useEffect(() => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches)
-      return;
+    if (!enabled) return;
 
     let frame = 0;
+    let target: Element | null = null;
+    let bandsLit: boolean | undefined;
     let x = 0;
     let y = 0;
 
-    const lightBands = (on: boolean) => {
-      const bands = document.querySelectorAll<HTMLElement>('.band-glow');
-      let inside = false;
-      for (const band of bands) {
-        const box = band.getBoundingClientRect();
-        band.style.setProperty('--mx', `${x - box.left}px`);
-        band.style.setProperty('--my', `${y - box.top}px`);
-        if (x >= box.left && x <= box.right && y >= box.top && y <= box.bottom)
-          inside = true;
+    const draw = () => {
+      frame = 0;
+      const card = target?.closest<HTMLElement>('.glow');
+      const overBand = !!target?.closest('.band-glow');
+      if (!card && !overBand && bandsLit === false) return;
+
+      // Read the bounds together before writing CSS variables. Outside the header
+      // a move needs only the hovered card, even on pages with several bands.
+      const box = card?.getBoundingClientRect();
+      const bands =
+        overBand || bandsLit !== overBand
+          ? document.querySelectorAll<HTMLElement>('.band-glow')
+          : [];
+      const bounds = overBand
+        ? Array.from(bands, (band) => band.getBoundingClientRect())
+        : [];
+
+      if (card && box) {
+        card.style.setProperty('--mx', `${x - box.left}px`);
+        card.style.setProperty('--my', `${y - box.top}px`);
       }
-      for (const band of bands)
-        band.style.setProperty('--band-o', on && inside ? '1' : '0');
+      bands.forEach((band, i) => {
+        const rect = bounds[i];
+        if (rect) {
+          band.style.setProperty('--mx', `${x - rect.left}px`);
+          band.style.setProperty('--my', `${y - rect.top}px`);
+        }
+        if (bandsLit !== overBand)
+          band.style.setProperty('--band-o', overBand ? '1' : '0');
+      });
+      bandsLit = overBand;
     };
 
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
+      target = event.target instanceof Element ? event.target : null;
       x = event.clientX;
       y = event.clientY;
-
-      const card = (event.target as Element | null)?.closest<HTMLElement>(
-        '.glow',
-      );
-      if (card) {
-        const box = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${x - box.left}px`);
-        card.style.setProperty('--my', `${y - box.top}px`);
-      }
-
-      if (!frame)
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          lightBands(true);
-        });
+      if (!frame) frame = requestAnimationFrame(draw);
     };
-    const onLeave = () => lightBands(false);
+    const onLeave = () => {
+      if (frame) cancelAnimationFrame(frame);
+      target = null;
+      draw();
+    };
 
     document.addEventListener('pointermove', onMove, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
     return () => {
       document.removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);
-      if (frame) cancelAnimationFrame(frame);
+      onLeave();
     };
-  }, []);
+  }, [enabled]);
 
   return null;
 }

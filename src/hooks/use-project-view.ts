@@ -9,9 +9,9 @@ import { useLive } from '@/hooks/use-live';
 import type { Doc, ProjectSort } from '@/lib/content/schema';
 import {
   availableOf,
-  facetCounts,
   FILTER_GROUPS,
-  filterProjects,
+  matchProjects,
+  type ProjectChoice,
   isFiltering,
   parseProjectQuery,
   parseSavedView,
@@ -30,12 +30,7 @@ type Project = Doc<'projects'>;
 /** localStorage key of the last order and filters the visitor chose on the Projects page. */
 export const PROJECTS_VIEW_KEY = 'bach-cv-projects';
 
-/** One choice of a filter: its value, the name to show (only the technologies have one; the rest are named by the copy of the skin) and how many projects it would show. */
-export interface ChoiceView {
-  value: string;
-  label: string;
-  count: number;
-}
+export type ChoiceView = ProjectChoice;
 
 export interface GroupView {
   /** the filter is shown: it is on, the owner has not fixed its values and there is more than one thing to choose from */
@@ -150,22 +145,30 @@ export function useProjectView(
     [config, available, defaults, fallbackSort, transition],
   );
 
-  const counts = useMemo(
-    () => facetCounts(projects, view.filters, skills),
+  const { shown: matches, counts } = useMemo(
+    () => matchProjects(projects, view.filters, skills),
     [projects, view.filters, skills],
   );
 
+  const technologies = useMemo(
+    () => techOptions(projects, skills),
+    [projects, skills],
+  );
   const groups = useMemo(() => {
-    const techNames = techOptions(projects, skills);
     const choicesOf = (group: FilterGroup): ChoiceView[] => {
       const offered = view.groups[group].options;
-      const ordered =
-        group === 'tech'
-          ? techNames.filter((o) => offered.includes(o.id)).map((o) => o.id)
-          : offered;
-      return ordered.map((value) => ({
+      if (group === 'tech') {
+        const allowed = new Set(offered);
+        return technologies
+          .filter((option) => allowed.has(option.value))
+          .map((option) => ({
+            ...option,
+            count: counts.tech.get(option.value) ?? 0,
+          }));
+      }
+      return offered.map((value) => ({
         value,
-        label: group === 'tech' ? (skills.get(value)?.name ?? value) : value,
+        label: value,
         count: counts[group].get(value) ?? 0,
       }));
     };
@@ -188,30 +191,15 @@ export function useProjectView(
         } satisfies GroupView,
       ]),
     ) as Record<FilterGroup, GroupView>;
-  }, [projects, skills, view.groups, counts, choose]);
+  }, [technologies, view.groups, counts, choose]);
 
-  const tech = useMemo(() => {
-    const options = groups.tech.options;
-    const { top, more } = splitTechOptions(
-      options.map((o) => ({ id: o.value, name: o.label, count: o.count })),
-      groups.tech.selected,
-    );
-    const back = (o: { id: string; name: string; count: number }) => ({
-      value: o.id,
-      label: o.name,
-      count: o.count,
-    });
-    return { top: top.map(back), more: more.map(back) };
-  }, [groups.tech]);
-
+  const tech = useMemo(
+    () => splitTechOptions(groups.tech.options, groups.tech.selected),
+    [groups.tech],
+  );
   const shown = useMemo(
-    () =>
-      sortProjects(
-        filterProjects(projects, view.filters, skills),
-        view.sort.value,
-        skills,
-      ),
-    [projects, view.filters, view.sort.value, skills],
+    () => sortProjects(matches, view.sort.value, skills),
+    [matches, view.sort.value, skills],
   );
 
   const clear = useCallback(

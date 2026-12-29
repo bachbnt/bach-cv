@@ -4,15 +4,13 @@
 
 'use client';
 
+import { SKELETON_COUNTS } from '@/lib/derive/skeleton-counts';
 import { academicCertificatesServicesCopy } from '@/content/copy/academic-certificates-services';
 import { fill } from '@/lib/chat/fill';
 import { useCopy } from '@/lib/i18n/copy';
 import { AcPaper } from '@/skins/academic/ui/ac-paper';
 import { AcSkeleton } from '@/skins/academic/ui/ac-skeleton';
 import { AcSkeletonLine } from '@/skins/academic/ui/ac-skeleton-line';
-
-/** What the seed has: the certificates of the page. */
-const CARDS = 3;
 
 /**
  * The reviewer's cards that are not written yet, on the same paper, grid and sizes as the loaded ones (the first is the latest, with its
@@ -22,7 +20,7 @@ export function CertificateSkeleton() {
   const own = useCopy(academicCertificatesServicesCopy).certificates;
   return (
     <div className='flex flex-col gap-7 pt-3'>
-      {Array.from({ length: CARDS }, (_, i) => (
+      {Array.from({ length: SKELETON_COUNTS.certificates }, (_, i) => (
         <AcPaper
           key={i}
           kind='card'

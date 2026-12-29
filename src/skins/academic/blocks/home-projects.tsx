@@ -5,7 +5,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo } from 'react';
 import { ProjectCover } from '@/components/projects/project-cover';
 import { skillsOf } from '@/components/projects/project-helpers';
 import { homeProjectsCopy } from '@/content/copy/home-projects';
@@ -13,6 +12,7 @@ import { statesCopy } from '@/content/copy/states';
 import { featuredProjects, projectHref } from '@/lib/derive/home-lists';
 import { useCopy } from '@/lib/i18n/copy';
 import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { HomeCol } from '@/skins/academic/blocks/home-col';
 import { HomeProjectsSkeleton } from '@/skins/academic/blocks/home-projects-skeleton';
 import { ProjectStatus } from '@/skins/academic/blocks/project-status';
@@ -29,11 +29,7 @@ export function HomeProjects() {
   const copy = useCopy(homeProjectsCopy);
   const states = useCopy(statesCopy);
   const projectsQuery = useContentQuery('projects');
-  const { data: skillList = [] } = useContentQuery('skills');
-  const skills = useMemo(
-    () => new Map(skillList.map((skill) => [skill.id, skill])),
-    [skillList],
-  );
+  const skills = useSkillMap();
   const featured = featuredProjects(projectsQuery.data ?? []);
   if (projectsQuery.isError || (!projectsQuery.isPending && !featured.length))
     return null;

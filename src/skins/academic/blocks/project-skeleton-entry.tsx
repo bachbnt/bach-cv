@@ -23,15 +23,14 @@ const SUMMARY = [
 
 /**
  * An entry that is not written yet, with the grid, the margin note, the taped cover and the heights of a typical entry (a name, the kind, a
- * summary of two lines, a row of technologies and a row of links; the cover with its caption and the button for the screenshots).
+ * summary, a row of technologies and a row of links; the cover with its caption and the button for the screenshots).
  */
 export function ProjectSkeletonEntry({
   featured,
-  long = false,
+  lead = false,
 }: {
   featured: boolean;
-  /** the entry of a long summary (five lines), as most of the entries of the list are once the first one is past */
-  long?: boolean;
+  lead?: boolean;
 }) {
   const note = featured ? (
     <>
@@ -57,16 +56,16 @@ export function ProjectSkeletonEntry({
           <div
             className={cn(
               'my-2 overflow-hidden',
-              long
-                ? 'h-[7.9em] min-[761px]:max-[899px]:h-[4.74em] min-[900px]:max-[1023px]:h-[14.22em] min-[1024px]:max-[1189px]:h-[12.64em]'
-                : 'h-[3.16em] min-[761px]:max-[899px]:h-[1.58em]',
+              lead
+                ? 'h-[440px] max-[359px]:h-[555px] min-[761px]:max-[899px]:h-[310px]'
+                : 'h-[11.06em] max-[359px]:h-[15.8em] min-[761px]:max-[899px]:h-[6.32em] min-[900px]:max-[1023px]:h-[14.22em] min-[1024px]:max-[1189px]:h-[12.64em]',
             )}
           >
-            {SUMMARY.map((width, i) => (
+            {Array.from({ length: lead ? 20 : 10 }, (_, i) => (
               <AcSkeletonLine
                 key={i}
                 className='h-[1.58em]'
-                barClassName={width}
+                barClassName={SUMMARY[i % SUMMARY.length]}
               />
             ))}
           </div>

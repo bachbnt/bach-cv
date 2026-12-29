@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { projectsCopy } from '@/content/copy/projects';
 import type { ProjectView } from '@/hooks/use-project-view';
 import { useCopy } from '@/lib/i18n/copy';
-import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { ProjectChoice } from '@/skins/phone/blocks/project-choice';
 import { choiceLabel } from '@/skins/phone/blocks/project-model';
 import { skillHue } from '@/skins/phone/blocks/skill-hue';
@@ -22,11 +22,8 @@ export function ProjectsFilterGroups({ view }: { view: ProjectView }) {
   const copy = useCopy(projectsCopy);
   const [moreOpen, setMoreOpen] = useState(false);
   const { groups } = view;
-  const { data: skills = [] } = useContentQuery('skills');
-  const categories = new Map(skills.map((skill) => [skill.id, skill.category]));
+  const skills = useSkillMap();
   const techMore = view.tech.more;
-  const showMore =
-    moreOpen || techMore.some((o) => groups.tech.selected.includes(o.value));
 
   return (
     <div className='flex flex-col gap-6'>
@@ -76,12 +73,12 @@ export function ProjectsFilterGroups({ view }: { view: ProjectView }) {
       )}
       {groups.tech.visible && (
         <ProjectsFilterGroup label={copy.filters.tech}>
-          {[...view.tech.top, ...(showMore ? techMore : [])].map((option) => (
+          {[...view.tech.top, ...(moreOpen ? techMore : [])].map((option) => (
             <ProjectChoice
               key={option.value}
               label={option.label}
               count={option.count}
-              hue={skillHue(categories.get(option.value))}
+              hue={skillHue(skills.get(option.value)?.category)}
               pressed={groups.tech.selected.includes(option.value)}
               onClick={() => groups.tech.toggle(option.value)}
             />
@@ -89,11 +86,11 @@ export function ProjectsFilterGroups({ view }: { view: ProjectView }) {
           {techMore.length > 0 && (
             <button
               type='button'
-              aria-expanded={showMore}
-              onClick={() => setMoreOpen(!showMore)}
+              aria-expanded={moreOpen}
+              onClick={() => setMoreOpen(!moreOpen)}
               className='inline-flex h-10 cursor-pointer items-center rounded-full px-3 text-[15px] font-semibold text-ph-accent-ink underline underline-offset-4 pointer-coarse:h-11'
             >
-              {showMore ? copy.filters.fewer : copy.filters.more}
+              {moreOpen ? copy.filters.fewer : copy.filters.more}
             </button>
           )}
         </ProjectsFilterGroup>

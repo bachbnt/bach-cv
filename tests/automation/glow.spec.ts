@@ -4,10 +4,12 @@
 
 import { expect, test, type Locator } from '@playwright/test';
 import { mockFirestore } from './support/firestore-mock';
-import { pageSettled } from './support/animations';
+import { mockImages } from './support/images';
+import { animationsSettled, pageSettled } from './support/animations';
 
 test.beforeEach(async ({ page }) => {
   await mockFirestore(page);
+  await mockImages(page);
 });
 
 /** The computed style of the card's ::before (the spotlight) and ::after (the lit edge). */
@@ -36,6 +38,9 @@ test('a card lights up where the mouse is: a spotlight inside and a lit edge', a
   await page.mouse.move(2, 2);
   await expect.poll(async () => (await layers(card)).before.opacity).toBe('0');
 
+  // Measure relative to the raised card once its hover animation has finished.
+  await card.hover();
+  await animationsSettled(page);
   const box = (await card.boundingBox())!;
   await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.6, {
     steps: 6,
@@ -51,12 +56,22 @@ test('a card lights up where the mouse is: a spotlight inside and a lit edge', a
   expect(lit.after.pointerEvents).toBe('none');
 
   // the position follows the pointer, relative to the card
-  const pos = await card.evaluate((el) => ({
-    x: parseFloat(el.style.getPropertyValue('--mx')),
-    y: parseFloat(el.style.getPropertyValue('--my')),
-  }));
-  expect(Math.abs(pos.x - box.width * 0.7)).toBeLessThan(2);
-  expect(Math.abs(pos.y - box.height * 0.6)).toBeLessThan(2);
+  await expect
+    .poll(() =>
+      card.evaluate(
+        (el, expected) =>
+          Math.max(
+            Math.abs(
+              parseFloat(el.style.getPropertyValue('--mx')) - expected.x,
+            ),
+            Math.abs(
+              parseFloat(el.style.getPropertyValue('--my')) - expected.y,
+            ),
+          ),
+        { x: box.width * 0.7, y: box.height * 0.6 },
+      ),
+    )
+    .toBeLessThan(2);
 
   // and it goes away again when the mouse leaves
   await page.mouse.move(2, 2);
@@ -101,6 +116,14 @@ test('with reduced motion there is no glow at all', async ({ page }) => {
   const result = await layers(card);
   expect(result.before.content).toBe('none');
   expect(result.after.content).toBe('none');
+  expect(await card.evaluate((el) => el.style.getPropertyValue('--mx'))).toBe(
+    '',
+  );
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.mouse.move(box.x + 30, box.y + 30, { steps: 4 });
+  await expect
+    .poll(() => card.evaluate((el) => el.style.getPropertyValue('--mx')))
+    .not.toBe('');
 });
 
 test('the cards of every page that has them carry the glow, and links inside still work', async ({

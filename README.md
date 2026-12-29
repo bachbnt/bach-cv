@@ -180,6 +180,9 @@ Common edits in the Firebase console:
   filter) and `.search` (`enabled`, `default`). A project's `platforms` (`mobile`, `web`, `desktop`, `ai`) feeds the platform filter, `startMonth` the orders by date.
   A visitor's choice is in the address (`/projects?sort=latest&platform=mobile&tech=angular`, which can be sent) and kept in this browser (`bach-cv-projects`); a
   value the owner forces always wins. Every skin draws its own controls (a search box, ONE Filters button and ONE Sort button that open menus) over the same rules (`lib/derive/project-view.ts`, `hooks/use-project-view.ts`).
+  Search keeps spaces as you type. Each word can match the project name, summary or a technology, with or without accents.
+  `matchProjects` calculates the results and the counts beside each filter in one pass. Selected technologies stay visible when the list is collapsed.
+  Standard loads the screenshot viewer when a visitor opens it. On wider screens, thumbnails and navigation share a row to leave room for the picture.
   Every project also says on itself whether it is **ongoing** or **finished** (a project with no `endMonth` is ongoing: `statusOf` in `lib/derive/project-view.ts`, the words are `projectsCopy.statuses`), in Standard and in
   every skin, as a flag with a word and a shape in the idiom of the skin (never a colour alone) and a box of the same size for both, on the cards, rows and entries of the Projects page and of the featured projects of Home.
 - Maintenance: `site/live` → `maintenance.enabled = true` (message in `maintenance.message`, Vietnamese in `maintenance.l10n.vi.message`).

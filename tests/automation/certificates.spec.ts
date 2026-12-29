@@ -3,10 +3,12 @@
  */
 
 import { expect, test } from '@playwright/test';
+import { mockImages } from './support/images';
 import { mockFirestore } from './support/firestore-mock';
 
 test.beforeEach(async ({ page }) => {
   await mockFirestore(page);
+  await mockImages(page);
 });
 
 test('the latest certificate is featured and the others are in a grid, with skill names from the skills collection', async ({
@@ -19,17 +21,17 @@ test('the latest certificate is featured and the others are in a grid, with skil
     page.getByRole('heading', { level: 1, name: 'Certificates' }),
   ).toBeVisible();
   const cards = page.getByTestId('certificate');
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(4);
   await expect(cards.first()).toContainText('Latest');
   await expect(cards.first()).toContainText(
-    'Claude Certified Architect - Professional',
+    'Claude Certified Developer - Professional',
   );
-  await expect(cards.first()).toContainText('Issued Oct 31, 2026');
+  await expect(cards.first()).toContainText('Issued Nov 20, 2026');
   await expect(cards.first()).toContainText('Anthropic');
   await expect(
     cards.first().getByRole('list', { name: 'Skills covered' }),
   ).toContainText('Claude Code');
-  await expect(cards.nth(1)).toContainText('Issued May 01, 2026');
+  await expect(cards.nth(1)).toContainText('Issued Oct 31, 2026');
 });
 
 test('Open PDF opens the file in a new tab instead of downloading it', async ({
@@ -53,24 +55,30 @@ test('the preview dialog shows the certificate and steps with the buttons and th
   const opener = page
     .getByTestId('certificate')
     .first()
-    .getByRole('button', { name: /View Claude Certified Architect/ });
+    .getByRole('button', { name: /View Claude Certified Developer/ });
   await opener.click();
 
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(
     dialog.getByRole('heading', {
-      name: 'Claude Certified Architect - Professional',
+      name: 'Claude Certified Developer - Professional',
     }),
   ).toBeVisible();
-  await expect(dialog).toContainText('Anthropic, issued Oct 31, 2026');
-  await expect(dialog.getByText('1 of 3')).toBeVisible();
+  await expect(dialog).toContainText('Anthropic, issued Nov 20, 2026');
+  await expect(dialog.getByText('1 of 4')).toBeVisible();
   await expect(dialog.getByRole('link', { name: 'Open PDF' })).toHaveAttribute(
     'target',
     '_blank',
   );
 
   await dialog.getByRole('button', { name: 'Next certificate' }).click();
+  await expect(
+    dialog.getByRole('heading', {
+      name: 'Claude Certified Architect - Professional',
+    }),
+  ).toBeVisible();
+  await page.keyboard.press('ArrowRight');
   await expect(
     dialog.getByRole('heading', {
       name: 'Google Project Management Professional Certificate',
@@ -82,9 +90,9 @@ test('the preview dialog shows the certificate and steps with the buttons and th
     dialog.getByRole('heading', { name: 'Google AI Professional Certificate' }),
   ).toBeVisible();
   await page.keyboard.press('ArrowRight');
-  await expect(dialog.getByText('1 of 3')).toBeVisible();
+  await expect(dialog.getByText('1 of 4')).toBeVisible();
   await page.keyboard.press('ArrowLeft');
-  await expect(dialog.getByText('3 of 3')).toBeVisible();
+  await expect(dialog.getByText('4 of 4')).toBeVisible();
 
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
@@ -96,7 +104,7 @@ test('on a phone the page does not scroll sideways and the preview is a bottom s
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/certificates');
-  await expect(page.getByTestId('certificate')).toHaveCount(3);
+  await expect(page.getByTestId('certificate')).toHaveCount(4);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -130,13 +138,13 @@ test('in Vietnamese the page, the dates and the preview are translated', async (
   ).toBeVisible();
   const first = page.getByTestId('certificate').first();
   await expect(first).toContainText('Mới nhất');
-  await expect(first).toContainText('Cấp ngày 31/10/2026');
+  await expect(first).toContainText('Cấp ngày 20/11/2026');
   await expect(first.getByRole('link', { name: 'Mở PDF' })).toBeVisible();
 
   await first.getByRole('button', { name: 'Xem chứng chỉ' }).first().click();
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toContainText('Anthropic, cấp ngày 31/10/2026');
-  await expect(dialog.getByText('1 / 3')).toBeVisible();
+  await expect(dialog).toContainText('Anthropic, cấp ngày 20/11/2026');
+  await expect(dialog.getByText('1 / 4')).toBeVisible();
   await expect(
     dialog.getByRole('button', { name: 'Chứng chỉ tiếp theo' }),
   ).toBeVisible();
@@ -151,9 +159,9 @@ test('the Open PDF buttons of the cards in a row line up at the bottom, whatever
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/certificates');
   const cards = page.getByTestId('certificate');
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(4);
 
-  // the two grid cards are in one row; one title wraps to two lines and the other does not.
+  // The first two grid cards share a row even when their titles wrap differently.
   // The cards slide in when they appear, so wait until the positions settle.
   const bottoms = async () =>
     Promise.all(

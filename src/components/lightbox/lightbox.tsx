@@ -70,10 +70,12 @@ export function Lightbox({
 }: LightboxProps) {
   const showThumbnails =
     thumbnails !== undefined && thumbnails.items.length > 1;
+  const gallery = thumbnails !== undefined && !meta && !actions;
   const onKeyDown = (e: KeyboardEvent) => {
-    if (!nav) return;
+    if (!nav || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    e.preventDefault();
     if (e.key === 'ArrowLeft') nav.onPrev();
-    if (e.key === 'ArrowRight') nav.onNext();
+    else nav.onNext();
   };
 
   return (
@@ -84,15 +86,18 @@ export function Lightbox({
           data-slot='lightbox'
           onKeyDown={onKeyDown}
           className={cn(
-            'fixed z-50 flex flex-col overflow-hidden bg-card text-foreground shadow-[0_24px_64px_rgba(27,31,39,.35)] outline-none',
-            'top-1/2 left-1/2 max-h-[92vh] w-[min(980px,94vw)] -translate-x-1/2 -translate-y-1/2 rounded-3xl',
+            'fixed z-50 grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden bg-card text-foreground shadow-[0_24px_64px_rgba(27,31,39,.35)] outline-none',
+            'top-1/2 left-1/2 max-h-[92dvh] w-[min(980px,94vw)] -translate-x-1/2 -translate-y-1/2 rounded-3xl',
             'max-[720px]:top-auto max-[720px]:bottom-0 max-[720px]:left-0 max-[720px]:max-h-[calc(100dvh-12px)] max-[720px]:w-full max-[720px]:translate-x-0 max-[720px]:translate-y-0 max-[720px]:rounded-b-none',
+            gallery &&
+              showThumbnails &&
+              'min-[540px]:grid-cols-[minmax(0,1fr)_auto]',
             'duration-200 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-97 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-97',
             'max-[720px]:data-open:slide-in-from-bottom-10 max-[720px]:data-closed:slide-out-to-bottom-10 max-[720px]:data-open:zoom-in-100 max-[720px]:data-closed:zoom-out-100',
           )}
         >
-          <div className='flex items-center justify-between gap-3 border-b py-3.5 pr-4 pl-5'>
-            <DialogTitle className='font-heading text-lg leading-snug font-bold tracking-[-0.01em]'>
+          <div className='col-span-full flex items-center justify-between gap-3 border-b py-3 pr-4 pl-5 [@media(max-height:520px)]:py-1'>
+            <DialogTitle className='font-heading text-lg [overflow-wrap:anywhere] leading-snug font-bold tracking-[-0.01em]'>
               {title}
             </DialogTitle>
             <DialogClose
@@ -103,7 +108,7 @@ export function Lightbox({
             </DialogClose>
           </div>
 
-          <div className='flex min-h-0 flex-1 items-center justify-center overflow-auto bg-muted p-5'>
+          <div className='col-span-full flex min-h-0 items-center justify-center overflow-auto bg-muted p-3 min-[721px]:p-5 [@media(max-height:520px)]:p-1.5'>
             <Image
               key={image.src}
               src={image.src}
@@ -112,10 +117,7 @@ export function Lightbox({
               height={image.height ?? 900}
               unoptimized
               className={cn(
-                'block h-auto w-auto max-w-full bg-white shadow-[0_8px_28px_rgba(27,31,39,.18)] duration-200 animate-in fade-in-0 motion-reduce:animate-none',
-                showThumbnails
-                  ? 'max-h-[calc(92vh-270px)] max-[720px]:max-h-[calc(100dvh-380px)]'
-                  : 'max-h-[calc(92vh-190px)] max-[720px]:max-h-[calc(100dvh-300px)]',
+                'block h-auto w-auto max-h-full max-w-full bg-white shadow-[0_8px_28px_rgba(27,31,39,.18)] duration-200 animate-in fade-in-0 motion-reduce:animate-none',
                 imageClassName,
               )}
             />
@@ -123,42 +125,59 @@ export function Lightbox({
 
           {showThumbnails && <LightboxThumbnails {...thumbnails} />}
 
-          <div className='flex flex-wrap items-center justify-between gap-3 px-5 py-3 max-[720px]:flex-col max-[720px]:items-stretch'>
-            <div className='min-w-0 text-[15px] text-muted-foreground'>
-              {meta}
-            </div>
-            <div className='flex flex-wrap items-center justify-end gap-2 max-[720px]:[&>a]:flex-1 max-[720px]:[&>button]:flex-1 max-[720px]:justify-stretch'>
-              {actions}
-              {nav && (
-                <div className='ml-1 flex items-center gap-2 max-[720px]:mt-1 max-[720px]:ml-0 max-[720px]:basis-full max-[720px]:justify-center'>
-                  <button
-                    type='button'
-                    onClick={nav.onPrev}
-                    aria-label={nav.prevLabel}
-                    className={iconButton}
-                  >
-                    <ChevronLeft className='size-5' aria-hidden='true' />
-                  </button>
-                  {nav.counter && (
-                    <span
-                      aria-live='polite'
-                      className='min-w-12 text-center text-sm text-muted-foreground tabular-nums'
-                    >
-                      {nav.counter}
-                    </span>
-                  )}
-                  <button
-                    type='button'
-                    onClick={nav.onNext}
-                    aria-label={nav.nextLabel}
-                    className={iconButton}
-                  >
-                    <ChevronRight className='size-5' aria-hidden='true' />
-                  </button>
+          {(meta || actions || nav) && (
+            <div
+              className={cn(
+                'flex flex-wrap items-center gap-3',
+                gallery
+                  ? 'justify-center border-t px-3 py-2'
+                  : 'justify-between px-5 py-3 max-[720px]:flex-col max-[720px]:items-stretch',
+              )}
+            >
+              {meta && (
+                <div className='min-w-0 text-[15px] text-muted-foreground'>
+                  {meta}
                 </div>
               )}
+              <div className='flex flex-wrap items-center justify-end gap-2 max-[720px]:[&>a]:flex-1 max-[720px]:[&>button]:flex-1 max-[720px]:justify-stretch'>
+                {actions}
+                {nav && (
+                  <div
+                    className={cn(
+                      'flex items-center justify-center gap-2',
+                      !gallery &&
+                        'ml-1 max-[720px]:mt-1 max-[720px]:ml-0 max-[720px]:basis-full',
+                    )}
+                  >
+                    <button
+                      type='button'
+                      onClick={nav.onPrev}
+                      aria-label={nav.prevLabel}
+                      className={iconButton}
+                    >
+                      <ChevronLeft className='size-5' aria-hidden='true' />
+                    </button>
+                    {nav.counter && (
+                      <span
+                        aria-live='polite'
+                        className='min-w-12 text-center text-sm text-muted-foreground tabular-nums'
+                      >
+                        {nav.counter}
+                      </span>
+                    )}
+                    <button
+                      type='button'
+                      onClick={nav.onNext}
+                      aria-label={nav.nextLabel}
+                      className={iconButton}
+                    >
+                      <ChevronRight className='size-5' aria-hidden='true' />
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </DialogPrimitive.Popup>
       </DialogPortal>
     </Dialog>

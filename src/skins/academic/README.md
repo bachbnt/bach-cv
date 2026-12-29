@@ -89,6 +89,8 @@ Projects: the search is a line written on the paper (`ui/ac-line-input`), the fi
 hand-drawn chips and the number each leaves in small writing, and **how many are left and the way back ("Clear filters") are a note in the margin** (`AcRow`), tied to the controls by the bracket
 (`blocks/projects-toolbar.tsx`). The rules are `hooks/use-project-view.ts` and `lib/derive/project-view.ts`; neither filtering nor sorting renumbers the references.
 
+The filter and sort sheets scroll within the available space, including when the full technology list is open.
+
 Whether a project goes on or is done is a **rubber stamp** pressed on the corner of its photo (`blocks/project-status.tsx`, on the figure of an entry and on the taped photo of Home): red ink, a full dot and a
 solid frame while it goes on, dark ink, a tick and a dashed frame once it is done, in the hand font (`statusOf`, the words are `projectsCopy.statuses`). It is the same size for both, so nothing moves when a project ends.
 The period stays in the margin note of a featured entry.

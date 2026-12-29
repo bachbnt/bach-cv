@@ -19,6 +19,7 @@ import { stripSkills } from '@/lib/derive/skill-strip';
 import { initialsOf } from '@/lib/derive/initials';
 import { useCopy } from '@/lib/i18n/copy';
 import { useContentQuery } from '@/lib/query/use-content';
+import { useSkillMap } from '@/lib/query/use-skill-map';
 import { HomeFeaturedSkeleton } from '@/skins/travel/blocks/home-featured-skeleton';
 import { latestStops } from '@/skins/travel/blocks/home-roles';
 import { HomeWorkSkeleton } from '@/skins/travel/blocks/home-work-skeleton';
@@ -175,8 +176,7 @@ export function HomeFeatured() {
   const copy = useCopy(homeProjectsCopy);
   const states = useCopy(statesCopy);
   const query = useContentQuery('projects');
-  const { data: skillList = [] } = useContentQuery('skills');
-  const byId = new Map(skillList.map((s) => [s.id, s]));
+  const byId = useSkillMap();
   const shown = featuredProjects(query.data ?? []);
   // featured projects are an extra: with none (or if they fail to load) the block is left out, as in Standard
   if (query.isError || (!query.isPending && !shown.length)) return null;

@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { TlSkeleton } from '@/skins/travel/ui/tl-skeleton';
 import { TlSkeletonBar } from '@/skins/travel/ui/tl-skeleton-bar';
 
-/** A postcard before its project arrives: the picture, the tags, the name, the summary, the technologies and the footer (a card of the strip is 262 wide and 479 tall; stacked, it is full width). */
+/** A postcard before its project arrives: the picture, the tags, the name, the summary, the technologies and the footer. */
 export function PostcardSkeleton({
   first = false,
   className,
@@ -18,7 +18,8 @@ export function PostcardSkeleton({
     <TlSkeleton
       data-skeleton={first ? 'item' : undefined}
       className={cn(
-        'flex h-[430px] w-full flex-col gap-2.5 rounded-xl border border-tl-line bg-tl-panel-2 p-3 md:h-[479px] md:w-[262px] md:flex-none',
+        'flex h-[430px] w-full flex-col gap-2.5 rounded-xl border border-tl-line bg-tl-panel-2 p-3 md:h-[536px] md:w-[262px] md:flex-none',
+        first && 'h-[536px]',
         className,
       )}
     >
