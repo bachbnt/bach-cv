@@ -1514,7 +1514,7 @@
         }
       ],
       "cv": "full",
-      "cover": "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/boardgameshnt.webp",
+      "cover": "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/boardgameshnt.webp",
       "highlight": 1,
       "technologies": [
         "nextjs",
@@ -1529,25 +1529,25 @@
         "grafana",
         "sentry"
       ],
-      "summary": "A Vietnamese-first web site to play board and card games online with friends, with no account needed: 49 games including Tiến Lên (a Vietnamese card game), xiangqi, chess, go, caro (gomoku) and Werewolf, with bots at three levels, rooms joined by a code, a link or a QR code, chat, friends, tournaments, rankings, replays and daily challenges. Built with Next.js and React as an installable static site, on Cloudflare Workers where each room is a Durable Object acting as the authoritative server, with D1 for data and Firebase for sign-in, and the rules of every game written once in TypeScript, shared by the server and the browser, and checked by simulation tests.",
+      "summary": "Built a mobile-first Vietnamese web app for 49 board and card games, including Tiến Lên and Ô ăn quan. Players can join by QR code without an account. Added tournaments, daily challenges and seasonal leaderboards for 40 games. In 10 two-player games, friends can share one device or play asynchronously with up to 48 hours per turn. Each room runs on a Cloudflare Durable Object that validates moves over WebSockets and keeps hands and roles private. Live matches and offline practice against bots share the same TypeScript rules.",
       "images": [
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/01.webp",
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/02.webp",
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/03.webp",
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/04.webp",
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/05.webp",
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/06.webp",
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/07.webp",
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/08.webp",
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/09.webp",
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/10.webp",
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/11.webp",
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/12.webp",
-        "https://raw.githubusercontent.com/bachbnt/assets/main/project/boardgameshnt/13.webp"
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/01.webp",
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/02.webp",
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/03.webp",
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/04.webp",
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/05.webp",
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/06.webp",
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/07.webp",
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/08.webp",
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/09.webp",
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/10.webp",
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/11.webp",
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/12.webp",
+        "https://raw.githubusercontent.com/bachbnt/assets/dev/project/boardgameshnt/13.webp"
       ],
       "l10n": {
         "vi": {
-          "summary": "Web chơi board game và card game online với bạn bè, ưu tiên tiếng Việt, không cần tài khoản: 49 game gồm Tiến Lên, cờ tướng, cờ vua, cờ vây, cờ caro và Ma Sói, bot ba mức độ, vào phòng bằng mã, đường dẫn hoặc mã QR, chat, bạn bè, giải đấu, xếp hạng, xem lại ván và thử thách hằng ngày. Xây dựng bằng Next.js và React thành trang tĩnh cài được như ứng dụng, chạy trên Cloudflare Workers với mỗi phòng là một Durable Object đóng vai máy chủ có thẩm quyền, dùng D1 cho dữ liệu và Firebase để đăng nhập, luật của mọi game được viết một lần bằng TypeScript dùng chung cho máy chủ và trình duyệt, và được kiểm thử bằng mô phỏng."
+          "summary": "Xây dựng ứng dụng web tiếng Việt với 49 trò chơi, từ Tiến Lên đến Ô ăn quan, ưu tiên trải nghiệm trên điện thoại. Người chơi có thể quét mã QR để vào phòng mà không cần tài khoản. Hệ thống có giải đấu, thử thách hằng ngày và bảng xếp hạng theo mùa cho 40 trò. Với 10 trò dành cho hai người, bạn bè có thể chơi chung một máy hoặc chơi từ xa với tối đa 48 giờ mỗi lượt. Mỗi phòng dùng một Cloudflare Durable Object để kiểm tra nước đi qua WebSocket và giữ kín bài cũng như vai trò của từng người. Các ván trực tuyến và chế độ luyện tập ngoại tuyến với bot dùng chung bộ luật viết bằng TypeScript."
         }
       }
     },
