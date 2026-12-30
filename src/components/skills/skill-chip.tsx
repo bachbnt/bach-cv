@@ -17,9 +17,6 @@ const TONE: Record<Skill['category'], string> = {
   tools: 'bg-tools text-tools-foreground',
 };
 
-/** A tap that follows the focus of the same tap is ignored for this long (ms). */
-const TAP_GRACE = 350;
-
 /**
  * A skill as a coloured chip. Hover and keyboard focus show its tip; on touch the first tap shows it
  * and a second tap hides it. Tapping elsewhere, scrolling or Escape also hide it (see `SkillGroups`).
@@ -37,35 +34,35 @@ export function SkillChip({
   onShow: (element: HTMLElement) => void;
   onHide: () => void;
 }) {
-  const pointer = useRef('mouse');
-  const shownAt = useRef(0);
-
-  const show = (element: HTMLElement) => {
-    shownAt.current = Date.now();
-    onShow(element);
-  };
+  const tapping = useRef(false);
 
   return (
     <button
       type='button'
       data-skill-chip=''
       aria-describedby={active ? SKILL_TIP_ID : undefined}
-      onMouseEnter={(e) => show(e.currentTarget)}
-      onMouseLeave={onHide}
-      onFocus={(e) => show(e.currentTarget)}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== 'touch') onShow(e.currentTarget);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== 'touch') onHide();
+      }}
+      onFocus={(e) => {
+        if (!tapping.current) onShow(e.currentTarget);
+      }}
       onBlur={onHide}
       onPointerDown={(e) => {
-        pointer.current = e.pointerType;
+        // A tap can focus the button before the browser delivers the click.
+        tapping.current = e.pointerType === 'touch';
+      }}
+      onPointerCancel={() => {
+        tapping.current = false;
       }}
       onClick={(e) => {
-        // mouse and keyboard are handled by hover and focus; on touch the tap's own focus has just shown the tip
-        if (
-          pointer.current !== 'touch' ||
-          Date.now() - shownAt.current < TAP_GRACE
-        )
-          return;
+        if (!tapping.current) return;
+        tapping.current = false;
         if (active) onHide();
-        else show(e.currentTarget);
+        else onShow(e.currentTarget);
       }}
       className={cn(
         'inline-flex cursor-help items-center gap-[7px] rounded-full px-3 py-1.5 text-[14.5px] outline-offset-2 transition-[filter] active:brightness-95 pointer-coarse:min-h-11',

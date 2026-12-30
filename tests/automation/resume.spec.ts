@@ -3,6 +3,7 @@
  */
 
 import { expect, test } from '@playwright/test';
+import { pageSettled } from './support/animations';
 import { mockFirestore } from './support/firestore-mock';
 
 test.beforeEach(async ({ page }) => {
@@ -106,9 +107,9 @@ test.describe('on a touch device', () => {
       .locator('#skills')
       .getByRole('button', { name: 'Kotlin' });
     await chip.scrollIntoViewIfNeeded();
+    await pageSettled(page);
     await chip.tap();
     await expect(page.getByRole('tooltip')).toContainText('Used at FPT, MoMo');
-    await page.waitForTimeout(450);
     await chip.tap();
     await expect(page.getByRole('tooltip')).toHaveCount(0);
 
