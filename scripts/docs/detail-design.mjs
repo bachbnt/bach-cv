@@ -409,11 +409,11 @@ ${table(
   ['Item', 'Detail'],
   [
     ['Build', c('npm run build') + ': Next.js static export into <code>out/</code> (<code>output: "export"</code>, unoptimized images)'],
-    ['Environment', '<code>NEXT_PUBLIC_FIREBASE_*</code> (public project identifiers), <code>NEXT_PUBLIC_CHAT_PROXY_URL</code> and, for App Check, <code>NEXT_PUBLIC_RECAPTCHA_SITE_KEY</code> (the key ID), in <code>.env.local</code>; template in <code>.env.example</code>'],
+    ['Environment', 'Set the four <code>NEXT_PUBLIC_FIREBASE_*</code> identifiers, <code>NEXT_PUBLIC_CHAT_PROXY_URL</code>, <code>NEXT_PUBLIC_RECAPTCHA_SITE_KEY</code> and <code>NEXT_PUBLIC_TURNSTILE_SITE_KEY</code> in <code>.env.local</code> and GitHub Actions secrets. See <code>.env.example</code>.'],
     ['Deploy', c('npx firebase-tools deploy --only hosting') + '; rules separately with <code>--only firestore:rules</code>; the Worker with <code>npm run deploy</code> in <code>worker/</code> (needs <code>wrangler login</code>)'],
     ['Worker setup', 'a KV namespace <code>CHAT_RATE_LIMIT</code>, the <code>AI</code> binding, secrets <code>GEMINI_API_KEY</code>, <code>RESEND_API_KEY</code>, <code>NOTIFY_TO</code>; <code>GET /health</code> reports the rate limit, the providers and whether email is ready. See <code>worker/README.md</code>.'],
     ['Images', 'in the assets repository (GitHub raw): WebP resized to what they show (covers 1280 px, the avatar and profile photos 1280, screenshots and photos 1600). Payment QR codes stay PNG. The originals stay in the repository.'],
-    ['CI', '<code>.github/workflows/main.yml</code>: on a push to <code>master</code> whose message contains <code>[build]</code>: typecheck, lint, unit tests, build, deploy hosting'],
+    ['CI', '<code>.github/workflows/main.yml</code> checks the site and Worker, runs lint and unit tests, then builds on <code>dev</code> and <code>master</code>. On <code>master</code>, a head commit with <code>[build]</code> or a manual run deploys Hosting to <code>bachbntdev</code> and verifies the live projects page against the build.'],
     ['Rollback', 'Firebase Hosting keeps releases: roll back from the console'],
     ['Parallel builds', c('NEXT_DIST_DIR=.next-name') + ' gives a dev server its own build folder'],
   ],

@@ -229,8 +229,14 @@ but a new site against an old Worker is refused. Variables that start with `NEXT
 site keys) are read **at build time**, so they must be set in the environment of `npm run build` (see `.env.example`); the secrets live in the
 Worker (`wrangler secret put`, see `worker/README.md`).
 
-Work happens on `dev` and is merged into `master`. CI (`.github/workflows/main.yml`) builds and deploys hosting when a commit on
-`master` contains `[build]`; otherwise deploy by hand with the command above.
+Pushes to `dev` and `master` run type checks for the site and Worker, lint, unit tests and a static build on Node.js 24.
+Set the seven `NEXT_PUBLIC_*` entries from `.env.example` as GitHub Actions repository secrets. The build checks that each
+has a value and targets `bachbntdev`.
+
+To publish, include `[build]` in the head commit pushed to `master` or run **CI/CD** manually on `master` in GitHub Actions.
+Only the Hosting deploy step receives `FIREBASE_CI_TOKEN`. The workflow records the commit SHA in the Firebase release
+and compares the live `/projects` page with `out/projects.html`. Deploy the Worker and Firestore rules separately.
+
 Back up the data before changing the model: `npm run backup:firestore`. The `backup/` folder is git-ignored because it holds
 payment details and visitors' emails.
 

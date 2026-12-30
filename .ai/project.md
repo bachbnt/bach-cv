@@ -8,8 +8,10 @@ The chatbot uses a Cloudflare Worker in `worker/` as a proxy for Gemini,
 OpenAI, and Anthropic. Provider API keys must stay in the Worker, never in
 `NEXT_PUBLIC_*` variables.
 
-The previous Vite/React/MUI app is not in this tree. It lives on the `master`
-and `dev` branches.
+Work on `dev` and release from `master`. Both branches run checks and build
+the static site. A push to `master` with `[build]` in the head commit or a
+manual run on `master` deploys Firebase Hosting. The previous Vite/React/MUI
+app is on `backup-v1`.
 
 ## Read before writing Next.js code
 

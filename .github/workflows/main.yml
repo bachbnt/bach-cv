@@ -2,39 +2,49 @@ name: CI/CD
 
 on:
   push:
-    branches:
-      - master
+    branches: [dev, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref == 'refs/heads/dev' }}
 
 jobs:
-  deploy:
-    if: contains(github.event.head_commit.message, '[build]')
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DEPLOY_HOSTING: ${{ github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]')) }}
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: '22'
-          cache: npm
+          persist-credentials: false
 
-      - name: Install Dependencies
-        run: npm ci
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            worker/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          npm --prefix worker ci --no-audit --no-fund
 
       - name: Check
         run: |
           npm run typecheck
+          npm --prefix worker run typecheck
           npm run lint
           npm run test:unit:run
 
-      - name: Build
-        run: npm run build
+      - name: Build static site
         env:
           NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_FIREBASE_API_KEY }}
           NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ secrets.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN }}
@@ -42,6 +52,45 @@ jobs:
           NEXT_PUBLIC_FIREBASE_APP_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_APP_ID }}
           NEXT_PUBLIC_CHAT_PROXY_URL: ${{ secrets.NEXT_PUBLIC_CHAT_PROXY_URL }}
           NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${{ secrets.NEXT_PUBLIC_RECAPTCHA_SITE_KEY }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+        run: |
+          for name in "${!NEXT_PUBLIC_@}"; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Missing build setting $name"
+              exit 1
+            fi
+          done
+          if [[ "$NEXT_PUBLIC_FIREBASE_PROJECT_ID" != "bachbntdev" ]]; then
+            echo "::error::Expected the bachbntdev Firebase project"
+            exit 1
+          fi
+          if [[ "$NEXT_PUBLIC_CHAT_PROXY_URL" != https://* ]]; then
+            echo "::error::The chat proxy requires HTTPS"
+            exit 1
+          fi
+          npm run build
+
+      - name: Install Firebase CLI
+        if: env.DEPLOY_HOSTING == 'true'
+        run: npm install --prefix "$RUNNER_TEMP/firebase" --no-audit --no-fund firebase-tools@15.40.0
 
       - name: Deploy to Firebase Hosting
-        run: npx --yes firebase-tools@latest deploy --only hosting --token ${{ secrets.FIREBASE_CI_TOKEN }}
+        if: env.DEPLOY_HOSTING == 'true'
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_CI_TOKEN }}
+        run: |
+          : "${FIREBASE_TOKEN:?Missing FIREBASE_CI_TOKEN}"
+          "$RUNNER_TEMP/firebase/node_modules/.bin/firebase" deploy --only hosting \
+            --project bachbntdev --non-interactive --message "bach-cv $GITHUB_SHA"
+
+      - name: Verify published projects page
+        if: env.DEPLOY_HOSTING == 'true'
+        run: |
+          for attempt in {1..6}; do
+            if curl -fsS --max-time 15 "https://bachbntdev.web.app/projects?release=$GITHUB_SHA&attempt=$attempt" | cmp -s - out/projects.html; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The published page does not match this build"
+          exit 1
