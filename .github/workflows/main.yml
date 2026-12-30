@@ -112,6 +112,7 @@ jobs:
         with:
           project_id: bachbntdev
           workload_identity_provider: projects/712213019462/locations/global/workloadIdentityPools/bach-cv-hosting/providers/github-actions
+          service_account: bach-cv-hosting@bachbntdev.iam.gserviceaccount.com
 
       - name: Deploy to Firebase Hosting
         run: |

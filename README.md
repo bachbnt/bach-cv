@@ -235,7 +235,8 @@ has a value and targets `bachbntdev`.
 
 To publish, include `[build]` in the head commit pushed to `master` or run **CI/CD** manually on `master` in GitHub Actions.
 The deploy job downloads the verified static export and uses GitHub OIDC with the `bach-cv-hosting` Workload Identity
-pool in `bachbntdev`. Only that job can request an identity token. The provider restricts access to this repository's
+pool to impersonate `bach-cv-hosting@bachbntdev.iam.gserviceaccount.com`, which has the Firebase Hosting Admin role.
+Only that job can request an identity token. The provider restricts access to this repository's
 `.github/workflows/main.yml` on `master`. The workflow records the commit SHA in the Firebase release and compares
 the live `/projects` page with `out/projects.html`. Deploy the Worker and Firestore rules separately.
 
