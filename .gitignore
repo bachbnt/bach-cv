@@ -39,6 +39,7 @@ firebase-debug.log*
 firestore-debug.log*
 ui-debug.log
 # service account keys (never commit these)
+gha-creds-*.json
 *-firebase-adminsdk-*.json
 firebase-service-account*.json
 serviceAccount*.json

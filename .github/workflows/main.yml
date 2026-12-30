@@ -16,8 +16,8 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      DEPLOY_HOSTING: ${{ github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]')) }}
+    outputs:
+      hosting_artifact: ${{ steps.hosting.outputs.artifact-id }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -70,21 +70,56 @@ jobs:
           fi
           npm run build
 
+      - name: Save verified site
+        id: hosting
+        if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]'))
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hosting-${{ github.run_attempt }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/master' && needs.verify.outputs.hosting_artifact != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.verify.outputs.hosting_artifact }}
+          path: out/
+          merge-multiple: true
+
       - name: Install Firebase CLI
-        if: env.DEPLOY_HOSTING == 'true'
-        run: npm install --prefix "$RUNNER_TEMP/firebase" --no-audit --no-fund firebase-tools@15.40.0
+        run: npm install --prefix "$RUNNER_TEMP/firebase" --ignore-scripts --no-audit --no-fund firebase-tools@15.40.0
+
+      - name: Authenticate to Google Cloud with GitHub OIDC
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          project_id: bachbntdev
+          workload_identity_provider: projects/712213019462/locations/global/workloadIdentityPools/bach-cv-hosting/providers/github-actions
 
       - name: Deploy to Firebase Hosting
-        if: env.DEPLOY_HOSTING == 'true'
-        env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_CI_TOKEN }}
         run: |
-          : "${FIREBASE_TOKEN:?Missing FIREBASE_CI_TOKEN}"
+          test -s out/projects.html
           "$RUNNER_TEMP/firebase/node_modules/.bin/firebase" deploy --only hosting \
             --project bachbntdev --non-interactive --message "bach-cv $GITHUB_SHA"
 
       - name: Verify published projects page
-        if: env.DEPLOY_HOSTING == 'true'
         run: |
           for attempt in {1..6}; do
             if curl -fsS --max-time 15 "https://bachbntdev.web.app/projects?release=$GITHUB_SHA&attempt=$attempt" | cmp -s - out/projects.html; then

@@ -234,8 +234,10 @@ Set the seven `NEXT_PUBLIC_*` entries from `.env.example` as GitHub Actions repo
 has a value and targets `bachbntdev`.
 
 To publish, include `[build]` in the head commit pushed to `master` or run **CI/CD** manually on `master` in GitHub Actions.
-Only the Hosting deploy step receives `FIREBASE_CI_TOKEN`. The workflow records the commit SHA in the Firebase release
-and compares the live `/projects` page with `out/projects.html`. Deploy the Worker and Firestore rules separately.
+The deploy job downloads the verified static export and uses GitHub OIDC with the `bach-cv-hosting` Workload Identity
+pool in `bachbntdev`. Only that job can request an identity token. The provider restricts access to this repository's
+`.github/workflows/main.yml` on `master`. The workflow records the commit SHA in the Firebase release and compares
+the live `/projects` page with `out/projects.html`. Deploy the Worker and Firestore rules separately.
 
 Back up the data before changing the model: `npm run backup:firestore`. The `backup/` folder is git-ignored because it holds
 payment details and visitors' emails.
