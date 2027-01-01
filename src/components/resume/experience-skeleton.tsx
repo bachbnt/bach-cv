@@ -2,6 +2,7 @@
  * Copyright (c) 2026 bachbnt. All rights reserved.
  */
 
+import { ImpactStatsSkeleton } from '@/components/impact-stats-skeleton';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from 'cn';
 
@@ -27,10 +28,21 @@ const SHOWN: Record<From, string> = {
 };
 
 const SUMMARY_SHUT: From[] = [0, 0, 2];
-const SUMMARY_OPEN: From[] = [0, 0, 0, 2, 2, 3, 3];
+const SUMMARY_OPEN: From[] = [0, 0, 2, 2];
 const PROJECT_LINES: From[] = [0, 0, 1, 1, 2, 3, 3];
-const POINT_LINES: From[] = [0, 0, 0, 1, 1, 2, 2, 3, 3];
-const POINTS_COUNT = 7;
+/** The responsibilities of the open role, each with the lines it takes (the ten points of the current role in the seed). */
+const POINTS: From[][] = [
+  [0, 1, 2, 3],
+  [0, 1, 3],
+  [0, 2, 3],
+  [0, 1, 2],
+  [0, 1, 2],
+  [0, 0, 1, 1, 2, 2, 3, 3],
+  [0, 0, 1, 2, 2, 3],
+  [0, 0, 1, 2, 3],
+  [0, 1, 2, 3],
+  [0, 1, 2],
+];
 
 /** Lines of text as the page sets them (`leading` is the height of a line), a bar the height of the letters in each. */
 function Lines({
@@ -78,8 +90,8 @@ function ResponsibilitiesSkeleton({ open }: { open: boolean }) {
       </div>
       {open && (
         <div className='flex flex-col gap-3 pt-4 pl-5'>
-          {Array.from({ length: POINTS_COUNT }, (_, n) => (
-            <Lines key={n} lines={POINT_LINES} leading='h-[25.6px]' />
+          {POINTS.map((lines, n) => (
+            <Lines key={n} lines={lines} leading='h-[25.6px]' />
           ))}
         </div>
       )}
@@ -100,6 +112,7 @@ function RowSkeleton({ open }: { open: boolean }) {
       <div className='min-w-0 flex-[1_1_480px]'>
         <Skeleton className='h-[31px] w-2/5' />
         <Skeleton className='mt-1.5 h-[27px] w-3/5' />
+        {open && <ImpactStatsSkeleton className='mt-4 max-w-[640px]' />}
         <Lines
           lines={open ? SUMMARY_OPEN : SUMMARY_SHUT}
           leading='h-[26.35px]'

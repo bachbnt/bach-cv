@@ -4,6 +4,7 @@
 
 'use client';
 
+import { HomeImpact } from '@/components/home-impact';
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 import { AskBotButton } from '@/components/chat/ask-bot-button';
@@ -33,6 +34,7 @@ export function HomeHero() {
           >
             {copy.title}
           </h1>
+          <HomeImpact />
           <p
             style={{ '--i': 1 } as CSSProperties}
             className='hi max-w-[560px] text-xl leading-[1.55] text-body'

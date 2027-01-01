@@ -9,8 +9,8 @@ import { defineCopy } from '@/lib/i18n/define-copy';
 export const resumeCopy = defineCopy(
   {
     title: 'Resume',
-    intro: '{years} in software, now leading a team of 10.',
-    introUndated: 'Now leading a team of 10.',
+    intro: '{years} in software, now leading a team of up to 10 developers.',
+    introUndated: 'Now leading a team of up to 10 developers.',
     downloadCv: 'Download CV',
     experience: {
       title: 'Experience',
@@ -59,8 +59,8 @@ export const resumeCopy = defineCopy(
   {
     title: 'Hồ sơ',
     intro:
-      '{years} làm việc trong ngành phần mềm, hiện đang dẫn dắt một nhóm 10 người.',
-    introUndated: 'Hiện đang dẫn dắt một nhóm 10 người.',
+      '{years} làm việc trong ngành phần mềm, hiện đang dẫn dắt team đến 10 lập trình viên.',
+    introUndated: 'Hiện đang dẫn dắt team đến 10 lập trình viên.',
     downloadCv: 'Tải CV',
     experience: {
       title: 'Kinh nghiệm',

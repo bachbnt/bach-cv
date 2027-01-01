@@ -11,6 +11,7 @@ import {
   type Profile,
   type Shell,
 } from '@/lib/content/schema';
+import { fillYears } from '@/lib/derive/fill-years';
 import { issuedNewestFirst, newestFirst } from '@/lib/derive/recency';
 
 /** The longest system prompt: whole lines are dropped from the end of the CV to fit. */
@@ -18,7 +19,8 @@ export const SYSTEM_PROMPT_LIMIT = 8000;
 
 /** What the assistant may know. Payments are left out on purpose: bank details are never sent to a model. */
 export interface ChatContext {
-  shell: Pick<Shell, 'name' | 'headline'> & Partial<Pick<Shell, 'l10n'>>;
+  shell: Pick<Shell, 'name' | 'headline'> &
+    Partial<Pick<Shell, 'l10n' | 'careerStartMonth'>>;
   profile?: Profile;
   skills?: Doc<'skills'>[];
   experience?: Doc<'experience'>[];
@@ -57,6 +59,15 @@ const sectionsOf = (c: ChatContext): string[][] => {
         ...(e.technologies.length ? [`  Tech: ${names(e.technologies)}`] : []),
         ...e.bullets.map((b) => `  * ${b}`),
       ]),
+    ]);
+  }
+
+  // ahead of the long lists: how to reach me must not be what the cap drops
+  const contacts = resolveItems(visible(c.contacts));
+  if (contacts.length) {
+    sections.push([
+      '## Contact',
+      ...contacts.map((x) => `- ${x.label || x.platform}: ${x.url}`),
     ]);
   }
 
@@ -114,14 +125,6 @@ const sectionsOf = (c: ChatContext): string[][] => {
     ]);
   }
 
-  const contacts = resolveItems(visible(c.contacts));
-  if (contacts.length) {
-    sections.push([
-      '## Contact',
-      ...contacts.map((x) => `- ${x.label || x.platform}: ${x.url}`),
-    ]);
-  }
-
   return sections;
 };
 
@@ -161,7 +164,21 @@ export const buildSystemPrompt = (
   lang: Lang = 'en',
   limit: number = SYSTEM_PROMPT_LIMIT,
 ): string => {
-  const context = localizeContext(rawContext, lang);
+  const localizedContext = localizeContext(rawContext, lang);
+  const { profile } = localizedContext;
+  const context = profile
+    ? {
+        ...localizedContext,
+        profile: {
+          ...profile,
+          summary: fillYears(
+            profile.summary,
+            localizedContext.shell.careerStartMonth ?? null,
+            lang,
+          ),
+        },
+      }
+    : localizedContext;
   const name = context.profile?.fullName || context.shell.name;
   const lines = [
     `You are the assistant on ${name}'s portfolio website.`,

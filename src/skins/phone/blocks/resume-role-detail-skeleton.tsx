@@ -4,6 +4,7 @@
 
 'use client';
 
+import { ImpactStatsSkeleton } from '@/components/impact-stats-skeleton';
 import { cvCopy } from '@/content/copy/cv';
 import { phoneHomeCopy } from '@/content/copy/phone-home';
 import { useCopy } from '@/lib/i18n/copy';
@@ -18,7 +19,8 @@ const sub =
 /** The lines of the summary and of each responsibility, and the chips of the technologies (the shape of a typical role of the seed). */
 const SUMMARY_LINES = 3;
 const PROJECT_LINES = 4;
-const BULLETS = 15;
+/** The lines of each responsibility where the detail sits beside the list (the ten points of the current role in the seed). */
+const BULLET_LINES = [2, 2, 2, 2, 2, 3, 3, 3, 2, 2];
 const TAGS = [
   'w-18',
   'w-34',
@@ -50,6 +52,10 @@ export function ResumeRoleDetailSkeleton() {
           <PhSkeleton className='mt-2 h-6 w-20' />
         </div>
       </div>
+      <ImpactStatsSkeleton
+        className='mt-5'
+        cardClassName='rounded-ph-inner border-0 bg-ph-sheet'
+      />
       <dl className='m-0 mt-5 overflow-hidden rounded-ph-inner bg-ph-sheet'>
         <FactRow label={words.detail.period}>
           <PhSkeletonLine line='h-6' className='w-40' />
@@ -94,10 +100,15 @@ export function ResumeRoleDetailSkeleton() {
       <div className='mt-6'>
         <h4 className={sub}>{labels.responsibilities}</h4>
         <div className='flex flex-col gap-2.5'>
-          {Array.from({ length: BULLETS }, (_, index) => (
+          {BULLET_LINES.map((lines, index) => (
             <div key={index}>
-              <PhSkeletonLine line='h-[25.6px]' className='w-full' />
-              <PhSkeletonLine line='h-[25.6px]' className='w-3/5' />
+              {Array.from({ length: lines }, (_, line) => (
+                <PhSkeletonLine
+                  key={line}
+                  line='h-[25.6px]'
+                  className={line === lines - 1 ? 'w-3/5' : 'w-full'}
+                />
+              ))}
             </div>
           ))}
         </div>

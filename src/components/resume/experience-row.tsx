@@ -4,6 +4,8 @@
 
 'use client';
 
+import { ImpactStats } from '@/components/impact-stats';
+import { hasImpact } from '@/lib/derive/impact';
 import Image from 'next/image';
 import { CurrentBadge } from '@/components/current-badge';
 import { Responsibilities } from '@/components/resume/responsibilities';
@@ -80,6 +82,11 @@ export function ExperienceRow({
             </span>
           )}
         </p>
+        {hasImpact(job) && (
+          <div data-part style={part(3)}>
+            <ImpactStats job={job} className='mt-4 max-w-[640px]' />
+          </div>
+        )}
         {intro && (
           <p
             data-part

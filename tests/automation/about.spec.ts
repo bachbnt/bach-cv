@@ -27,12 +27,13 @@ test('the core stack lists the highlighted skills in rank order with where they 
 }) => {
   await page.goto('/about');
   const cards = page.getByRole('article');
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(4);
   await expect(cards.nth(0)).toContainText('Kotlin');
   await expect(cards.nth(0)).toContainText('Used at FPT · MoMo');
-  await expect(cards.nth(1)).toContainText('KMM');
-  await expect(cards.nth(3)).toContainText('Used at FPT · Side projects');
-  await expect(cards.nth(4)).toContainText('Claude Code');
+  // KMM was only used at MoMo: it stays in All skills, not in the core stack
+  await expect(cards.filter({ hasText: 'KMM' })).toHaveCount(0);
+  await expect(cards.nth(2)).toContainText('Used at FPT · Side projects');
+  await expect(cards.nth(3)).toContainText('Claude Code');
   await expect(
     page.getByRole('link', { name: 'See all skills' }),
   ).toHaveAttribute('href', '/resume#skills');

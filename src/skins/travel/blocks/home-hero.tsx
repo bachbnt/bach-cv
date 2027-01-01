@@ -4,6 +4,7 @@
 
 'use client';
 
+import { HomeImpact } from '@/components/home-impact';
 import { Play, Square } from 'lucide-react';
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
@@ -69,6 +70,7 @@ export function HomeHero() {
       >
         {copy.title}
       </h1>
+      <HomeImpact className='tl-rise' cardClassName='border-tl-line' />
       <p className='tl-rise m-0 text-tl-muted' style={turn(300)}>
         <YearsText withYears={copy.intro} withoutYears={copy.introUndated} />
       </p>

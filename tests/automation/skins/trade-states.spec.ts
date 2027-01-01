@@ -20,7 +20,7 @@ const BLOCKS = [
     collection: 'experience',
     empty: 'No experience to show yet',
     error: "Experience couldn't be loaded",
-    content: 'Own delivery of the FPT-scope functions',
+    content: 'I built the AI engineering system',
   },
   {
     path: '/certificates',

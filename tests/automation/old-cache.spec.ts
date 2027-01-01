@@ -21,7 +21,7 @@ test('the Projects page opens with a `site/live` kept by an older version of the
       'bach-cv-query',
       JSON.stringify({
         timestamp: now,
-        buster: 'v2-3',
+        buster: 'v2-4',
         clientState: {
           mutations: [],
           queries: [

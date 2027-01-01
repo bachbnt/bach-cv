@@ -4,6 +4,7 @@
 
 'use client';
 
+import { HomeImpact } from '@/components/home-impact';
 import type { CSSProperties } from 'react';
 import { YearsText } from '@/components/years-text';
 import { devHomeAboutCopy } from '@/content/copy/dev-home-about';
@@ -55,6 +56,7 @@ export function HomeHero() {
               )}
               <DevCaret />
             </h1>
+            <HomeImpact className='mb-[18px] max-w-[640px] font-sans font-normal' />
             <p className='mb-[18px] max-w-[640px] font-sans text-[17px] leading-[1.65] font-normal text-ink'>
               <YearsText
                 withYears={copy.intro}

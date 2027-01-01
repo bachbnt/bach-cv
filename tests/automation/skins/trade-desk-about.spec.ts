@@ -3,7 +3,7 @@
  */
 
 import { expect, test } from '@playwright/test';
-import { careerYears } from '../../../src/lib/derive/career-years';
+import { yearsSince } from '../../../src/lib/derive/career-years';
 import { mockFirestore } from '../support/firestore-mock';
 import { mockImages } from '../support/images';
 import { gotoSkin, useSkin } from '../support/skin';
@@ -51,11 +51,11 @@ test.describe('About as the page of a symbol', () => {
       facts.getByText('FPT Software', { exact: true }),
     ).toBeVisible();
     await expect(facts.getByText('First role')).toBeVisible();
-    // the years are the number Standard states: from the earliest visible job in the seed
+    // the years are the number Standard states: from the month the career began (`shell.careerStartMonth`)
     const years = Number(
       await facts.getByTestId('desk-count').first().getAttribute('data-value'),
     );
-    expect(years).toBe(careerYears(['2020-03'], new Date()));
+    expect(years).toBe(yearsSince('2020-03', new Date()));
   });
 
   test('the years count up from zero once, then stay', async ({ page }) => {

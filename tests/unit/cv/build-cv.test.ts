@@ -75,12 +75,12 @@ describe('buildCv', () => {
   it('prints a full entry with its summary, technologies, projects and bullets', () => {
     const fpt = build(input()).experience[0];
     expect(fpt.period).toBe('Jan 2026 – Present');
-    expect(fpt.summary).toMatch(/FPT-scope functions/);
+    expect(fpt.summary).toMatch(/AI engineering system/);
     expect(fpt.technologies).toContain('Jetpack Compose');
     expect(fpt.describedProjects.map((p) => p.name)).toEqual([
       '9PP - Yamato Transport',
     ]);
-    expect(fpt.bullets).toHaveLength(7);
+    expect(fpt.bullets).toHaveLength(10);
   });
 
   it('names a project that has no description in one line', () => {

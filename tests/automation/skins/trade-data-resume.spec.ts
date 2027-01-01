@@ -115,7 +115,7 @@ test.describe('notes', () => {
       notes.first().getByRole('button', { name: 'Hide responsibilities' }),
     ).toHaveAttribute('aria-expanded', 'true');
     await expect(
-      page.getByText('Own delivery of the FPT-scope functions'),
+      page.getByText('I built the AI engineering system'),
     ).toBeVisible();
     await expect(page.getByText('Altovo')).toHaveCount(0);
 

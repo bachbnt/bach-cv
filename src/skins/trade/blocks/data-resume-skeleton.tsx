@@ -4,6 +4,7 @@
 
 'use client';
 
+import { ImpactStatsSkeleton } from '@/components/impact-stats-skeleton';
 import { resumeCopy } from '@/content/copy/resume';
 import { tradeDataCopy } from '@/content/copy/trade-data';
 import { useCopy } from '@/lib/i18n/copy';
@@ -66,7 +67,15 @@ export function DataResumeSkeleton() {
           {NOTE_HEAD.map((head, i) => (
             <li key={i} className={i === 0 ? 'border-b border-tv-line' : ''}>
               <TvSkeleton className={cn(head, ROW, i === 0 && 'border-b-0')} />
-              {i === 0 && <NoteBody />}
+              {i === 0 && (
+                <>
+                  <ImpactStatsSkeleton
+                    className='px-3.5 pb-3 min-[901px]:pl-[182px]'
+                    cardClassName='rounded border-tv-line bg-tv-bg'
+                  />
+                  <NoteBody />
+                </>
+              )}
             </li>
           ))}
         </ol>

@@ -10,15 +10,15 @@ export const homeCopy = defineCopy(
     title: 'I lead mobile teams and build the AI tooling they ship with.',
     // `{years}` is the years in software worked out from the roles; `introUndated` is the same text while they load
     intro:
-      'Team Lead at FPT Software with {years} in software, from mobile apps (Kotlin, KMM, React Native) to AI tooling. Today I lead 10 developers on a 13-module Android app and run the Claude Code workflows that fix, review and sync its code.',
+      'Team Lead at FPT Software with {years} in software, from mobile apps (Kotlin, KMM, React Native) to AI tooling. Today I lead a team of up to 10 developers on a 13-module Android app and run the Claude Code workflows that fix, review and sync its code.',
     introUndated:
-      'Team Lead at FPT Software, from mobile apps (Kotlin, KMM, React Native) to AI tooling. Today I lead 10 developers on a 13-module Android app and run the Claude Code workflows that fix, review and sync its code.',
+      'Team Lead at FPT Software, from mobile apps (Kotlin, KMM, React Native) to AI tooling. Today I lead a team of up to 10 developers on a 13-module Android app and run the Claude Code workflows that fix, review and sync its code.',
     downloadCv: 'Download CV',
     avatarAlt: '{name} reading a book',
     pipeline: {
       title: 'How a bug becomes a merge request',
       subtitle:
-        'An AI workflow I built at FPT with Claude Code (14 skills, 2 agents). It reads a Jira bug and opens the fix for review, so my team of 10 does not start from a blank page.',
+        'An AI workflow I built at FPT with Claude Code (about 30 skills, 6 agents). It reads a Jira bug and opens the fix for review, so my team of up to 10 developers does not start from a blank page.',
       steps: [
         {
           title: 'Reads the Jira bug',
@@ -51,15 +51,15 @@ export const homeCopy = defineCopy(
     title:
       'Mình dẫn dắt các nhóm mobile và xây dựng công cụ AI để họ giao sản phẩm.',
     intro:
-      'Team Lead tại FPT Software với {years} làm việc trong ngành phần mềm, từ ứng dụng mobile (Kotlin, KMM, React Native) đến công cụ AI. Hiện mình dẫn dắt 10 lập trình viên trên một ứng dụng Android 13 module và vận hành các quy trình Claude Code để sửa lỗi, review và đồng bộ code.',
+      'Team Lead tại FPT Software với {years} làm việc trong ngành phần mềm, từ ứng dụng mobile (Kotlin, KMM, React Native) đến công cụ AI. Hiện mình dẫn dắt team đến 10 lập trình viên trên một ứng dụng Android 13 module và vận hành các quy trình Claude Code để sửa lỗi, review và đồng bộ code.',
     introUndated:
-      'Team Lead tại FPT Software, từ ứng dụng mobile (Kotlin, KMM, React Native) đến công cụ AI. Hiện mình dẫn dắt 10 lập trình viên trên một ứng dụng Android 13 module và vận hành các quy trình Claude Code để sửa lỗi, review và đồng bộ code.',
+      'Team Lead tại FPT Software, từ ứng dụng mobile (Kotlin, KMM, React Native) đến công cụ AI. Hiện mình dẫn dắt team đến 10 lập trình viên trên một ứng dụng Android 13 module và vận hành các quy trình Claude Code để sửa lỗi, review và đồng bộ code.',
     downloadCv: 'Tải CV',
     avatarAlt: '{name} đang đọc sách',
     pipeline: {
       title: 'Một lỗi trở thành merge request như thế nào',
       subtitle:
-        'Quy trình AI mình xây ở FPT bằng Claude Code (14 skill, 2 agent). Nó đọc một bug trên Jira rồi mở sẵn bản sửa để review, nên nhóm 10 người không phải bắt đầu từ con số không.',
+        'Quy trình AI mình xây ở FPT bằng Claude Code (khoảng 30 skill, 6 agent). Nó đọc một bug trên Jira rồi mở sẵn bản sửa để review, nên team đến 10 lập trình viên không phải bắt đầu từ con số không.',
       steps: [
         {
           title: 'Đọc bug trên Jira',

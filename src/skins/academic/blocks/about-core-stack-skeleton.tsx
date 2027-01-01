@@ -2,11 +2,12 @@
  * Copyright (c) 2026 bachbnt. All rights reserved.
  */
 
+import { SKELETON_COUNTS } from '@/lib/derive/skeleton-counts';
 import { AcSkeleton } from '@/skins/academic/ui/ac-skeleton';
 import { AcSkeletonLine } from '@/skins/academic/ui/ac-skeleton-line';
 
 /** What the seed has: the skills of the core stack. */
-const CORE = 5;
+const CORE = SKELETON_COUNTS.core;
 
 /** The cards of the core stack that are not written yet: the grid, the taped paper and the sizes of the loaded ones (a mark, a name and the line of where it was used). */
 export function AboutCoreStackSkeleton() {
@@ -25,6 +26,8 @@ export function AboutCoreStackSkeleton() {
                 className='mt-1 h-[26px]'
                 barClassName='h-3.5 w-4/5'
               />
+              {/* side by side the cards are narrow, and the longest name and places take a second line */}
+              <div className='hidden h-[23px] min-[760px]:block' />
             </div>
           </div>
         </li>

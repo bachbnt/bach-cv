@@ -43,7 +43,8 @@ text, only the data are blank shapes (`ui/ph-skeleton.tsx`, and `ui/ph-skeleton-
 and the heights are the loaded ones: where a block has a layout it shares it (`HINGE_PANES`, `certificate-layout.ts`, `resume-layout.ts`, the `PAYMENT_*` and `SERVICE_*` constants) instead of copying it.
 The number of rows is what the seed has (4 roles, 2 degrees, 4 certificates, 5 services, 1 method of each kind), and a narrow screen (`@max-[449px]`) shows the extra lines its wrapped text takes.
 Reduced motion stops the shimmer with every other animation (`phone.css`).
-The years in software of the sentences under the titles of Home and Resume are `components/years-text.tsx` (the number is an invisible blank of the usual length until the roles are read, so the line wraps as it will). A clamped text (`line-clamp-N`) never carries `block`, which would undo the clamp.
+The years in software of the sentences under the titles of Home and Resume are `components/years-text.tsx` (they come from the shell, so they are there from the first paint).
+The headline numbers of the current role are a glass card under the greeting (`components/home-impact.tsx`) and a block of the role on Resume (`components/impact-stats.tsx`). A clamped text (`line-clamp-N`) never carries `block`, which would undo the clamp.
 
 Ask BB Bot, Connect and Download CV are tiles of the dock on the home screen and round buttons in the bar of every app; they open the chat (a bottom
 sheet, or a panel at the right of a tablet), the Connect sheet and the CV sheet.

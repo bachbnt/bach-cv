@@ -35,6 +35,7 @@ CREATE TABLE experience (
   start_month TEXT NOT NULL,
   end_month   TEXT,
   summary     TEXT NOT NULL DEFAULT '',
+  impact_as_of TEXT,
   tagline     TEXT NOT NULL DEFAULT '',
   team        TEXT NOT NULL DEFAULT '',
   logo        TEXT NOT NULL DEFAULT '',
@@ -46,6 +47,13 @@ CREATE TABLE experience_bullet (
   experience_id TEXT NOT NULL REFERENCES experience (id) ON DELETE CASCADE,
   pos           INTEGER NOT NULL,
   text          TEXT NOT NULL,
+  PRIMARY KEY (experience_id, pos)
+);
+CREATE TABLE experience_impact (
+  experience_id TEXT NOT NULL REFERENCES experience (id) ON DELETE CASCADE,
+  pos           INTEGER NOT NULL,
+  value         TEXT NOT NULL DEFAULT '',
+  label         TEXT NOT NULL DEFAULT '',
   PRIMARY KEY (experience_id, pos)
 );
 CREATE TABLE experience_skill (

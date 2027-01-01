@@ -8,13 +8,13 @@ import { LoadingBlock } from '@/components/loading-block';
 import { commonCopy } from '@/content/copy/common';
 import { phoneHomeCopy } from '@/content/copy/phone-home';
 import { resumeCopy } from '@/content/copy/resume';
-import { useNow } from '@/hooks/use-now';
 import { shell } from '@/lib/content/shell';
 import { careerFacts } from '@/lib/derive/career-facts';
 import { offeredLanguages } from '@/lib/derive/offered-languages';
 import { yearsPhrase } from '@/lib/derive/years-phrase';
 import { useCopy } from '@/lib/i18n/copy';
 import { useLang } from '@/lib/i18n/language';
+import { useCareerYears } from '@/lib/query/use-career-years';
 import { useContentQuery, useProfileQuery } from '@/lib/query/use-content';
 import { AboutFactsSkeleton } from '@/skins/phone/blocks/about-facts-skeleton';
 import { FactRow } from '@/skins/phone/blocks/fact-row';
@@ -24,8 +24,8 @@ import { PhChip } from '@/skins/phone/ui/ph-chip';
 import { PhSection } from '@/skins/phone/ui/ph-section';
 
 /**
- * The facts list ("About this device"): only what the site really has. The company, the years in software, the first role and the areas
- * come from the roles and the skills (`careerFacts`), the place from the profile and the languages from the ones the site offers; a fact
+ * The facts list ("About this device"): only what the site really has. The company, the first role and the areas
+ * come from the roles and the skills (`careerFacts`), the years in software from `useCareerYears`, the place from the profile and the languages from the ones the site offers; a fact
  * with no data is not a row.
  */
 export function AboutFacts() {
@@ -33,12 +33,12 @@ export function AboutFacts() {
   const common = useCopy(commonCopy);
   const groups = useCopy(resumeCopy).skills.groups;
   const { lang } = useLang();
-  const now = useNow();
+  const years = useCareerYears();
   const experience = useContentQuery('experience');
   const skills = useContentQuery('skills');
   const { data: profile } = useProfileQuery();
 
-  const found = careerFacts(experience.data ?? [], skills.data ?? [], now);
+  const found = careerFacts(experience.data ?? [], skills.data ?? []);
   const languages = offeredLanguages(shell.languages).map((code) =>
     code === 'vi' ? common.language.vietnamese : common.language.english,
   );
@@ -62,9 +62,9 @@ export function AboutFacts() {
           {profile?.location && (
             <FactRow label={copy.location}>{profile.location}</FactRow>
           )}
-          {found.years !== null && (
+          {years !== null && (
             <FactRow label={copy.experience}>
-              {yearsPhrase(found.years, lang)}
+              {yearsPhrase(years, lang)}
             </FactRow>
           )}
           {found.first && (

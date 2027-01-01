@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import { Bricolage_Grotesque, Public_Sans } from 'next/font/google';
 import { Providers } from '@/components/providers';
 import { shell } from '@/lib/content/shell';
+import { fillYears } from '@/lib/derive/fill-years';
 import { SITE_URL } from '@/lib/seo';
 import { PREFS_SCRIPT } from '@/lib/preference/prefs-script';
 import './globals.css';
@@ -19,23 +20,30 @@ const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
 });
 
+/** The description with the years in software, counted up to the month of the build. */
+const description = fillYears(
+  shell.seoDescription,
+  shell.careerStartMonth,
+  shell.defaultLanguage,
+);
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: shell.seoTitle,
-  description: shell.seoDescription,
+  description,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: shell.name,
     url: '/',
     title: shell.seoTitle,
-    description: shell.seoDescription,
+    description,
     images: shell.ogImage ? [shell.ogImage] : [],
   },
   twitter: {
     card: 'summary_large_image',
     title: shell.seoTitle,
-    description: shell.seoDescription,
+    description,
   },
 };
 
@@ -48,7 +56,7 @@ const person = {
   url: SITE_URL,
   image: shell.avatar,
   jobTitle: shell.headline,
-  description: shell.seoDescription,
+  description,
 };
 
 /** Where the owner's photo comes from, when it is not this site: the connection is opened while the page is still being read, not when the photo is asked for (it is the biggest thing on the first screen). */

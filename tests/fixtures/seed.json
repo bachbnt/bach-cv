@@ -48,10 +48,10 @@
       ],
       "cvUrl": "https://github.com/bachbnt/core-cv-reactjs/blob/master/public/my-cv.pdf",
       "cvFileName": "bui-ngo-ton-bach-cv.pdf",
-      "summary": "I hold a Master of Science and chose software engineering out of a passion for programming. After 7 years in software, I now lead a team of 10 developers, and I want to grow into an Engineering Manager in the future.",
+      "summary": "I hold a Master of Science and chose software engineering out of a passion for programming. After {years} in software, I now lead a team of up to 10 developers, and I want to grow into an Engineering Manager in the future.",
       "l10n": {
         "vi": {
-          "summary": "Mình có nền tảng học vấn là Thạc sĩ Khoa học và chọn nghề kỹ sư phần mềm vì đam mê lập trình. Sau 7 năm làm việc trong ngành phần mềm, hiện mình dẫn dắt 10 lập trình viên và mong muốn trở thành Engineering Manager trong tương lai."
+          "summary": "Mình có nền tảng học vấn là Thạc sĩ Khoa học và chọn nghề kỹ sư phần mềm vì đam mê lập trình. Sau {years} làm việc trong ngành phần mềm, hiện mình dẫn dắt team đến 10 lập trình viên và mong muốn trở thành Engineering Manager trong tương lai."
         }
       },
       "specialties": [
@@ -107,10 +107,11 @@
         "vi": {
           "headline": "Kỹ sư phần mềm",
           "seoTitle": "Bach Bui - Kỹ sư phần mềm",
-          "seoDescription": "Bach Bui (Bùi Ngô Tôn Bách, Bách Bùi, Tôn Bách, Bách Dev): Team Lead tại FPT Software với 7 năm làm việc trong ngành phần mềm, dẫn dắt 10 lập trình viên và xây dựng công cụ AI."
+          "seoDescription": "Bach Bui (Bùi Ngô Tôn Bách, Bách Bùi, Tôn Bách, Bách Dev): Team Lead tại FPT Software với {years} làm việc trong ngành phần mềm, dẫn dắt team đến 10 lập trình viên và xây dựng công cụ AI."
         }
       },
-      "seoDescription": "Bach Bui (Bùi Ngô Tôn Bách, Bách Bùi, Tôn Bách, Bách Dev): Team Lead at FPT Software with 7 years in software, leading 10 developers and building AI tooling."
+      "seoDescription": "Bach Bui (Bùi Ngô Tôn Bách, Bách Bùi, Tôn Bách, Bách Dev): Team Lead at FPT Software with {years} in software, leading a team of up to 10 developers and building AI tooling.",
+      "careerStartMonth": "2020-03"
     }
   },
   "skills": {
@@ -413,7 +414,7 @@
     },
     "kmm": {
       "visible": true,
-      "highlight": 2,
+      "highlight": null,
       "sort": 80,
       "name": "KMM",
       "category": "mobile",
@@ -935,7 +936,9 @@
       },
       "company": "Altovo (EasyGDS)",
       "shortName": "Altovo",
-      "endMonth": "2026-06"
+      "endMonth": "2026-06",
+      "impactAsOf": null,
+      "impact": []
     },
     "american-code-lab": {
       "visible": true,
@@ -971,7 +974,9 @@
             "Review dự án của học viên, góp ý về chất lượng mã nguồn và hướng dẫn học viên xây dựng ứng dụng cuối khóa nhằm củng cố toàn bộ nội dung khóa học."
           ]
         }
-      }
+      },
+      "impactAsOf": null,
+      "impact": []
     },
     "devblock-vietnam": {
       "visible": true,
@@ -1067,7 +1072,9 @@
             }
           ]
         }
-      }
+      },
+      "impactAsOf": null,
+      "impact": []
     },
     "fpt-software": {
       "visible": true,
@@ -1077,7 +1084,7 @@
       "kind": "full-time",
       "startMonth": "2026-01",
       "endMonth": null,
-      "summary": "Own delivery of the FPT-scope functions, coordinate with QC, BA/design and the external platform vendor, and build the AI-driven engineering tooling the team uses daily.",
+      "summary": "I built the AI engineering system my team ships with: it takes a bug from Jira to a reviewed merge request.",
       "tagline": "9PP for Yamato Transport: 13 Android business modules across 26+ repositories, plus the AI workflows around them.",
       "logo": "",
       "technologies": [
@@ -1103,17 +1110,20 @@
       ],
       "cv": "full",
       "bullets": [
-        "Lead a team of 10 developers delivering 13 business modules (47 functions) across 26+ Kotlin/Gradle repositories. Own function assignment, MR/review gates and coordination with QC, BA and the platform vendor, and write and review Detail Designs.",
-        "Built an AI bug-fixing pipeline on Claude Code (14 skills, 2 agents). It polls Jira via REST, traces root cause across source, design docs, the legacy app and device logs, then routes each bug automatically to a fix MR on GitLab, a vendor Q&A, or paired design/code MRs. Evidence thresholds and a stale-ticket guard make it safe to run unattended.",
-        "Built a Teams bot for the dev team (Power Automate -> Microsoft Graph -> Claude CLI). Members trigger trace, fix, Q&A, resolve, ship and performance-RCA with chat commands. Permissions are enforced per command in code, and merge/resolve need two-step confirmation.",
-        "Built AI agents that review GitLab MRs and sync design changes into code. The reviewer checks each MR against source, design specs and project rules, marks problem MRs as Draft, tags the owner, and auto-fixes small issues in AI-authored MRs. The design-sync agent reads merged design diffs and applies UseCase/ViewModel/Screen changes across repos, opening per-repo MRs.",
-        "Built a detekt-fix workflow that proves each change is behavior-neutral by token-level diff, clearing lint across 35 repo MRs with no suppressions, enforced by a pre-push gate.",
-        "Ran cross-module rollouts (Yokoten) of recurring fixes: an inventory script finds affected functions, a pilot on one function validates the change, then one MR per repo across all modules. Covered back-navigation exit handling, navigation-enum unification and resource-clearing checks.",
-        "Built a Build Portal (Python/Playwright) that replaced 30 batch scripts with one registry-driven script, giving developers and agents one-click multi-module Android builds."
+        "AI handled 54% of bugs created since September 2026 (886 of 1,630), from root-cause analysis to merge request.",
+        "Delivered root-cause analysis in a median of 43 minutes after a ticket was opened.",
+        "92% of AI-authored merge requests were merged (675 of 737).",
+        "Median bug resolution time went from 0.8 to 0.6 days, and the reopen rate from 9.2% to 7%.",
+        "Ran about 2,000 AI commands in two months for investigation, resolution and review.",
+        "Lead a team of up to 10 developers on 13 business modules (47 functions) across 26+ Kotlin/Gradle repositories: assignment, MR review gates, Detail Design, and coordination with QC, BA/design and the platform vendor.",
+        "Built the toolkit on Claude Code (about 30 skills, 6 agents, 1,700+ tests): bug fixing, MR review, design sync, integration test generation for 45 functions, device test runs and releases.",
+        "Built a team bot (chat and HTTP API, web dashboard) with per-command permissions, cost limits and two-step confirmation for merge and resolve.",
+        "Cleared lint across 26 repositories with no suppressions, proving behavior unchanged by token-level checks.",
+        "Delivered a Blazor build portal driven by one registry script that replaced 30 batch scripts."
       ],
       "l10n": {
         "vi": {
-          "summary": "Chịu trách nhiệm triển khai các chức năng thuộc phạm vi của FPT, phối hợp với QC, BA/design và đơn vị cung cấp nền tảng bên ngoài, đồng thời xây dựng các công cụ kỹ thuật tích hợp AI mà cả nhóm sử dụng hằng ngày.",
+          "summary": "Tôi xây hệ thống AI mà team dùng hằng ngày, đưa một bug từ Jira đến merge request đã review.",
           "tagline": "9PP cho Yamato Transport: 13 module nghiệp vụ Android trên hơn 26 repository, cùng các quy trình AI đi kèm.",
           "projects": [
             {
@@ -1125,19 +1135,59 @@
             }
           ],
           "bullets": [
-            "Dẫn dắt nhóm 10 lập trình viên triển khai 13 module nghiệp vụ (47 chức năng) trên hơn 26 repository Kotlin/Gradle. Chịu trách nhiệm phân công chức năng, các cổng MR/review và phối hợp với QC, BA cùng đơn vị cung cấp nền tảng; viết và review Detail Design.",
-            "Xây dựng pipeline tự động sửa lỗi bằng AI trên Claude Code (14 skill, 2 agent). Pipeline truy vấn Jira qua REST, truy vết nguyên nhân gốc qua mã nguồn, tài liệu thiết kế, ứng dụng cũ và log thiết bị, sau đó tự động điều hướng từng lỗi sang MR sửa lỗi trên GitLab, câu hỏi Q&A gửi đơn vị cung cấp nền tảng, hoặc cặp MR thiết kế/mã nguồn. Ngưỡng bằng chứng và cơ chế chặn ticket cũ giúp pipeline chạy tự động an toàn.",
-            "Xây dựng Teams bot cho nhóm phát triển (Power Automate -> Microsoft Graph -> Claude CLI). Thành viên kích hoạt các tác vụ trace, fix, Q&A, resolve, ship và performance-RCA bằng lệnh chat. Quyền hạn được kiểm soát theo từng lệnh trong mã nguồn, còn merge/resolve yêu cầu xác nhận hai bước.",
-            "Xây dựng các AI agent review MR trên GitLab và đồng bộ thay đổi thiết kế vào mã nguồn. Agent review đối chiếu từng MR với mã nguồn, đặc tả thiết kế và quy tắc dự án, chuyển MR có vấn đề sang Draft, gắn thẻ người phụ trách và tự động sửa các lỗi nhỏ trong MR do AI tạo. Agent đồng bộ thiết kế đọc các diff thiết kế đã merge và áp dụng thay đổi UseCase/ViewModel/Screen trên nhiều repository, tạo MR riêng cho từng repository.",
-            "Xây dựng quy trình sửa lỗi detekt, chứng minh từng thay đổi không làm thay đổi hành vi bằng so sánh diff ở mức token, xử lý lint cho 35 MR của các repository mà không dùng suppression, được đảm bảo bằng cổng kiểm tra trước khi push.",
-            "Triển khai đồng loạt trên nhiều module (Yokoten) cho các bản sửa lặp lại: script kiểm kê tìm các chức năng bị ảnh hưởng, chạy thử trên một chức năng để xác nhận thay đổi, sau đó tạo một MR cho mỗi repository trên tất cả module. Bao gồm xử lý thoát khi điều hướng lùi, thống nhất enum điều hướng và kiểm tra giải phóng tài nguyên.",
-            "Xây dựng Build Portal (Python/Playwright) thay thế 30 batch script bằng một script duy nhất điều khiển bởi registry, giúp lập trình viên và agent build Android nhiều module chỉ với một cú nhấp."
+            "AI xử lý 54% số bug tạo từ tháng 9/2026 (886/1.630), từ phân tích nguyên nhân đến merge request.",
+            "Trung vị 43 phút từ lúc tạo ticket đến khi có phân tích nguyên nhân.",
+            "92% merge request do AI tạo được merge (675/737).",
+            "Thời gian xử lý bug (trung vị) giảm từ 0,8 xuống 0,6 ngày, tỉ lệ mở lại giảm từ 9,2% xuống 7%.",
+            "Khoảng 2.000 lệnh AI trong hai tháng cho điều tra, resolve và review.",
+            "Dẫn dắt team đến 10 lập trình viên với 13 module nghiệp vụ (47 chức năng) trên hơn 26 repo Kotlin/Gradle: phân công, kiểm soát review MR, Detail Design, làm việc với QC, BA/design và vendor nền tảng.",
+            "Xây bộ công cụ trên Claude Code (khoảng 30 skill, 6 agent, hơn 1.700 test): fix bug, review MR, đồng bộ thiết kế, sinh test liên kết cho 45 chức năng, chạy test trên thiết bị và release.",
+            "Xây bot cho team (chat và HTTP API, dashboard web) có phân quyền theo lệnh, giới hạn chi phí, xác nhận hai bước khi merge và resolve.",
+            "Dọn lint trên 26 repo mà không dùng suppress, kiểm từng token để chứng minh logic không đổi.",
+            "Đưa vào dùng Build Portal viết bằng Blazor, chạy trên một script đọc cấu hình thay cho 30 file batch."
           ],
-          "role": "Trưởng nhóm (Team Lead)"
+          "role": "Trưởng nhóm (Team Lead)",
+          "impact": [
+            {
+              "value": "54%",
+              "label": "số bug được AI xử lý"
+            },
+            {
+              "value": "43 phút",
+              "label": "trung vị từ ticket đến phân tích nguyên nhân"
+            },
+            {
+              "value": "92%",
+              "label": "MR của AI được merge"
+            },
+            {
+              "value": "93%",
+              "label": "bản sửa không bị mở lại"
+            }
+          ]
         }
       },
       "role": "Team Lead",
-      "team": "FHN.HNT"
+      "team": "FHN.HNT",
+      "impactAsOf": "2026-11",
+      "impact": [
+        {
+          "value": "54%",
+          "label": "of bugs handled by AI (886 of 1,630)"
+        },
+        {
+          "value": "43 min",
+          "label": "median from ticket to AI root-cause analysis"
+        },
+        {
+          "value": "92%",
+          "label": "of AI merge requests merged (675 of 737)"
+        },
+        {
+          "value": "93%",
+          "label": "of fixes not reopened"
+        }
+      ]
     },
     "freelancer": {
       "visible": false,
@@ -1244,7 +1294,9 @@
             }
           ]
         }
-      }
+      },
+      "impactAsOf": null,
+      "impact": []
     },
     "momo": {
       "visible": true,
@@ -1310,7 +1362,9 @@
             }
           ]
         }
-      }
+      },
+      "impactAsOf": null,
+      "impact": []
     },
     "tma-solutions": {
       "visible": false,
@@ -1339,7 +1393,9 @@
             "Xây dựng các tính năng cốt lõi cho ứng dụng VoIP, bao gồm xác thực, giao diện cuộc gọi và tích hợp SIP trên Android."
           ]
         }
-      }
+      },
+      "impactAsOf": null,
+      "impact": []
     }
   },
   "education": {
@@ -1405,10 +1461,10 @@
           "kind": "site"
         }
       ],
-      "summary": "A travel commerce platform that airlines and travel agents use to sell flights, hotels, tours, transfers and cars under their own brand, with booking engines, agent networks, payments and loyalty. I build its web frontends with Vue.",
+      "summary": "A travel commerce platform that airlines and travel agents use to sell flights, hotels, tours, transfers and cars under their own brand, with booking engines, agent networks, payments and loyalty. I built its web frontends with Vue.",
       "l10n": {
         "vi": {
-          "summary": "Nền tảng thương mại du lịch để hãng hàng không và đại lý bán vé máy bay, khách sạn, tour, đưa đón và thuê xe dưới thương hiệu riêng, gồm booking engine, mạng đại lý, thanh toán và loyalty. Tôi phát triển các giao diện web của nền tảng bằng Vue."
+          "summary": "Nền tảng thương mại du lịch để hãng hàng không và đại lý bán vé máy bay, khách sạn, tour, đưa đón và thuê xe dưới thương hiệu riêng, gồm booking engine, mạng đại lý, thanh toán và loyalty. Tôi đã phát triển các giao diện web của nền tảng bằng Vue."
         }
       },
       "name": "Altovo (EasyGDS)",

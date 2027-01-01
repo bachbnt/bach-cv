@@ -3,16 +3,17 @@
   "alternateNames": ["Bùi Ngô Tôn Bách", "Bách Bùi", "Tôn Bách", "Bách Dev"],
   "headline": "Software Engineer",
   "avatar": "https://raw.githubusercontent.com/bachbnt/assets/main/profile/avatar.webp",
+  "careerStartMonth": "2020-03",
   "defaultLanguage": "en",
   "languages": ["en", "vi"],
   "seoTitle": "Bach Bui - Software Engineer",
-  "seoDescription": "Bach Bui (Bùi Ngô Tôn Bách, Bách Bùi, Tôn Bách, Bách Dev): Team Lead at FPT Software with 7 years in software, leading 10 developers and building AI tooling.",
+  "seoDescription": "Bach Bui (Bùi Ngô Tôn Bách, Bách Bùi, Tôn Bách, Bách Dev): Team Lead at FPT Software with {years} in software, leading a team of up to 10 developers and building AI tooling.",
   "ogImage": "https://raw.githubusercontent.com/bachbnt/assets/main/profile/avatar.jpeg",
   "l10n": {
     "vi": {
       "headline": "Kỹ sư phần mềm",
       "seoTitle": "Bach Bui - Kỹ sư phần mềm",
-      "seoDescription": "Bach Bui (Bùi Ngô Tôn Bách, Bách Bùi, Tôn Bách, Bách Dev): Team Lead tại FPT Software với 7 năm làm việc trong ngành phần mềm, dẫn dắt 10 lập trình viên và xây dựng công cụ AI."
+      "seoDescription": "Bach Bui (Bùi Ngô Tôn Bách, Bách Bùi, Tôn Bách, Bách Dev): Team Lead tại FPT Software với {years} làm việc trong ngành phần mềm, dẫn dắt team đến 10 lập trình viên và xây dựng công cụ AI."
     }
   }
 }

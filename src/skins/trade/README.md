@@ -74,7 +74,7 @@ wording is in `content/copy/trade-chart.ts` (en and vi).
   (degree, major, school, period) that opens its own row of the education on Resume (`TradeProvider.showDegree`; `useRevealDegree` waits for the jobs and the degrees and the animations around the row, then scrolls to its top). With the Resume page off (coming soon or hidden) the flags only show their tip: they are `aria-disabled` and open nothing; flags on
   one bar sit side by side. The legend adds the degree in progress (`MSc · University of Science`, `shortDegree` is imported from
   `lib/derive/short-degree`, the one Standard and Dev use) beside the job, and the replay shows and announces the marks as the playhead passes them. The years in software are counted from the
-  jobs only (`lib/derive/career-years.ts`).
+  month the career began, `shell.careerStartMonth` (`lib/derive/career-years.ts`), never from the degrees.
 - **Volume** (`volume.ts`, `series-layer.tsx`, `buildCandles`): a decoration that behaves like a volume: larger for long candles and big
   bodies, a spike in the weeks a job began, a small rise where a degree began or ended, a slow drift and quiet and busy stretches (a separate seeded
   generator, so the prices do not change; the bars of a month differ by four times or more), summed by every interval. The histogram is two paths at the bottom of the price pane (24 % of it for the biggest bar
@@ -178,7 +178,7 @@ ui/                 tv-root, tv-button, tv-chip, tv-toggle-chip, tv-field, tv-me
   panes and the page do not jump when the data arrives. `skeletonClassName` of `TvDataState` is empty where the skeleton lays out its own
   spacing. A test compares the control row (`data-skeleton='toolbar'`) and the first unit (`data-skeleton='item'`) of the skeleton with the
   loaded ones. The shimmer and the line stand still for reduced motion (the rule at the end of `trade.css`).
-  The sentence with the years in software (the hero note, the lead of Resume) is `components/years-text.tsx`, so it wraps before the data as after it.
+  The sentence with the years in software (the hero note, the lead of Resume) is `components/years-text.tsx`; the years come from the shell. The headline numbers of the current role are in the hero note (`components/home-impact.tsx`), and those of a role in its note on Resume, above the body that opens (`components/impact-stats.tsx`).
 - **One look for each kind of control, defined once in `ui/`**: `tvButton` (primary, ghost, outline; sizes sm, default, lg, icon; 44px on
   touch and a press that scales), `TvChip` (a label; tones for state and for a skill's area; `sm` in dense rows), `TvToggleChip` and
   `TV_PILL` (a round chip that is pressed or not), `DataSegmented` (a few views side by side), `TV_FIELD` (every field and select: a line that
@@ -293,7 +293,7 @@ Words of this part are in `content/copy/trade-shell.ts` (en and vi); the rest is
 - The frame now reads `skills` and `experience` itself (the tape and the Skills list need them; the chart already read the roles).
   The counts of projects, certificates and services still come from the query cache only.
 - **Home** (`pages/home.tsx`): the symbol overview (a number that counts up once, the real counts of projects, certificates and roles),
-  the hero note (its years in software are the number every skin states: `{years}` of the Standard copy, from `lib/derive/career-years`), featured projects as
+  the hero note (its years in software are the number every skin states: `{years}` of the Standard copy, from `lib/query/use-career-years`), featured projects as
   idea cards, the latest roles as a timeline (`latestRoles`, `featuredProjects` of `lib/derive/home-lists`, the lists Standard and Dev use), what I built as a numbered timeline,
   the pipeline card of the Standard hero and the contact band (`blocks/contact-card.tsx`, which only Home uses; About has its own links list).
   A bar of sections scrolls to each. Motion: page change fade, count-up, tape, flash, panels sliding in, sparkline growth, skeleton shimmer.

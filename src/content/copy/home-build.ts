@@ -9,7 +9,7 @@ export const homeBuildCopy = defineCopy(
   {
     title: "What I've built at FPT",
     intro:
-      'Engineering workflows the team of 10 uses every day, from the first bug report to the merged MR.',
+      'Engineering workflows the team of up to 10 developers uses every day, from the first bug report to the merged MR.',
     items: [
       {
         title: 'Bug-fixing pipeline',
@@ -25,7 +25,7 @@ export const homeBuildCopy = defineCopy(
       },
       {
         title: 'detekt-fix workflow',
-        body: 'Proves each change is behavior-neutral by token-level diff. Lint cleared across 35 repo MRs with no suppressions, held in place by a pre-push gate.',
+        body: 'Proves each change is behavior-neutral by token-level diff. Lint cleared across 26 repositories with no suppressions, held in place by a pre-push gate.',
       },
       {
         title: 'Yokoten rollouts',
@@ -33,14 +33,14 @@ export const homeBuildCopy = defineCopy(
       },
       {
         title: 'Build Portal',
-        body: 'Python and Playwright. Replaced 30 batch scripts with one registry-driven script for one-click multi-module Android builds.',
+        body: 'A Blazor portal driven by one registry script that replaced 30 batch scripts, for one-click multi-module Android builds.',
       },
     ],
   },
   {
     title: 'Những gì mình đã xây ở FPT',
     intro:
-      'Các quy trình kỹ thuật mà nhóm 10 người dùng mỗi ngày, từ báo cáo lỗi đầu tiên đến MR được merge.',
+      'Các quy trình kỹ thuật mà team đến 10 lập trình viên dùng mỗi ngày, từ báo cáo lỗi đầu tiên đến MR được merge.',
     items: [
       {
         title: 'Quy trình sửa lỗi tự động',
@@ -56,7 +56,7 @@ export const homeBuildCopy = defineCopy(
       },
       {
         title: 'Quy trình detekt-fix',
-        body: 'Chứng minh mỗi thay đổi không đổi hành vi bằng so sánh diff theo token. Đã xử lý lint trên 35 MR của các repo mà không dùng suppress, và giữ vững nhờ cổng kiểm tra trước khi push.',
+        body: 'Chứng minh mỗi thay đổi không đổi hành vi bằng so sánh diff theo token. Đã dọn lint trên 26 repo mà không dùng suppress, và giữ vững nhờ cổng kiểm tra trước khi push.',
       },
       {
         title: 'Triển khai Yokoten',
@@ -64,7 +64,7 @@ export const homeBuildCopy = defineCopy(
       },
       {
         title: 'Build Portal',
-        body: 'Python và Playwright. Thay 30 script batch bằng một script điều khiển bằng registry để build Android nhiều module chỉ với một cú nhấp.',
+        body: 'Portal viết bằng Blazor, chạy trên một script đọc cấu hình thay cho 30 file batch, build Android nhiều module chỉ với một cú nhấp.',
       },
     ],
   },

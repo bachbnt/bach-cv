@@ -91,6 +91,7 @@ export const contextFromDocs = (
       headline:
         shell.headline || env.OWNER_HEADLINE?.trim() || DEFAULT_OWNER_HEADLINE,
       l10n: shell.l10n,
+      careerStartMonth: shell.careerStartMonth,
     },
     profile: docs.profile ? profileSchema.parse(docs.profile.data) : undefined,
     skills: docsOf('skills', docs.collections.skills),

@@ -4,6 +4,7 @@
 
 'use client';
 
+import { ImpactStats } from '@/components/impact-stats';
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 import { resumeCopy } from '@/content/copy/resume';
@@ -82,6 +83,7 @@ export function DevExperienceRow({
             <span className='font-normal text-mute'>{` · ${job.team}`}</span>
           )}
         </p>
+        <ImpactStats job={job} className='mb-3 max-w-[640px]' />
         {intro && <p className='mb-2 max-w-[640px] text-mute'>{intro}</p>}
         {keyProjects.map((project) => (
           <DevKeyBox key={project.name}>

@@ -33,7 +33,9 @@ test.describe('the head and the roles', () => {
       page.getByRole('heading', { level: 1, name: 'Resume' }),
     ).toBeVisible();
     await expect(
-      page.getByText('Seven years in software, now leading a team of 10.'),
+      page.getByText(
+        'Seven years in software, now leading a team of up to 10 developers.',
+      ),
     ).toBeVisible();
     await expect(
       page.getByRole('button', { name: /Download CV/ }).first(),
@@ -129,7 +131,7 @@ test.describe('the skills', () => {
     const core = page
       .getByRole('heading', { level: 3, name: 'Core stack' })
       .locator('xpath=following::ul[1]');
-    await expect(core.getByRole('listitem')).toHaveCount(5);
+    await expect(core.getByRole('listitem')).toHaveCount(4);
     await expect(core.getByText('Used at FPT · MoMo')).toBeVisible();
   });
 

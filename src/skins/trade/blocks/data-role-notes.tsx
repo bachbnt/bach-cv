@@ -4,6 +4,7 @@
 
 'use client';
 
+import { ImpactStats } from '@/components/impact-stats';
 import { ChevronDown } from 'lucide-react';
 import { useId } from 'react';
 import { resumeCopy } from '@/content/copy/resume';
@@ -109,6 +110,11 @@ function Note({
           />
         </button>
       </div>
+      <ImpactStats
+        job={job}
+        className='px-3.5 pb-3 min-[901px]:pl-[182px]'
+        cardClassName='rounded border-tv-line bg-tv-bg'
+      />
       <div
         id={bodyId}
         data-open={open}

@@ -4,6 +4,7 @@
 
 'use client';
 
+import { HomeImpact } from '@/components/home-impact';
 import { homeCopy } from '@/content/copy/home';
 import { useCopy } from '@/lib/i18n/copy';
 import { YearsText } from '@/components/years-text';
@@ -27,6 +28,7 @@ export function HeroNote() {
       >
         {copy.title}
       </h1>
+      <HomeImpact cardClassName='rounded border-tv-line bg-tv-bg' />
       <p className='max-w-[620px] text-[13px]/[1.6] text-tv-mute'>
         <YearsText withYears={copy.intro} withoutYears={copy.introUndated} />
       </p>

@@ -171,7 +171,8 @@ helpers in `components/payment/*`, `components/projects/project-helpers.ts`. Loa
   width (`max-[1279px]:`, `max-[900px]:`, `max-[620px]:`, and `max-[359px]:` for the narrowest phone, which the test measures too). `data-skeleton="toolbar|item"` marks the control row and the first card for the tests.
   The code window of Home (`home-profile-window`) and the line under the photo (`home-portrait`) have no block of their own: while the roles, skills and degrees load they
   keep every line and show the values as `DevSkeletonCode` (letters in the code font, transparent, on a bar, so a long line wraps where the real one will); the sentence of the
-  years in software is `components/years-text.tsx`, the same in every skin (the number is a blank of the usual length until the roles are read).
+  years in software is `components/years-text.tsx`, the same in every skin (the years come from the shell, so they are there from the first paint).
+  The headline numbers of a role are `components/home-impact.tsx` (under the title of Home) and `components/impact-stats.tsx` (the commit on Resume).
 
 ## Projects: order and filters
 

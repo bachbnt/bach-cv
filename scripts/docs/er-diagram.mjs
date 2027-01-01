@@ -19,10 +19,12 @@ const CARDS = {
     f('id', 'PK slug'), f('name'), f('category', 'ai|mobile|web|tools'), f('icon'), f('url'), f('listed', 'bool'),
     ...SHARED, f('sort', 'int'), f('l10n', '{ name }'),
   ] },
-  experience: { x: 40, y: 70, w: 310, layer: 'runtime', sql: 'experience + 4 child tables', fields: [
+  experience: { x: 40, y: 70, w: 310, layer: 'runtime', sql: 'experience + 5 child tables', fields: [
     f('id', 'PK slug'), f('company'), f('shortName'), f('role'), f('kind', 'full-time|...'), f('startMonth', 'YYYY-MM'),
     f('endMonth', 'YYYY-MM | null'), f('summary'), f('tagline'), f('team'), f('logo'),
-    f('bullets', 'string[]'), f('technologies', 'skill id[]', 'skills'),
+    f('bullets', 'string[]'), f('impactAsOf', 'YYYY-MM | null'), f('impact', 'object[]'),
+    f('value', '', '', true), f('label', '', '', true),
+    f('technologies', 'skill id[]', 'skills'),
     f('projects', 'object[]'),
     f('name', '', '', true), f('description', '', '', true), f('highlight', 'rank | null', '', true),
     f('projectId', 'project id', 'projects', true), f('technologies', 'skill id[]', 'skills', true),
@@ -60,7 +62,7 @@ const CARDS = {
 const SITE = {
   shell: { x: 1290, y: 70, w: 290, layer: 'embedded', sql: 'site_doc (JSON)', title: 'site/shell', fields: [
     f('name'), f('alternateNames', 'string[]'), f('headline'), f('avatar'), f('defaultLanguage', 'en|vi'), f('languages', 'en|vi[]'),
-    f('seoTitle'), f('seoDescription'), f('ogImage'), f('l10n', '{ headline, seo... }'),
+    f('careerStartMonth', 'YYYY-MM | null'), f('seoTitle'), f('seoDescription'), f('ogImage'), f('l10n', '{ headline, seo... }'),
   ] },
   live: { x: 1290, y: 350, w: 290, layer: 'live', sql: 'site_doc (JSON)', title: 'site/live', fields: [
     f('maintenance', '{ enabled, message }'), f('pages', '{ 7 pages }'),

@@ -2,6 +2,7 @@
  * Copyright (c) 2026 bachbnt. All rights reserved.
  */
 
+import { ImpactStatsSkeleton } from '@/components/impact-stats-skeleton';
 import { cn } from '@/lib/utils';
 import { AcRow } from '@/skins/academic/ui/ac-note';
 import { AcSkeleton } from '@/skins/academic/ui/ac-skeleton';
@@ -20,8 +21,22 @@ const TAGS = [
   'w-[47px]',
 ];
 
-/** The lines of the responsibilities of the first role, which is open (the number of lines of each point). */
-const POINTS = [3, 3, 3, 2, 3, 4, 3, 4, 3];
+/**
+ * The responsibilities of the first role, which is open: for each point the lines it takes on a wide page, the lines it takes more of
+ * under 760px, and more again under 360px.
+ */
+const POINTS = [
+  [2, 1, 0],
+  [2, 0, 1],
+  [1, 1, 0],
+  [2, 0, 1],
+  [2, 0, 1],
+  [3, 2, 2],
+  [3, 2, 1],
+  [2, 2, 0],
+  [2, 1, 1],
+  [2, 0, 1],
+];
 
 /**
  * A role that is not written yet: the number and the company, the title, the period, the summary and the technologies, with the note in the
@@ -51,6 +66,7 @@ export function ResumeRoleSkeleton({ first }: { first: boolean }) {
         <AcSkeletonLine className='h-[37px]' barClassName='h-6 w-2/5' />
         <AcSkeletonLine className='mt-1 h-[1.58em]' barClassName='w-1/3' />
         <AcSkeletonLine className='h-[27px]' barClassName='w-1/4' />
+        {first && <ImpactStatsSkeleton className='mt-4 max-w-[62ch]' />}
         <div className='mt-3'>
           {Array.from({ length: first ? 3 : 2 }, (_, i) => (
             <AcSkeletonLine
@@ -93,7 +109,7 @@ export function ResumeRoleSkeleton({ first }: { first: boolean }) {
           <AcSkeletonLine className='h-[37px]' barClassName='w-[176px]' />
           {first && (
             <div className='flex flex-col gap-2.5 pt-3 pl-5'>
-              {POINTS.map((lines, i) => (
+              {POINTS.map(([lines, narrow, narrowest], i) => (
                 <div key={i}>
                   {Array.from({ length: lines }, (_, line) => (
                     <AcSkeletonLine
@@ -102,22 +118,18 @@ export function ResumeRoleSkeleton({ first }: { first: boolean }) {
                       barClassName={line === lines - 1 ? 'w-2/3' : undefined}
                     />
                   ))}
-                  {/* the points are longer on a narrow page, where the text is narrower: two lines more under 360px */}
-                  {Array.from({ length: 2 }, (_, line) => (
+                  {Array.from({ length: narrow }, (_, line) => (
+                    <AcSkeletonLine
+                      key={`narrow-${line}`}
+                      className='hidden h-[1.5em] max-[760px]:flex'
+                    />
+                  ))}
+                  {Array.from({ length: narrowest }, (_, line) => (
                     <AcSkeletonLine
                       key={`narrowest-${line}`}
                       className='hidden h-[1.5em] max-[359px]:flex'
                     />
                   ))}
-                  {Array.from(
-                    { length: Math.round(lines * 0.7) },
-                    (_, line) => (
-                      <AcSkeletonLine
-                        key={`more-${line}`}
-                        className='hidden h-[1.5em] max-[760px]:flex'
-                      />
-                    ),
-                  )}
                 </div>
               ))}
             </div>

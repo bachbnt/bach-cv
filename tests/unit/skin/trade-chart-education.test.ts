@@ -9,7 +9,6 @@ import {
   type Candle,
   type CareerEntry,
 } from '@/lib/derive/career-series';
-import { careerYears } from '@/lib/derive/career-years';
 import { jobAt } from '@/lib/derive/current-job';
 import { degreeAt } from '@/lib/derive/latest-degree';
 import {
@@ -195,12 +194,6 @@ describe('the series with the degrees', () => {
       candles: [],
       markers: [],
     });
-  });
-
-  it('leaves the years in software to the jobs, and the degrees change no count', () => {
-    const starts = jobs.map((j) => j.startMonth);
-    expect(careerYears(starts, now)).toBe(7);
-    expect(careerYears([], now)).toBeNull();
   });
 });
 

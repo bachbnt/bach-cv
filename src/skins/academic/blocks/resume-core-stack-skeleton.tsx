@@ -2,10 +2,11 @@
  * Copyright (c) 2026 bachbnt. All rights reserved.
  */
 
+import { SKELETON_COUNTS } from '@/lib/derive/skeleton-counts';
 import { AcSkeletonLine } from '@/skins/academic/ui/ac-skeleton-line';
 
 /** What the seed has: the skills of the core stack. */
-const CORE = 5;
+const CORE = SKELETON_COUNTS.core;
 
 /** The core stack that is not written yet: the grid of the loaded one, each skill a name and the line of where it was used under a chalk bar. */
 export function ResumeCoreStackSkeleton() {

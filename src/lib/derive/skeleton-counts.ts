@@ -7,4 +7,5 @@ export const SKELETON_COUNTS = {
   projects: 16,
   featured: 4,
   certificates: 4,
+  core: 4,
 } as const;

@@ -4,7 +4,7 @@
 
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { careerYears } from '@/lib/derive/career-years';
+import { yearsSince } from '@/lib/derive/career-years';
 import { yearsPhrase } from '@/lib/derive/years-phrase';
 import { mockFirestore } from '../support/firestore-mock';
 import { mockImages } from '../support/images';
@@ -14,15 +14,10 @@ import { gotoSkin, useSkin } from '../support/skin';
 const SLOW = { timeout: 30_000 };
 
 const seed = JSON.parse(readFileSync('tests/fixtures/seed.json', 'utf8')) as {
-  experience: Record<string, { startMonth: string; visible: boolean }>;
+  site: { shell: { careerStartMonth: string } };
 };
-/** The years in software of the seed, worked out the way every page does (`careerYears`). */
-const YEARS = careerYears(
-  Object.values(seed.experience)
-    .filter((job) => job.visible)
-    .map((job) => job.startMonth),
-  new Date(),
-)!;
+/** The years in software of the seed, worked out the way every page does (from `shell.careerStartMonth`). */
+const YEARS = yearsSince(seed.site.shell.careerStartMonth, new Date());
 
 const LAYOUT = 'bach-cv-trade-layout';
 const chart = (page: Page) => page.getByTestId('tv-chart');
@@ -47,7 +42,7 @@ test.describe('the years in software are one number in every skin', () => {
     await page.goto('/resume');
     await expect(
       page.getByText(
-        `${yearsPhrase(YEARS, 'en', { spelled: true })} in software, now leading a team of 10.`,
+        `${yearsPhrase(YEARS, 'en', { spelled: true })} in software, now leading a team of up to 10 developers.`,
       ),
     ).toBeVisible(SLOW);
   });
@@ -85,7 +80,7 @@ test.describe('the years in software are one number in every skin', () => {
     await page.goto('/resume');
     await expect(
       page.getByText(
-        `${yearsPhrase(YEARS, 'en', { spelled: true })} in software, now leading a team of 10.`,
+        `${yearsPhrase(YEARS, 'en', { spelled: true })} in software, now leading a team of up to 10 developers.`,
       ),
     ).toBeVisible(SLOW);
   });

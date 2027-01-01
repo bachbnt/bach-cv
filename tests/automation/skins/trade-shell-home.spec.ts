@@ -175,7 +175,9 @@ test.describe('Home keeps the information of Standard', () => {
       'Yokoten rollouts',
       'Build Portal',
     ]);
-    await expect(widget).toContainText('Engineering workflows the team of 10');
+    await expect(widget).toContainText(
+      'Engineering workflows the team of up to 10 developers',
+    );
   });
 
   test('the contact band: the title, the email, the place, the phone and the chat card', async ({

@@ -4,6 +4,7 @@
 
 'use client';
 
+import { ImpactStats } from '@/components/impact-stats';
 import { ChevronLeft } from 'lucide-react';
 import type { Ref } from 'react';
 import { cvCopy } from '@/content/copy/cv';
@@ -84,6 +85,11 @@ export function ResumeRoleDetail({
             )}
           </div>
         </div>
+        <ImpactStats
+          job={job}
+          className='mt-5'
+          cardClassName='rounded-ph-inner border-0 bg-ph-sheet'
+        />
         <dl className='m-0 mt-5 overflow-hidden rounded-ph-inner bg-ph-sheet'>
           <FactRow label={words.detail.period}>
             {formatPeriod(job.startMonth, job.endMonth, lang)}

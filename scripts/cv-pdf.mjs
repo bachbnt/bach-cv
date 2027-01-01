@@ -83,7 +83,14 @@ const visible = (name) =>
     .map((doc) => ('l10n' in doc ? localize(doc, lang) : doc))
     .filter((doc) => doc.visible);
 
-const profile = profileSchema.parse(seed.site.profile);
+const { fillYears } = await jiti.import('@/lib/derive/fill-years');
+
+const { careerStartMonth } = shellSchema.parse(seed.site.shell);
+const stored = localize(profileSchema.parse(seed.site.profile), lang);
+const profile = {
+  ...stored,
+  summary: fillYears(stored.summary, careerStartMonth, lang),
+};
 const model = buildCv(
   {
     shell: localize(shellSchema.parse(seed.site.shell), lang),

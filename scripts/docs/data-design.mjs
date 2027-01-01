@@ -46,7 +46,10 @@ const FIELD_NOTES = {
   languages: 'The languages the site offers.',
   alternateNames: 'Other names people search for (full name, nickname). Used in the page\'s schema.org Person and in the SEO description, so search engines connect them to the site.',
   seoTitle: 'Page title and Open Graph title.',
-  seoDescription: 'Meta description.',
+  seoDescription: 'Meta description. <code>{years}</code> is replaced by the years in software at build time.',
+  careerStartMonth: 'The month the career began, <code>YYYY-MM</code>: the one source of the years in software (static HTML, metadata, pages, CV and chat).',
+  impactAsOf: 'The month the numbers of <code>impact</code> are true at, <code>YYYY-MM</code>; null when the role has none.',
+  impact: 'Headline numbers of a role (<code>value</code>, <code>label</code>), shown on Home for the current role and at the top of the role on Resume.',
   createdAt: 'Server time, set by the rules check <code>createdAt == request.time</code>.',
 };
 
@@ -238,7 +241,7 @@ ${table(
   ['Query', 'staleTime', 'Other'],
   [
     [c('site/live'), '60 s', 'refetch when the tab regains focus'],
-    ['profile, settings, collections', '5 minutes', 'persisted to localStorage for 24 h (payments are never persisted); bump the cache version when the schema changes (now <code>v2-3</code>). <code>site/live</code> is also parsed again when it comes back from the cache, so a field added later (such as <code>projects</code>) is filled with its default instead of being missing'],
+    ['profile, settings, collections', '5 minutes', 'persisted to localStorage for 24 h (payments are never persisted); bump the cache version when the schema changes (now <code>v2-4</code>). <code>site/live</code> is also parsed again when it comes back from the cache, so a field added later (such as <code>projects</code>) is filled with its default instead of being missing'],
   ],
 )}
 <p>Returning visitors read from the persisted cache and only refetch what is stale. Idea for later: load blocks below the fold when they near the

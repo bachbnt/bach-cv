@@ -4,6 +4,7 @@
 
 'use client';
 
+import { ImpactStats } from '@/components/impact-stats';
 import { highlighted } from '@/lib/derive/highlighted';
 import {
   BookOpen,
@@ -118,6 +119,11 @@ export function TripStopCard({
             <CalendarDays aria-hidden='true' className='size-3.5' />
             {formatPeriod(career.startMonth, career.endMonth, lang)}
           </p>
+          <ImpactStats
+            job={career.job}
+            className='mt-3'
+            cardClassName='border-tl-line'
+          />
           {career.job.logo && (
             <div className='relative mt-3 h-28 overflow-hidden rounded-xl bg-tl-chip'>
               <Image

@@ -45,7 +45,11 @@ describe('seed matches the schema', () => {
     const certificates = Object.values(seed.certificates)
       .map((doc) => COLLECTIONS.certificates.parse(doc))
       .filter((c) => c.visible);
+    const core = Object.values(seed.skills)
+      .map((doc) => COLLECTIONS.skills.parse(doc))
+      .filter((s) => s.visible && s.listed && s.highlight !== null);
     expect(SKELETON_COUNTS).toEqual({
+      core: core.length,
       projects: projects.length,
       featured: projects.filter((p) => p.highlight !== null).length,
       certificates: certificates.length,

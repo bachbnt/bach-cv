@@ -441,7 +441,6 @@ test.describe('About in the Academic skin', () => {
     const core = page.getByRole('region', { name: 'Core stack' });
     await expect(core.getByRole('heading', { level: 3 })).toHaveText([
       'Kotlin',
-      'KMM',
       'Jetpack Compose',
       'Python',
       'Claude Code',

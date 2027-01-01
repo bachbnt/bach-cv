@@ -85,8 +85,8 @@ changes. Every page is a real link in the rail (a bar of icons on a phone): the 
   `tour-skeleton`, `passport-skeleton`, `payment-skeleton`, `home-*-skeleton`): the real titles and notes (`TripItineraryHead`, `PaymentNote`, `TripLuggageHead`), the lists
   of the loaded block (`PASSPORT_STAMPS`) and blank `TlSkeletonBar` shapes as tall as the loaded rows (`max-md:` for the phone sheet). `data-skeleton="toolbar|item|detail"`
   marks the control row, the first unit and the open stop card for the tests.
-  The sentence under the title on Home and Resume is `components/years-text.tsx` (shared by every skin): until the roles are read the years in it are a blank of the usual
-  length, so the line wraps as many times before the data as after it.
+  The sentence under the title on Home and Resume is `components/years-text.tsx` (shared by every skin): the years come from the shell, so they are there from the first
+  paint. The headline numbers of the current role are under the title of Home (`components/home-impact.tsx`), and those of a role in its stop card (`components/impact-stats.tsx`).
 - **The rights line** (`ui/tl-footer.tsx`) is Standard's footer, `© {year} {name}. {rights}` (`useNow()` for the year, `commonCopy.footer.rights`),
   at the end of the scrolling part of every card (`TlPanel`), so it never covers a control and cannot meet the map controls. The card stops
   24 px above the bottom of the map, so on a wide screen it keeps clear of the map credit. On a phone the sheet covers the map's credit line
@@ -204,5 +204,5 @@ in its own toast (`use-payment-toast.ts`) and draws tickets.
 
 - The mock's timeline scrubber (a track of the years with a handle): the itinerary and "Start the trip" cover the same ground with real controls.
 - Numbers of the mock that Standard does not have (developers led, Android modules): Home shows only what is derived from the data (years in
-  software with `careerYears`, the number of stops).
+  software with `useCareerYears`, the number of stops).
 - The moving technologies strip is a still row of luggage tags (nothing moves, so there is no pause button to keep).

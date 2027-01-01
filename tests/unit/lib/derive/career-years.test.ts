@@ -3,7 +3,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { careerYears, yearsSince } from '@/lib/derive/career-years';
+import { yearsSince } from '@/lib/derive/career-years';
 
 const now = new Date(2026, 10, 6); // November 2026
 
@@ -19,15 +19,5 @@ describe('yearsSince', () => {
     expect(yearsSince('2030-01', now)).toBe(0);
     expect(yearsSince('nope', now)).toBe(0);
     expect(yearsSince('', now)).toBe(0);
-  });
-});
-
-describe('careerYears', () => {
-  it('counts from the earliest start month', () => {
-    expect(careerYears(['2022-05', '2020-03', '2026-01'], now)).toBe(7);
-  });
-
-  it('is null with no job', () => {
-    expect(careerYears([], now)).toBeNull();
   });
 });

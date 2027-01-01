@@ -97,8 +97,8 @@ The period stays in the margin note of a featured entry.
 
 Loading: a skeleton mirrors the loaded structure (the same grid, margin notes, taped paper and sizes at every width, the page's own words kept as text, only the data as blank
 shapes `ui/ac-skeleton` / `ui/ac-skeleton-line`); a test measures it (`data-skeleton` marks the control row and the first entry of Projects). The files are `blocks/*-skeleton*.tsx`;
-the margin notes that come with data (the years on Home, the current role, the seal, the count of services) show a blank line while the roles load. Heights of text are in `em` so they follow the font of the page.
-The sentence of the abstract and the lead of Resume are `components/years-text.tsx`: while the roles load the number is a skeleton shape of the usual width (`blank`) on Home and an invisible blank on Resume.
+the margin notes that come with data (the current role, the seal, the count of services) show a blank line while the roles load. Heights of text are in `em` so they follow the font of the page.
+The sentence of the abstract and the lead of Resume are `components/years-text.tsx`: the years come from the shell, so they are there from the first paint. The headline numbers of the current role (`components/home-impact.tsx`) sit under the title of Home, and those of a role (`components/impact-stats.tsx`) under its period on Resume.
 
 Words only this skin has: `content/copy/academic*.ts` (shell, home and about, resume, projects, certificates and services, payment,
 overlays), en and vi; Standard's own copy is reused wherever Standard has the word.

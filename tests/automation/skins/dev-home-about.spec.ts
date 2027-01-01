@@ -176,10 +176,10 @@ test.describe('About in the Dev skin', () => {
   }) => {
     await gotoSkin(page, '/about');
     const cards = page.getByRole('article');
-    await expect(cards).toHaveCount(5);
+    await expect(cards).toHaveCount(4);
     await expect(cards.nth(0)).toContainText('Kotlin');
     await expect(cards.nth(0)).toContainText('FPT');
-    await expect(cards.nth(4)).toContainText('Claude Code');
+    await expect(cards.nth(3)).toContainText('Claude Code');
     await expect(
       page.getByRole('link', { name: 'See all skills' }),
     ).toHaveAttribute('href', '/resume#skills');

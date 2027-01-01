@@ -4,6 +4,7 @@
 
 'use client';
 
+import { SKELETON_COUNTS } from '@/lib/derive/skeleton-counts';
 import type { CSSProperties } from 'react';
 import { DataState } from '@/components/data-state';
 import { CardsSkeleton } from '@/components/cards-skeleton';
@@ -30,7 +31,14 @@ export function CoreStack({ className }: { className?: string }) {
       subject='coreStack'
       level={3}
       className={className}
-      skeleton={<CardsSkeleton count={5} min={190} height={141} gap={16} />}
+      skeleton={
+        <CardsSkeleton
+          count={SKELETON_COUNTS.core}
+          min={190}
+          height={141}
+          gap={16}
+        />
+      }
     >
       <div
         className={cn(

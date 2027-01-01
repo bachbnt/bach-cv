@@ -13,7 +13,7 @@ import { devResumeCopy } from '@/content/copy/dev-resume-certificates';
 import { resumeCopy } from '@/content/copy/resume';
 import { useCopy } from '@/lib/i18n/copy';
 import { cn } from '@/lib/utils';
-import { CORE_GRID, CORE_MAIN_SPAN } from '@/skins/dev/blocks/core-grid';
+import { coreGrid, CORE_MAIN_SPAN } from '@/skins/dev/blocks/core-grid';
 import { CoreStackSkeleton } from '@/skins/dev/blocks/core-stack-skeleton';
 import { DevDataState } from '@/skins/dev/ui/dev-data-state';
 import { DevCard } from '@/skins/dev/ui/dev-card';
@@ -51,7 +51,7 @@ export function DevCoreStack() {
     >
       <div
         // `dv-core-grid` is only a hook for the tests
-        className={cn('dv-core-grid', CORE_GRID)}
+        className={cn('dv-core-grid', coreGrid(core.length))}
       >
         {core.map((skill, i) => {
           const found = evidence.get(skill.id);

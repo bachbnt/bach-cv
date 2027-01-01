@@ -4,6 +4,7 @@
 
 'use client';
 
+import { ImpactStats } from '@/components/impact-stats';
 import { academicResumeCopy } from '@/content/copy/academic-resume';
 import { resumeCopy } from '@/content/copy/resume';
 import type { Doc, Skill } from '@/lib/content/schema';
@@ -88,6 +89,7 @@ export function ResumeRole({
         <p className='font-ac-note text-[17px] text-ac-mute'>
           {formatPeriod(job.startMonth, job.endMonth, lang)}
         </p>
+        <ImpactStats job={job} className='mt-4 max-w-[62ch]' />
         {intro && <p className='mt-3 mb-0 max-w-[62ch]'>{intro}</p>}
         {keyProjects.map((project) => (
           <div

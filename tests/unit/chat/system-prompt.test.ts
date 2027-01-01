@@ -88,4 +88,13 @@ describe('buildSystemPrompt', () => {
     expect(buildSystemPrompt(translated, 'en')).toContain('Original summary');
     expect(buildSystemPrompt(translated, 'en')).not.toContain('Tóm tắt');
   });
+
+  it('fills the years in software in the profile summary', () => {
+    const prompt = buildSystemPrompt({
+      ...context,
+      shell: { ...context.shell, careerStartMonth: '2020-03' },
+    });
+    expect(prompt).not.toContain('{years}');
+    expect(prompt).toMatch(/After \d+ years in software/);
+  });
 });

@@ -4,6 +4,7 @@
 
 'use client';
 
+import { SKELETON_COUNTS } from '@/lib/derive/skeleton-counts';
 import Link from 'next/link';
 import { SkillIcon } from '@/components/skills/skill-icon';
 import { SKILL_COLORS } from '@/components/skills/skill-icons';
@@ -58,7 +59,7 @@ export function DeskAboutStack() {
           <>
             <TvSkeleton className='mb-2 h-1.5 rounded-full border-0' />
             <div className='grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-2'>
-              {Array.from({ length: 5 }, (_, i) => (
+              {Array.from({ length: SKELETON_COUNTS.core }, (_, i) => (
                 <TvSkeleton
                   key={i}
                   className='h-[58px] @xl:h-[63.7px] @4xl:h-[66.5px]'

@@ -13,6 +13,9 @@ import {
   type Lang,
   type Profile,
 } from '@/lib/content/schema';
+import { shell } from '@/lib/content/shell';
+import { fillYears } from '@/lib/derive/fill-years';
+import { useNow } from '@/hooks/use-now';
 import { useLang } from '@/lib/i18n/language';
 import { contentQueryOptions, profileQueryOptions } from './options';
 
@@ -43,13 +46,18 @@ export function useContentQuery<N extends CollectionName>(
   return { ...query, data } as UseQueryResult<Doc<N>[]>;
 }
 
-/** `site/profile` in the visitor's language. */
+/** `site/profile` in the visitor's language, with the years in software in its summary (`{years}`). */
 export function useProfileQuery(): UseQueryResult<Profile> {
   const query = useQuery(profileQueryOptions());
   const { lang } = useLang();
-  const data = useMemo(
-    () => (query.data ? localize(query.data, lang) : undefined),
-    [query.data, lang],
-  );
+  const now = useNow();
+  const data = useMemo(() => {
+    if (!query.data) return undefined;
+    const profile = localize(query.data, lang);
+    return {
+      ...profile,
+      summary: fillYears(profile.summary, shell.careerStartMonth, lang, now),
+    };
+  }, [query.data, lang, now]);
   return { ...query, data } as UseQueryResult<Profile>;
 }

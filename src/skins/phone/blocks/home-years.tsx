@@ -53,7 +53,7 @@ export function HomeYears() {
 
   // "7 years": the number goes in the ring, the rest of the phrase under it
   const unit = yearsPhrase(years, lang).replace(String(years), '').trim();
-  const first = careerFacts(jobs.data ?? [], [], now).first;
+  const first = careerFacts(jobs.data ?? [], []).first;
   return (
     <HomeGlass
       ref={ref}

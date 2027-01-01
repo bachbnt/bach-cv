@@ -4,6 +4,7 @@
 
 'use client';
 
+import { SKELETON_COUNTS } from '@/lib/derive/skeleton-counts';
 import { SkillTip } from '@/components/skills/skill-tip';
 import { evidenceLine, tipText } from '@/components/skills/skill-text';
 import { useSkills } from '@/components/skills/use-skills';
@@ -106,7 +107,7 @@ export function DataSkills({
           skeletonClassName=''
           skeleton={
             <div className='mt-2 grid grid-cols-[repeat(auto-fill,minmax(min(100%,190px),1fr))] gap-2'>
-              {Array.from({ length: 5 }, (_, i) => (
+              {Array.from({ length: SKELETON_COUNTS.core }, (_, i) => (
                 <TvSkeleton
                   key={i}
                   className='h-[58.5px] min-[901px]:h-[75px]'

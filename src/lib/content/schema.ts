@@ -110,6 +110,13 @@ export const experienceProjectSchema = z.object({
   projectId: z.union([slugSchema, z.literal('')]).default(''),
 });
 
+/** One headline number of a role: the figure as it is written (`54%`, `43 min`) and the words that say what it counts. */
+export const impactStatSchema = z.object({
+  value: text,
+  label: text,
+});
+export type ImpactStat = z.output<typeof impactStatSchema>;
+
 export const experienceSchema = z.object({
   ...flags,
   company: text,
@@ -126,6 +133,10 @@ export const experienceSchema = z.object({
   team: text,
   logo: text,
   bullets: z.array(z.string()).default([]),
+  /** the month the numbers of `impact` are true at; null = the role has none */
+  impactAsOf: monthSchema.nullable().default(null),
+  /** headline numbers of the role, shown on Home (current role) and at the top of the role on Resume */
+  impact: z.array(impactStatSchema).default([]),
   technologies: skillIds,
   projects: z.array(experienceProjectSchema).default([]),
   cv: z.enum(CV_MODES).default('full'),
@@ -135,6 +146,7 @@ export const experienceSchema = z.object({
     tagline: z.string(),
     team: z.string(),
     bullets: z.array(z.string()),
+    impact: z.array(impactStatSchema),
     projects: z.array(experienceProjectSchema),
   }),
 });
@@ -327,7 +339,10 @@ export const shellSchema = z.object({
   avatar: text,
   defaultLanguage: langSchema.default('en'),
   languages: z.array(langSchema).default(['en']),
+  /** the month the career began. The one source of "N years in software": the page, its metadata, the CV and the chat */
+  careerStartMonth: monthSchema.nullable().default(null),
   seoTitle: text,
+  /** `{years}` is replaced by the years in software at build time */
   seoDescription: text,
   ogImage: text,
   l10n: l10nOf({

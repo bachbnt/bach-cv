@@ -2,6 +2,7 @@
  * Copyright (c) 2026 bachbnt. All rights reserved.
  */
 
+import { ImpactStatsSkeleton } from '@/components/impact-stats-skeleton';
 import { cn } from '@/lib/utils';
 import { DevSkeletonBar } from '@/skins/dev/ui/dev-skeleton-bar';
 
@@ -38,6 +39,7 @@ export function DevExperienceRowSkeleton({
         <DevSkeletonBar className='h-[17px] w-40' />
         <DevSkeletonBar className='mt-2 h-[27px] w-2/5' />
         <DevSkeletonBar className='mt-2 h-[22px] w-1/3' />
+        {open && <ImpactStatsSkeleton className='mt-2 max-w-[640px]' />}
         <DevSkeletonBar className='mt-3 h-[52px] max-w-[640px]' />
         <div className='mt-3 flex flex-wrap gap-[7px]'>
           <DevSkeletonBar className='h-[26px] w-16' />

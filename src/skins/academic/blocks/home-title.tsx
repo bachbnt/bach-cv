@@ -4,6 +4,7 @@
 
 'use client';
 
+import { HomeImpact } from '@/components/home-impact';
 import { academicHomeAboutCopy } from '@/content/copy/academic-home-about';
 import { homeCopy } from '@/content/copy/home';
 import { fill } from '@/lib/chat/fill';
@@ -72,6 +73,7 @@ export function HomeTitle() {
           <h1 className='ac-line ac-glow inline font-ac-chalk text-[clamp(32px,4vw,52px)]/[1.12] font-normal [--ul:var(--ac-accent)] [--ac-line-h:10px] [--ac-line-y:-4px]'>
             {copy.title}
           </h1>
+          <HomeImpact className='mt-6 max-w-[520px]' />
           <div className='mt-9 flex flex-wrap items-center gap-3'>
             <HomeCvButton />
             <HomeAskButton />
